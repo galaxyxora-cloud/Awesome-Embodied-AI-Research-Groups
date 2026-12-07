@@ -9,9 +9,11 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 - [Start Here / 快速入门](#start-here)
 - [Related Collections / 相关整理](#related-collections)
 - [Research Groups / 研究团队](groups.md)
+- [Conference Papers 2024–2026 / 三年顶会论文](conference-papers.md)
 - [Papers by Method / 按研究方向读论文](#papers-by-method)
 - [Papers by Embodiment / 按研究对象读论文](#papers-by-embodiment)
 - [Data, Benchmarks & Tools / 数据、基准与工具](resources.md)
+- [Pretrained Models & Baselines / 预训练权重与基线](models.md)
 - [Acknowledgments / 致谢](#acknowledgments)
 - [How to Contribute / 贡献方式](#contributing)
 
@@ -25,7 +27,8 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 | VLA 怎么训练和执行 | [微调、强化学习与实时执行](papers/vla.md#training-and-execution) → [数据、基准与工具](resources.md) |
 | WAM 怎么结合预测和控制 | [串联预测](papers/wam.md#cascaded-wam) → [联合建模](papers/wam.md#joint-wam) → [世界模型如何支持 VLA](papers/wam.md#world-model-for-vla) |
 | 哪些团队在做我的研究对象 | [研究团队](groups.md) · [无人机](embodiments/uavs.md) · [机械臂](embodiments/arms.md) · [灵巧手](embodiments/hands.md) |
-| 怎么选实验资源 | [训练数据](resources.md#training-data) · [机器人策略评测](resources.md#policy-evaluation) · [世界模型评测](resources.md#world-model-evaluation) |
+| 近三年各方向有哪些顶会论文 | [2026](conference-papers.md#year-2026) · [2025](conference-papers.md#year-2025) · [2024](conference-papers.md#year-2024) · [PaperNotes 分类](conference-papers.md#papernotes-categories) |
+| 怎么选实验资源 | [预训练权重与复现基线](models.md) · [数据下载](resources.md#training-data) · [机器人策略评测](resources.md#policy-evaluation) · [世界模型评测](resources.md#world-model-evaluation) |
 
 <a id="related-collections"></a>
 
@@ -33,6 +36,7 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 
 | 方向 | 资源 | 内容 |
 | --- | --- | --- |
+| 顶会导读 | [AI Paper Notes](https://papernotes.org/) | 按会议与主题浏览中文导读。近期具身智能的分类入口见[顶会论文索引](conference-papers.md#papernotes-categories)。 |
 | VLA | [VLA Handbook · sou350121](https://github.com/sou350121/VLA-Handbook/tree/main) | 中文理论、论文与部署路线 · [论文索引](https://github.com/sou350121/VLA-Handbook/blob/main/theory/foundation/paper_index.md) · [部署导航](https://github.com/sou350121/VLA-Handbook/blob/main/deployment/README.md) |
 | WAM | [Awesome-WAM · OpenMOSS](https://github.com/OpenMOSS/Awesome-WAM) | 论文分类与阅读笔记 · [综述](https://arxiv.org/abs/2605.12090) · [基准榜单](https://openmoss.ai/Awesome-WAM/leaderboard/) |
 | VLA | [Awesome VLA · junzheyi](https://github.com/junzheyi/awesome-vla) | 模型、开放权重与基准 |
@@ -73,6 +77,8 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 
 - 感谢 sou350121 和 VLA Handbook 的贡献者开放中文技术资料。本项目的入门路线以及从动作建模到训练、部署的导航，参考了 [VLA Handbook](https://github.com/sou350121/VLA-Handbook/tree/main)。
 - 感谢 OpenMOSS 团队和 Awesome-WAM 的贡献者维护综述、论文索引与评测入口。本项目采用其串联与联合 WAM 的分类思路，并补充了世界模型支持 VLA 的入口。[Awesome-WAM](https://github.com/OpenMOSS/Awesome-WAM) · [原始综述](https://arxiv.org/abs/2605.12090)
+
+- 感谢 [AI Paper Notes](https://papernotes.org/) 提供按会议与主题浏览的中文导读入口。索引中的会议信息链接至对应论文集或官方会议页面。
 
 <a id="contributing"></a>
 

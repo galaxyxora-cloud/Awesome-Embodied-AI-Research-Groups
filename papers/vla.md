@@ -1,6 +1,6 @@
 # Vision–Language–Action / 视觉–语言–动作模型
 
-[返回目录](../README.md) · [世界–动作模型](wam.md) · [研究团队](../groups.md) · [数据与评测](../resources.md)
+[返回目录](../README.md) · [世界–动作模型](wam.md) · [研究团队](../groups.md) · [数据与评测](../resources.md) · [顶会论文](../conference-papers.md) · [预训练权重](../models.md)
 
 这一页收录用视觉与语言条件生成机器人动作的代表模型。各项代码与权重的使用条件以对应项目为准。面向无人机和多指手的专门模型见[无人机](../embodiments/uavs.md)和[灵巧手](../embodiments/hands.md)。
 

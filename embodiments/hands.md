@@ -1,6 +1,6 @@
 # Dexterous Hands / 灵巧手
 
-[返回目录](../README.md) · [研究团队](../groups.md) · [数据与评测](../resources.md#policy-evaluation) · [无人机](uavs.md) · [机械臂](arms.md)
+[返回目录](../README.md) · [研究团队](../groups.md) · [数据与评测](../resources.md#policy-evaluation) · [无人机](uavs.md) · [机械臂](arms.md) · [顶会论文](../conference-papers.md)
 
 本页围绕多指机器人手组织资料，涵盖抓取、手内重定向、触觉和双手协同。阅读跨手策略时，重点看每只手的关节自由度、动作重定向、触觉输入和真机验证情况。
 

@@ -1,6 +1,6 @@
 # Robot Arms / 机械臂
 
-[返回目录](../README.md) · [研究团队](../groups.md) · [数据与评测](../resources.md#policy-evaluation) · [无人机](uavs.md) · [灵巧手](hands.md)
+[返回目录](../README.md) · [研究团队](../groups.md) · [数据与评测](../resources.md#policy-evaluation) · [无人机](uavs.md) · [灵巧手](hands.md) · [顶会论文](../conference-papers.md) · [预训练权重](../models.md)
 
 机械臂论文可按单臂、双臂与移动操作阅读。同样是末端位姿控制，机器人、相机、夹爪、动作空间和采集协议都可能不同。涉及多指接触或手内操作的工作可继续查阅[灵巧手](hands.md)。
 

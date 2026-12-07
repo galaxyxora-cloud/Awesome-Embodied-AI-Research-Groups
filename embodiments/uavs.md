@@ -1,6 +1,6 @@
 # UAVs / 无人机
 
-[返回目录](../README.md) · [研究团队](../groups.md) · [数据与评测](../resources.md#policy-evaluation) · [机械臂](arms.md) · [灵巧手](hands.md)
+[返回目录](../README.md) · [研究团队](../groups.md) · [数据与评测](../resources.md#policy-evaluation) · [机械臂](arms.md) · [灵巧手](hands.md) · [顶会论文](../conference-papers.md)
 
 **空中 VLN** 根据语言指令完成航路、目标或地标导航。**飞行 VLA** 将视觉和语言映射为飞行控制或连续运动命令。**空中操作** 还需要处理机体与机械臂或末端执行器的协同。比较论文时，可以对照仿真或真机、输入视角、动作接口和停机条件。
 

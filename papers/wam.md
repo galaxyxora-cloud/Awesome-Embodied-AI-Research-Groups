@@ -1,6 +1,6 @@
 # World–Action Models / 世界–动作模型
 
-[返回目录](../README.md) · [VLA](vla.md) · [研究团队](../groups.md) · [世界模型评测](../resources.md#world-model-evaluation)
+[返回目录](../README.md) · [VLA](vla.md) · [研究团队](../groups.md) · [世界模型评测](../resources.md#world-model-evaluation) · [顶会论文](../conference-papers.md) · [预训练权重](../models.md)
 
 [串联 WAM](#cascaded-wam) · [联合 WAM](#joint-wam) · [可组合框架](#multi-mode-wam) · [世界模型支持 VLA](#world-model-for-vla) · [相关综述](#wam-surveys)
 
