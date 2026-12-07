@@ -1,0 +1,143 @@
+"use strict";
+
+const byId = (name) => document.getElementById(name);
+const controls = {
+  query: byId("query"), year: byId("year"), venue: byId("venue"), scope: byId("scope"),
+};
+const pageSize = 18;
+let index;
+const params = new URLSearchParams(location.search);
+let direction = params.get("direction") || "";
+let page = Math.max(1, Number.parseInt(params.get("page"), 10) || 1);
+
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  if (content) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function addLink(section, label, address) {
+  if (!address) return;
+  const target = new URL(address);
+  if (target.protocol !== "https:") return;
+  const anchor = element("a", label);
+  anchor.href = target.href;
+  section.append(anchor);
+}
+
+function makeCard(row) {
+  const item = element("article", "", "paper");
+  const meta = element("div", "", "paper-meta");
+  meta.append(element("span", [row.venue, row.year].filter(Boolean).join(" ") || "待核验会议"));
+  for (const tag of row.topics) {
+    meta.append(element("span", index.topics[tag], "paper-tag"));
+  }
+  const origin = { curated: "人工精选", auto: "自动核验", pending: "待核验" };
+  meta.append(element("span", origin[row.kind]));
+  item.append(meta, element("h3", row.title));
+  if (row.detail) item.append(element("p", row.detail));
+  const links = element("div", "", "paper-links");
+  if (row.paper && row.official && row.paper === row.official) {
+    addLink(links, "论文与会议出处", row.paper);
+  } else {
+    addLink(links, "论文原文", row.paper);
+    addLink(links, "官方会议信息", row.official);
+  }
+  addLink(links, row.source?.startsWith("https://papernotes.org/") ? "PaperNotes 导读" : "上游来源", row.source);
+  item.append(links);
+  return item;
+}
+
+function syncUrl() {
+  const state = new URLSearchParams();
+  for (const [key, input] of Object.entries(controls)) {
+    if (input.value) state.set(key, input.value);
+  }
+  if (direction) state.set("direction", direction);
+  if (page > 1) state.set("page", String(page));
+  history.replaceState(null, "", state.size ? "?" + state : location.pathname);
+}
+
+function render() {
+  const query = controls.query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const scope = controls.scope.value;
+  const rows = scope === "pending" ? index.pending.map((row) => ({ ...row, kind: "pending" })) : index.papers;
+  const matching = rows.filter((row) => {
+    if (scope && row.kind !== scope) return false;
+    if (direction && !row.topics.includes(direction)) return false;
+    if (controls.year.value && String(row.year) !== controls.year.value) return false;
+    if (controls.venue.value && row.venue !== controls.venue.value) return false;
+    const search = [row.title, row.detail, row.venue, row.year, ...row.topics.map((tag) => index.topics[tag])].join(" ").toLowerCase();
+    return query.every((key) => search.includes(key));
+  });
+  const pages = Math.max(1, Math.ceil(matching.length / pageSize));
+  page = Math.min(page, pages);
+  const start = (page - 1) * pageSize;
+  byId("papers").replaceChildren(...matching.slice(start, start + pageSize).map(makeCard));
+  byId("summary").textContent = matching.length
+    ? String(matching.length) + " 篇 · 显示 " + (start + 1) + "–" + Math.min(start + pageSize, matching.length)
+    : "没有匹配的论文。可调整搜索词或清除筛选。";
+  byId("results-title").textContent = scope === "pending" ? "待核验候选" : "论文";
+  byId("pagination").hidden = pages === 1;
+  byId("previous").disabled = page === 1;
+  byId("next").disabled = page === pages;
+  byId("page-count").textContent = page + " / " + pages;
+  for (const button of byId("topic-options").children) {
+    button.setAttribute("aria-pressed", String(button.dataset.topic === direction));
+  }
+  syncUrl();
+}
+
+function addOptions(control, options) {
+  for (const value of options) {
+    const option = element("option", String(value));
+    option.value = value;
+    control.append(option);
+  }
+}
+
+function init(data) {
+  index = data;
+  if (!Object.hasOwn(index.topics, direction)) direction = "";
+  byId("verified-count").textContent = index.papers.length;
+  byId("auto-count").textContent = index.papers.filter((paper) => paper.kind === "auto").length;
+  byId("pending-count").textContent = index.pending.length;
+  const combined = [...index.papers, ...index.pending];
+  addOptions(controls.year, [...new Set(combined.map((row) => row.year).filter(Boolean))].sort((a, b) => b - a));
+  addOptions(controls.venue, [...new Set(combined.map((row) => row.venue).filter(Boolean))].sort());
+  for (const [key, label] of [["", "全部方向"], ...Object.entries(index.topics)]) {
+    const button = element("button", label);
+    button.type = "button";
+    button.dataset.topic = key;
+    button.addEventListener("click", () => { direction = key; page = 1; render(); });
+    byId("topic-options").append(button);
+  }
+  for (const [key, input] of Object.entries(controls)) {
+    if (params.has(key)) input.value = params.get(key);
+    if (input.selectedIndex === -1) input.selectedIndex = 0;
+    input.addEventListener(key === "query" ? "input" : "change", () => { page = 1; render(); });
+  }
+  byId("reset").addEventListener("click", () => {
+    for (const control of Object.values(controls)) control.value = "";
+    direction = "";
+    page = 1;
+    render();
+  });
+  for (const [id, step] of [["previous", -1], ["next", 1]]) {
+    byId(id).addEventListener("click", () => {
+      page += step;
+      render();
+      byId("results-title").focus();
+    });
+  }
+  render();
+}
+
+fetch("./papers.json").then((response) => {
+  if (!response.ok) throw new Error("Unavailable index");
+  return response.json();
+}).then(init).catch((error) => {
+  byId("summary").textContent = "论文索引暂时无法加载，可从顶部 GitHub 链接查阅。";
+  console.error(error);
+});

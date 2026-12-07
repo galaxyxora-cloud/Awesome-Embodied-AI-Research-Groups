@@ -4,12 +4,15 @@
 
 A curated directory of embodied AI research groups, papers, and resources for VLA, WAM, and robot learning across aerial robots, robot arms, and dexterous hands.
 
+**[在线浏览论文索引](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/)** · [自动收录与待核验候选](auto-papers.md)
+
 ## Contents / 目录
 
 - [Start Here / 快速入门](#start-here)
 - [Related Collections / 相关整理](#related-collections)
 - [Research Groups / 研究团队](groups.md)
 - [Conference Papers 2024–2026 / 三年顶会论文](conference-papers.md)
+- [Automatic Paper Feed / 上游论文自动收录](auto-papers.md)
 - [Papers by Method / 按研究方向读论文](#papers-by-method)
 - [Papers by Embodiment / 按研究对象读论文](#papers-by-embodiment)
 - [Data, Benchmarks & Tools / 数据、基准与工具](resources.md)
@@ -28,6 +31,7 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 | VLA 怎么训练和执行 | [微调、强化学习与实时执行](papers/vla.md#training-and-execution) → [数据、基准与工具](resources.md) |
 | WAM 怎么结合预测和控制 | [串联预测](papers/wam.md#cascaded-wam) → [联合建模](papers/wam.md#joint-wam) → [世界模型如何支持 VLA](papers/wam.md#world-model-for-vla) |
 | 哪些团队在做我的研究对象 | [研究团队](groups.md) · [无人机](embodiments/uavs.md) · [机械臂](embodiments/arms.md) · [灵巧手](embodiments/hands.md) |
+| 筛选与搜索论文 | [在线论文索引](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/) · [自动收录](auto-papers.md#verified-papers) · [待核验候选](auto-papers.md#review-leads) |
 | 近三年各方向有哪些顶会论文 | [2026](conference-papers.md#year-2026) · [2025](conference-papers.md#year-2025) · [2024](conference-papers.md#year-2024) · [PaperNotes 分类](conference-papers.md#papernotes-categories) |
 | 怎么选实验资源 | [预训练权重与复现基线](models.md) · [数据下载](resources.md#training-data) · [机器人策略评测](resources.md#policy-evaluation) · [世界模型评测](resources.md#world-model-evaluation) |
 
@@ -76,7 +80,9 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 
 ## Upstream Maintenance / 自动维护
 
-[上游更新](upstream-updates.md)每周三北京时间 09:23 同步跟踪清单中的 GitHub 默认分支、Hugging Face 模型与数据修订，以及 PaperNotes 会议目录。只有内容发生变化时才提交新版快照。上游请求失败时保留上次成功的快照，失败详情见 Actions。新增论文和评测说明仍按原始来源核对。
+[上游更新](upstream-updates.md)每周三北京时间 09:23 同步跟踪清单中的 GitHub 默认分支、Hugging Face 模型与数据修订，以及 PaperNotes 会议目录。只有内容发生变化时才提交新版快照。上游请求失败时保留上次成功的结果，失败详情见 Actions。
+
+[自动收录](auto-papers.md)从 PaperNotes、VLA Handbook、Awesome-WAM 和 Awesome VLA for UAVs 发现候选。按 VLA、WAM、无人机、机械臂、灵巧手打标签，题名匹配到官方会议记录并找到原文后收录。暂缺会议出处或原文的候选进入待核验区。在线索引合并人工精选和已核验的自动条目。
 
 可在 [GitHub Actions](https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/actions/workflows/maintain.yml) 手动运行，也可编辑 [上游跟踪清单](.github/upstreams.json) 增减来源。Push 和 Pull Request 会检查站内文件与锚点。
 

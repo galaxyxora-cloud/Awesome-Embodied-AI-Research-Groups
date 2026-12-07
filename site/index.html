@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="具身智能论文索引。按 VLA、WAM、无人机、机械臂和灵巧手查找论文及正式会议出处。">
+  <title>具身智能论文索引</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#filters">跳到筛选</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="site-name" href="./">具身智能研究索引</a>
+      <nav aria-label="仓库资源">
+        <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/models.md">预训练权重</a>
+        <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/resources.md">数据与基准</a>
+        <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">具身智能论文索引</h1>
+        <p>从机器人策略到世界模型，查找论文原文和正式会议出处。</p>
+      </div>
+      <dl class="overview" aria-label="索引概况">
+        <div><dt>已收录</dt><dd id="verified-count">—</dd></div>
+        <div><dt>自动核验</dt><dd id="auto-count">—</dd></div>
+        <div><dt>待核验</dt><dd id="pending-count">—</dd></div>
+      </dl>
+    </section>
+    <section id="filters" class="filters" aria-label="筛选论文">
+      <fieldset id="topics">
+        <legend>研究方向</legend>
+        <div id="topic-options" class="topic-options"></div>
+      </fieldset>
+      <div class="controls">
+        <label class="search">
+          <span>搜索</span>
+          <input id="query" type="search" placeholder="论文标题、方向或会议" autocomplete="off">
+        </label>
+        <label><span>年份</span><select id="year"><option value="">全部年份</option></select></label>
+        <label><span>会议</span><select id="venue"><option value="">全部会议</option></select></label>
+        <label><span>收录状态</span><select id="scope">
+          <option value="">正式收录</option><option value="curated">人工精选</option>
+          <option value="auto">自动核验</option><option value="pending">待核验候选</option>
+        </select></label>
+        <button id="reset" type="button" class="reset">清除筛选</button>
+      </div>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <h2 id="results-title" tabindex="-1">论文</h2>
+        <p id="summary" role="status" aria-live="polite">正在加载论文索引…</p>
+      </div>
+      <div id="papers" class="paper-list"></div>
+      <nav id="pagination" class="pagination" aria-label="结果分页" hidden>
+        <button id="previous" type="button">上一页</button>
+        <span id="page-count"></span>
+        <button id="next" type="button">下一页</button>
+      </nav>
+    </section>
+    <noscript><p>可以在 GitHub 查阅 <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/conference-papers.md">顶会论文</a>和<a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/auto-papers.md">自动收录</a>。</p></noscript>
+  </main>
+  <footer class="shell">
+    <a href="https://papernotes.org/">PaperNotes 导读</a>
+    <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/auto-papers.md">自动收录说明</a>
+  </footer>
+</body>
+</html>

@@ -25,5 +25,19 @@
     "agibot-world/AgiBotWorld-Alpha",
     "real-stanford/DexUMI",
     "wangxiangyu0814/TravelUAV"
+  ],
+  "paper_sources": [
+    {
+      "repo": "sou350121/VLA-Handbook",
+      "file": "theory/foundation/paper_index.md"
+    },
+    {
+      "repo": "OpenMOSS/Awesome-WAM",
+      "file": "README.md"
+    },
+    {
+      "repo": "TheBrainLab/Awesome-VLA-UAVs",
+      "file": "README.md"
+    }
   ]
 }

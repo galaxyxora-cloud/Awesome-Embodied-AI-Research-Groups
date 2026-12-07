@@ -5,13 +5,17 @@ on:
     branches: [main]
     paths:
       - '**.md'
-      - '.github/maintain_upstreams.py'
+      - 'paper-feed.json'
+      - 'site/**'
+      - '.github/maintain_*.py'
       - '.github/upstreams.json'
       - '.github/workflows/maintain.yml'
   pull_request:
     paths:
       - '**.md'
-      - '.github/maintain_upstreams.py'
+      - 'paper-feed.json'
+      - 'site/**'
+      - '.github/maintain_*.py'
       - '.github/upstreams.json'
       - '.github/workflows/maintain.yml'
   workflow_dispatch:
@@ -22,7 +26,7 @@ permissions:
   contents: read
 
 jobs:
-  check-links:
+  check-index:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -30,14 +34,18 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: python3 .github/maintain_upstreams.py check-links
+      - name: Validate Markdown and build the site
+        run: |
+          python3 -B .github/maintain_upstreams.py check-links
+          node --check site/app.js
+          python3 -B .github/maintain_papers.py build-site
 
   refresh-upstreams:
     if: >-
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
       && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     permissions:
       contents: write
     concurrency:
@@ -48,19 +56,70 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
       - name: Fetch upstream revisions
+        id: revisions
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 .github/maintain_upstreams.py refresh
-      - name: Validate Markdown links
-        run: python3 .github/maintain_upstreams.py check-links
-      - name: Publish changed snapshot
+        run: python3 -B .github/maintain_upstreams.py refresh
+      - name: Verify and merge newly discovered papers
+        id: papers
+        continue-on-error: true
+        run: python3 -B .github/maintain_papers.py refresh
+      - name: Restore a failed paper snapshot
+        if: steps.papers.outcome == 'failure'
+        run: git restore -- paper-feed.json auto-papers.md
+      - name: Report source failures
+        if: steps.revisions.outcome == 'failure' || steps.papers.outcome == 'failure'
+        env:
+          REVISION_RESULT: ${{ steps.revisions.outcome }}
+          PAPER_RESULT: ${{ steps.papers.outcome }}
         run: |
-          git add -- upstream-updates.md
-          if git diff --cached --quiet -- upstream-updates.md; then
+          echo "::warning::Revision refresh: $REVISION_RESULT. Paper refresh: $PAPER_RESULT. Retained the last valid output for any failed step."
+          if [ "$REVISION_RESULT" = failure ] && [ "$PAPER_RESULT" = failure ]; then
+            exit 1
+          fi
+      - name: Validate outputs
+        run: |
+          python3 -B .github/maintain_upstreams.py check-links
+          python3 -B .github/maintain_papers.py build-site
+      - name: Commit changed snapshots
+        run: |
+          git add -- upstream-updates.md paper-feed.json auto-papers.md
+          if git diff --cached --quiet; then
             echo 'No upstream changes to publish.'
             exit 0
           fi
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'Update upstream resource revisions'
+              commit -m 'Update upstream revisions and verified papers'
           git push
+
+  deploy-index:
+    needs: [check-index, refresh-upstreams]
+    if: >-
+      !cancelled() &&
+      ((github.event_name == 'push' && needs.check-index.result == 'success')
+      || needs.refresh-upstreams.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: paper-index-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - run: python3 -B .github/maintain_papers.py build-site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -27,7 +27,7 @@ HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.MULTILINE)
 def fetch(url, *, github=False):
     command = [
         "curl", "--fail", "--silent", "--show-error", "--location",
-        "--max-redirs", "3", "--max-time", "15", "--retry", "1",
+        "--max-redirs", "3", "--max-time", "15", "--retry", "1", "--retry-all-errors",
         "--proto", "=https", "--proto-redir", "=https",
         "--user-agent", "embodied-ai-research-directory",
     ]

@@ -1,0 +1,426 @@
+"""Import source-listed papers after matching an official conference record."""
+
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from html import unescape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import shutil
+from urllib.parse import urljoin, urlsplit
+
+from maintain_upstreams import CONFIG, PAPER_NOTES, ROOT, PaperNotesIndex, fetch, repo_id
+
+
+FEED = ROOT / "paper-feed.json"
+REPORT = ROOT / "auto-papers.md"
+
+TOPICS = {
+    "vla": "VLA",
+    "wam": "WAM",
+    "uav": "无人机",
+    "arms": "机械臂",
+    "hands": "灵巧手",
+    "data": "数据与评测",
+}
+TOPIC_PATTERNS = {
+    "vla": r"\b(?:[a-z0-9]+[-_])?vla\b|vision[\W_]+language[\W_]+action",
+    "wam": r"world[\W_]*action|robot[\w -]*world model|embodied world model|video[\W_]+action|video (?:prediction|generation).{0,45}(?:manipulat|visuomotor|robot)",
+    "uav": r"\buavs?\b|\bdrones?\b|quadrotor|unmanned aerial|aerial (?:robot|navigation|manipulation|vision|vehicle)",
+    "arms": r"robot(?:ic)? (?:arm|manipulation|grasp)|bimanual|dual[- ]arm|tabletop manipulation|visuomotor (?:control|policy)",
+    "hands": r"robotic hands?|robot hands?|multifinger|multi[- ]finger|dexterous (?:hand|grasp|manipulation)|cross[- ]hand|hand[- ]centric|in[- ]hand|dexgrasp|dexumi|unidex",
+}
+RULES = {name: re.compile(pattern, re.I) for name, pattern in TOPIC_PATTERNS.items()}
+RELATED_WAM = re.compile(r"world models?.{0,35}(?:policy|control|robot|manipulation)|(?:control|robot|manipulation).{0,35}world models?", re.I)
+YEAR = re.compile(r'<a id="y(\d{4})-(\w+)"></a>')
+CURATED = re.compile(r'<a id="conf-[^"]+"></a>\[([^\]]+)\]\((https://[^\s)]+)\)')
+LINK = re.compile(r'\[([^\]\n]+)\]\((https://[^\s)]+)\)')
+MLR = {2024: {"ICML": 235, "CoRL": 270}, 2025: {"ICML": 267, "CoRL": 305}, 2026: {"ICML": 306}}
+
+
+class Links(HTMLParser):
+    def __init__(self, content):
+        super().__init__()
+        self.links = []
+        self.href = ""
+        self.parts = []
+        self.feed(content)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.href = dict(attrs).get("href") or ""
+            self.parts = []
+
+    def handle_data(self, text):
+        if self.href:
+            self.parts.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.href:
+            label = " ".join("".join(self.parts).split())
+            self.links.append((self.href, label))
+            self.href = ""
+
+
+def text(value):
+    return " ".join(unescape(re.sub(r"<[^>]*>", " ", value)).split())
+
+
+def title_key(title):
+    return "".join(char for char in unescape(title).casefold() if char.isalnum())
+
+
+def topics(title, *, robotics=False):
+    result = [name for name, pattern in RULES.items() if pattern.search(title)]
+    if "wam" not in result and (RELATED_WAM.search(title) or (robotics and re.search(r"\bworld models?\b", title, re.I))):
+        result.append("wam")
+    return result
+
+
+def data_url(link):
+    url = urlsplit(link)
+    return url.scheme == "https" and bool(url.hostname) and not url.username and not url.password
+
+
+def publication_key(url):
+    parts = urlsplit(url)
+    path = parts.path
+    if parts.hostname and parts.hostname.endswith("thecvf.com"):
+        path = re.sub(r"/(?:html|papers)/", "/", path)
+        path = re.sub(r"\.(?:html|pdf)$", "", path)
+    elif parts.hostname == "roboticsproceedings.org" or parts.hostname == "www.roboticsproceedings.org":
+        return "rss" + re.sub(r"\.(?:html|pdf)$", "", path)
+    elif parts.hostname == "arxiv.org":
+        path = re.sub(r"^/(?:pdf|abs)/", "/", path)
+        path = re.sub(r"(?:v\d+)?(?:\.pdf)?$", "", path)
+    return f"{parts.hostname}{path.rstrip('/')}"
+
+
+def curated_papers():
+    rows = []
+    year = group = None
+    for line in (ROOT / "conference-papers.md").read_text(encoding="utf-8").splitlines():
+        section = YEAR.search(line)
+        if section:
+            year, group = int(section[1]), section[2]
+        item = CURATED.search(line)
+        if not item:
+            continue
+        cells = line.strip("| ").split(" | ")
+        title, link = item.groups()
+        main_url = link
+        if "openaccess.thecvf.com" in link and "/papers/" in link and link.endswith("_paper.pdf"):
+            main_url = link.replace("/papers/", "/html/").removesuffix(".pdf") + ".html"
+        tags = [group if group != "hand" else "hands"]
+        positioning = cells[2]
+        tags.extend(tag for tag in topics(title) if tag not in tags)
+        for tag, words in (("arms", r"机械臂|双臂|单臂"), ("hands", r"多指|灵巧手"), ("uav", r"无人机|空中导航|空中操作")):
+            if tag not in tags and re.search(words, positioning):
+                tags.append(tag)
+        rows.append({
+            "title": title, "year": year, "venue": cells[1], "topics": tags,
+            "paper": link, "official": main_url, "detail": cells[2], "kind": "curated",
+        })
+    return rows
+
+
+def safe_fetch(url):
+    try:
+        return fetch(url)
+    except (OSError, RuntimeError) as error:
+        print(f"Source unavailable: {error}", flush=True)
+        return ""
+
+
+def mlr_volumes(years):
+    volumes = {year: MLR.get(year, {}).copy() for year in years}
+    if all({"CoRL", "ICML"} <= set(entries) for entries in volumes.values()):
+        return volumes
+    for entry in re.findall(r"<li\b[^>]*>(.*?)</li>", safe_fetch("https://proceedings.mlr.press/"), re.S):
+        label = text(entry)
+        volume = re.search(r"\bVolume (\d+)\b", label)
+        conference = re.search(
+            r"\b(ICML|CoRL|International Conference on Machine Learning|Conference on Robot Learning) (20\d{2})\b",
+            label,
+        )
+        if volume and conference and "workshop" not in label.lower():
+            year = int(conference[2])
+            if year in volumes:
+                venue = "ICML" if conference[1] in {"ICML", "International Conference on Machine Learning"} else "CoRL"
+                volumes[year].setdefault(venue, int(volume[1]))
+    return volumes
+
+
+def official_sources(editions, years):
+    sources = []
+    for year, volumes in mlr_volumes(years).items():
+        for venue, volume in volumes.items():
+            sources.append((venue, year, "mlr", f"https://proceedings.mlr.press/v{volume}/"))
+        sources.append(("RSS", year, "rss", f"https://roboticsproceedings.org/rss{year-2004:02d}/"))
+    for year, venue in sorted(editions):
+        if year not in years:
+            continue
+        if venue in {"CVPR", "ICCV"}:
+            sources.append((venue, year, "cvf", f"https://openaccess.thecvf.com/{venue}{year}?day=all"))
+        elif venue == "ICLR":
+            sources.append((venue, year, "book", f"https://proceedings.iclr.cc/paper_files/paper/{year}"))
+        elif venue == "NeurIPS":
+            sources.append((venue, year, "book", f"https://proceedings.neurips.cc/paper_files/paper/{year}"))
+            sources.append((venue, year, "event", f"https://neurips.cc/virtual/{year}/papers.html"))
+        elif venue == "ECCV":
+            sources.append((venue, year, "eccv", f"https://eccv.ecva.net/Conferences/{year}/AcceptedPapers"))
+    if 2024 in years:
+        sources.append(("ECCV", 2024, "ecva", "https://www.ecva.net/papers.php"))
+    return sources
+
+
+def official_index(source):
+    venue, year, kind, address = source
+    html = safe_fetch(address)
+    papers = []
+    if kind == "mlr":
+        for block in re.split(r'<div class="paper">', html)[1:]:
+            name = re.search(r'<p class="title">(.*?)</p>', block, re.S)
+            if not name:
+                continue
+            links = Links(block).links
+            official = next((url for url, label in links if label == "abs"), "")
+            original = next((url for url, label in links if label == "Download PDF"), "")
+            if urlsplit(official).hostname == "proceedings.mlr.press" and data_url(original):
+                papers.append((text(name[1]), official, original))
+    elif kind == "ecva":
+        blocks = re.split(r'<dt class="ptitle">', html)[1:]
+        for block in blocks:
+            articles = Links(block).links
+            if not articles:
+                continue
+            href, name = articles[0]
+            pdf = next((url for url, label in articles if label.lower() == "pdf"), "")
+            if f"eccv_{year}/" in href and pdf:
+                papers.append((name, urljoin(address, href), urljoin(address, pdf)))
+    else:
+        for href, name in Links(html).links:
+            if not name:
+                continue
+            link = urljoin(address, href)
+            candidate = urlsplit(link)
+            if candidate.hostname != urlsplit(address).hostname:
+                continue
+            path = candidate.path
+            pdf = ""
+            if kind == "rss" and re.fullmatch(rf"/rss{year-2004:02d}/p\d+\.html", path):
+                pdf = link.removesuffix(".html") + ".pdf"
+            elif kind == "cvf" and re.fullmatch(rf"/content/{venue}{year}/html/[^/]+_paper\.html", path):
+                pdf = link.replace("/html/", "/papers/").removesuffix(".html") + ".pdf"
+            elif kind == "book" and re.fullmatch(rf"/paper_files/paper/{year}/hash/[a-f0-9]+-Abstract-[^/]+\.html", path):
+                pdf = link.replace("/hash/", "/file/").replace("-Abstract-", "-Paper-").removesuffix(".html") + ".pdf"
+            elif kind in {"event", "eccv"} and re.fullmatch(rf"/virtual/{year}/(?:loc/[^/]+/)?poster/\d+/?", path):
+                papers.append((name, link, ""))
+            if pdf:
+                papers.append((name, link, pdf))
+    if html and not papers:
+        print(f"No official paper titles parsed: {address}", flush=True)
+    print(f"{venue} {year} {kind}: {len(papers)} official records", flush=True)
+    return [(title, year, venue, official, pdf) for title, official, pdf in papers]
+
+
+def notes_candidates(edition, category):
+    year, venue = edition
+    address = f"{PAPER_NOTES}{venue}{year}/{category}/"
+    prefix = urlsplit(address).path
+    for href, title in Links(safe_fetch(address)).links:
+        link = urljoin(address, href)
+        target = urlsplit(link)
+        if target.hostname != "papernotes.org" or not re.fullmatch(re.escape(prefix) + r"[^/]+/?", target.path):
+            continue
+        tags = topics(title, robotics=category == "robotics")
+        if tags:
+            yield {"title": title, "topics": tags, "source": link, "year": year, "venue": venue}
+
+
+def github_candidates(spec):
+    repo = repo_id(spec["repo"])
+    filename = spec["file"]
+    if not re.fullmatch(r"(?:[a-zA-Z0-9_.-]+/)*[a-zA-Z0-9_.-]+\.md", filename) or ".." in filename.split("/"):
+        raise ValueError(f"Invalid upstream Markdown path: {filename}")
+    address = f"https://raw.githubusercontent.com/{repo}/main/{filename}"
+    for line in safe_fetch(address).splitlines():
+        front = line.split("|", 2)[1].strip() if line.startswith("|") else ""
+        quoted = re.findall(r'["“]([^"”]{9,220})["”]', line)
+        names = quoted + [name for name, _ in LINK.findall(line)]
+        if front and not front.startswith("["):
+            names.append(front.replace("**", "").strip(" *"))
+            subtitle = re.search(r"\*\*[^*]+\*\*\s*[-–:]\s*\*?(.+)", front)
+            if subtitle:
+                names.append(subtitle[1].strip(" *"))
+        for raw in names:
+            name = text(raw)
+            tags = topics(name, robotics=True)
+            if tags and 10 <= len(name) <= 250:
+                yield {
+                    "title": name, "topics": tags,
+                    "source": f"https://github.com/{repo}/blob/main/{filename}",
+                    "year": None, "venue": None,
+                }
+
+
+def event_original(address):
+    html = safe_fetch(address)
+    for href, label in Links(html).links:
+        url = urljoin(address, href)
+        parts = urlsplit(url)
+        if data_url(url) and (
+            (parts.hostname == "arxiv.org" and re.fullmatch(r"/(?:abs|pdf)/\d{4}\.\d{4,5}(?:v\d+)?(?:\.pdf)?", parts.path))
+            or (parts.hostname in {"media.neurips.cc", "neurips.cc", "eccv.ecva.net", "www.ecva.net"} and parts.path.endswith(".pdf") and re.search("paper|download|pdf", label, re.I))
+        ):
+            return url
+    return ""
+
+
+def ordering(row):
+    return (-row["year"], row["venue"].casefold(), row["title"].casefold())
+
+
+def refresh():
+    latest = datetime.now(timezone(timedelta(hours=8))).year
+    years = range(latest - 2, latest + 1)
+    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    index = PaperNotesIndex()
+    index.feed(safe_fetch(PAPER_NOTES))
+    known = ROOT / "upstream-updates.md"
+    if known.exists():
+        for venue, year in re.findall(r"https://papernotes\.org/([A-Za-z]+)(20\d{2})/", known.read_text(encoding="utf-8")):
+            index.editions.add((int(year), venue))
+    supported = {"CVPR", "ICCV", "ECCV", "ICLR", "NeurIPS", "ICML", "CoRL", "RSS"}
+    editions = {item for item in index.editions if item[0] in years and item[1] in supported}
+    args = [(item, category) for item in sorted(editions) for category in ("robotics", "video_generation")]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        official_jobs = [pool.submit(official_index, spec) for spec in official_sources(editions, years)]
+        note_jobs = [pool.submit(lambda pair: list(notes_candidates(*pair)), pair) for pair in args]
+        github_jobs = [pool.submit(lambda spec: list(github_candidates(spec)), spec) for spec in config["paper_sources"]]
+        registry = defaultdict(list)
+        for future in official_jobs:
+            for record in future.result():
+                registry[title_key(record[0])].append(record)
+        candidates = [row for future in [*note_jobs, *github_jobs] for row in future.result()]
+    if not registry or not candidates:
+        raise RuntimeError("No official records or upstream candidates were read; previous paper feed retained.")
+
+    curated = curated_papers()
+    curated_ids = {publication_key(row["official"]) for row in curated}
+    curated_titles = {title_key(row["title"]) for row in curated}
+    old = json.loads(FEED.read_text(encoding="utf-8")) if FEED.exists() else {"papers": [], "pending": []}
+    accepted = {}
+    pending = {}
+    for row in old["papers"]:
+        key = title_key(row["title"])
+        tags = topics(row["title"], robotics="/robotics/" in row["source"] or row["source"].startswith("https://github.com/"))
+        if tags and key not in curated_titles and publication_key(row["official"]) not in curated_ids:
+            accepted[key] = {**row, "topics": tags}
+    for row in old["pending"]:
+        tags = topics(row["title"], robotics="/robotics/" in row["source"] or row["source"].startswith("https://github.com/"))
+        if tags:
+            pending[title_key(row["title"])] = {**row, "topics": tags}
+
+    # Prefer a dated PaperNotes category and then preserve stable source ordering.
+    candidates.sort(key=lambda row: (-(row["year"] or 0), row["source"]))
+    remaining = {}
+    for candidate in candidates:
+        key = title_key(candidate["title"])
+        if key in curated_titles or key in accepted:
+            pending.pop(key, None)
+            continue
+        if candidate["venue"]:
+            matches = [row for row in registry[key] if row[1:3] == (candidate["year"], candidate["venue"])]
+        else:
+            matches = registry[key]
+        if any(publication_key(row[3]) in curated_ids for row in matches):
+            pending.pop(key, None)
+            continue
+        pending.setdefault(key, candidate)
+        if matches and len({row[1:3] for row in matches}) == 1:
+            record = max(matches, key=lambda row: bool(row[4]))
+            if key not in remaining or (record[4] and not remaining[key][1][4]):
+                remaining[key] = (candidate, record)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        jobs = {key: pool.submit(event_original, record[3]) for key, (_, record) in remaining.items() if not record[4]}
+        for key, (candidate, (title, year, venue, official, pdf)) in remaining.items():
+            original = pdf or jobs[key].result()
+            if original:
+                accepted[key] = {
+                    "title": title, "year": year, "venue": venue, "topics": candidate["topics"],
+                    "paper": original, "official": official, "kind": "auto", "source": candidate["source"],
+                }
+                pending.pop(key, None)
+
+    pending_rows = sorted(
+        (row for key, row in pending.items() if key not in curated_titles and key not in accepted),
+        key=lambda row: (-(row["year"] or 0), row["title"].casefold()),
+    )
+    payload = {"papers": sorted(accepted.values(), key=ordering), "pending": pending_rows[:40]}
+    write_if_changed(FEED, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    write_if_changed(REPORT, report(payload))
+    print(f"{len(payload['papers'])} automatically verified papers, {len(payload['pending'])} displayed review leads.")
+
+
+def write_if_changed(path, content):
+    if not path.exists() or path.read_text(encoding="utf-8") != content:
+        path.write_text(content, encoding="utf-8", newline="\n")
+
+
+def field(value):
+    return value.replace("&", "&amp;").replace("<", "&lt;").replace("|", "&#124;").replace("[", "&#91;").replace("]", "&#93;")
+
+
+def report(payload):
+    lines = [
+        "# Automatic Paper Feed / 上游论文自动收录", "",
+        "[返回目录](README.md) · [人工精选论文](conference-papers.md) · [上游更新](upstream-updates.md)", "",
+        "从 PaperNotes 和上游仓库发现候选，用官方论文集或会议记录核对题名和会议，并添加可追溯的原文入口。方向标签由规则生成，同一篇论文可以跨方向。",
+        "",
+        "[正式收录](#verified-papers) · [待核验候选](#review-leads)", "",
+        '<a id="verified-papers"></a>', "", "## 正式收录", "",
+        "| 论文 | 方向 | 会议 | 原文 | 发现来源 |", "| --- | --- | --- | --- | --- |",
+    ]
+    for row in payload["papers"]:
+        tags = " · ".join(TOPICS[tag] for tag in row["topics"])
+        lines.append(f"| {field(row['title'])} | {tags} | [{row['venue']} {row['year']}]({row['official']}) | [论文原文]({row['paper']}) | [上游]({row['source']}) |")
+    lines.extend([
+        "", '<a id="review-leads"></a>', "", "## 待核验候选", "",
+        "最多显示 40 条候选。这里的会议线索来自发现来源，正式收录以完成题名、会议与原文核对为准。", "",
+        "| 候选论文 | 方向 | 会议线索 | 来源 |", "| --- | --- | --- | --- |",
+    ])
+    for row in payload["pending"]:
+        tags = " · ".join(TOPICS[tag] for tag in row["topics"])
+        hint = f"{row['venue']} {row['year']}" if row["venue"] else "上游清单"
+        lines.append(f"| {field(row['title'])} | {tags} | {hint} | [来源]({row['source']}) |")
+    return "\n".join(lines) + "\n"
+
+
+def build_site(destination):
+    feed = json.loads(FEED.read_text(encoding="utf-8"))
+    destination.mkdir(parents=True, exist_ok=True)
+    for name in ("index.html", "styles.css", "app.js"):
+        shutil.copyfile(ROOT / "site" / name, destination / name)
+    data = {
+        "topics": TOPICS,
+        "papers": sorted([*curated_papers(), *feed["papers"]], key=ordering),
+        "pending": feed["pending"],
+    }
+    (destination / "papers.json").write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("refresh", "build-site"))
+    parser.add_argument("--output", type=Path, default=ROOT / "_site")
+    options = parser.parse_args()
+    if options.command == "refresh":
+        refresh()
+    else:
+        build_site(options.output)
