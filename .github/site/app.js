@@ -10,6 +10,10 @@ const params = new URLSearchParams(location.search);
 let direction = params.get("direction") || "";
 let page = Math.max(1, Number.parseInt(params.get("page"), 10) || 1);
 
+const preprints = byId("preprint-search");
+if (location.hash === "#preprint-search") preprints.open = true;
+byId("preprint-shortcut").addEventListener("click", () => { preprints.open = true; });
+
 function element(tag, content, className) {
   const node = document.createElement(tag);
   if (content) node.textContent = content;
@@ -72,7 +76,8 @@ function syncUrl() {
   }
   if (direction) state.set("direction", direction);
   if (page > 1) state.set("page", String(page));
-  history.replaceState(null, "", state.size ? "?" + state : location.pathname);
+  const search = state.size ? "?" + state : "";
+  history.replaceState(null, "", location.pathname + search + location.hash);
 }
 
 function render() {

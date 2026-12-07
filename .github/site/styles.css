@@ -58,6 +58,14 @@ legend, .control-label { margin-bottom: 7px; color: var(--ink); font-size: .87re
 .controls label { display: grid; }
 .controls input, .controls select { color: var(--ink); min-width: 0; width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 7px; background: #fff; padding: 7px 10px; }
 .reset { min-height: 42px; border: 0; border-radius: 7px; padding: 7px 9px; color: var(--green); background: var(--soft-green); white-space: nowrap; }
+.preprints { margin-top: 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft-green); scroll-margin-top: 18px; }
+.preprints summary { padding: 10px 16px; color: var(--green); cursor: pointer; font-weight: 690; }
+.preprints summary .translation { padding-left: 1.25em; }
+.preprint-content { padding: 0 16px 16px; }
+.preprint-content p { color: var(--muted); margin-bottom: 12px; font-size: .9rem; }
+.preprint-links { display: flex; flex-wrap: wrap; gap: 7px; }
+.preprint-links a { padding: 5px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+.preprint-links a:hover { text-decoration: underline; }
 .results { margin-top: 32px; }
 .results-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .results-heading h2 { font-size: 1.42rem; }

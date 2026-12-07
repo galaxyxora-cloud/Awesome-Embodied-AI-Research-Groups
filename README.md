@@ -5,9 +5,12 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 *具身智能研究团队、代表论文与开放资源索引，聚焦 **Vision–Language–Action（VLA）**、**World–Action Models（WAM）**，以及无人机、机械臂和灵巧手上的研究。*
 
 
-[Paper index](#paper-index) · [Research groups](groups.md) · [Pretrained checkpoints](models.md) · [Data and benchmarks](resources.md) · [Upstream updates](upstream-updates.md)
+**[Search Papers Online ↗](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/)** · **[Browse the Repository Index](#paper-index)** · **[Find Preprints](#preprint-search)**<br>
+<sub>[在线搜索和筛选 ↗](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/) · [在仓库内查阅论文](#paper-index) · [检索预印本](#preprint-search)</sub>
 
-*[论文索引](#paper-index) · [研究团队](groups.md) · [预训练权重](models.md) · [数据与基准](resources.md) · [上游更新](upstream-updates.md)*
+[Research groups](groups.md) · [Pretrained checkpoints](models.md) · [Data and benchmarks](resources.md) · [Upstream updates](upstream-updates.md)
+
+*[研究团队](groups.md) · [预训练权重](models.md) · [数据与基准](resources.md) · [上游更新](upstream-updates.md)*
 
 <!-- BEGIN GENERATED PAPER INDEX -->
 
@@ -33,6 +36,16 @@ Choose a research track to jump to its preview. Select a paper title to open the
 | [Data and Evaluation](#index-data)<br><sub>数据与评测</sub> | 7 | [VLA-Arena](https://proceedings.mlr.press/v306/zhang26cp.html)<br><sub>视觉–语言–动作模型开源评测框架</sub> |
 
 **[Full Repository Index](paper-index.md)** · [By Conference and Year](conference-papers.md) · [Pending Review](auto-papers.md#review-leads)<br><sub>[仓库内完整索引](paper-index.md) · [按会议与年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads)</sub>
+
+### Preprint Search
+
+*预印本检索*
+
+These links open live arXiv searches. Results are separate from the verified paper index.
+
+*以下链接直达 arXiv 实时检索，搜索结果独立于已核验论文索引。*
+
+[VLA](https://arxiv.org/search/?query=%22vision-language-action%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [WAM](https://arxiv.org/search/?query=%22world+action+model%22+OR+%22world+action+models%22+OR+%22robot+world+model%22+OR+%22robot+world+models%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [UAVs](https://arxiv.org/search/?query=%22aerial+navigation%22+OR+%22aerial+manipulation%22+OR+%22drone+navigation%22+OR+%22UAV+navigation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [Robot Arms](https://arxiv.org/search/?query=%22robotic+manipulation%22+OR+%22robot+arm%22+OR+%22bimanual+manipulation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [Dexterous Hands](https://arxiv.org/search/?query=%22dexterous+manipulation%22+OR+%22dexterous+hand%22+OR+%22in-hand+manipulation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [Recent Robotics](https://arxiv.org/list/cs.RO/recent) · [Search arXiv](https://arxiv.org/search/)<br><sub>[视觉–语言–动作模型](https://arxiv.org/search/?query=%22vision-language-action%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [世界动作模型](https://arxiv.org/search/?query=%22world+action+model%22+OR+%22world+action+models%22+OR+%22robot+world+model%22+OR+%22robot+world+models%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [无人机](https://arxiv.org/search/?query=%22aerial+navigation%22+OR+%22aerial+manipulation%22+OR+%22drone+navigation%22+OR+%22UAV+navigation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [机械臂](https://arxiv.org/search/?query=%22robotic+manipulation%22+OR+%22robot+arm%22+OR+%22bimanual+manipulation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [灵巧手](https://arxiv.org/search/?query=%22dexterous+manipulation%22+OR+%22dexterous+hand%22+OR+%22in-hand+manipulation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [机器人学近期论文](https://arxiv.org/list/cs.RO/recent) · [arXiv 关键词检索](https://arxiv.org/search/)</sub>
 
 <a id="index-vla"></a>
 
@@ -176,7 +189,7 @@ Choose a research track to jump to its preview. Select a paper title to open the
 | --- | --- | --- |
 | Conference reading notes<br><sub>顶会导读</sub> | [AI Paper Notes](https://papernotes.org/) | Chinese notes by conference and topic. See the [conference paper index](conference-papers.md#papernotes-categories) for embodied AI categories.<br><sub>按会议与主题浏览中文导读。近期具身智能的分类入口见[顶会论文索引](conference-papers.md#papernotes-categories)。</sub> |
 | VLA | [VLA Handbook · sou350121](https://github.com/sou350121/VLA-Handbook/tree/main) | Chinese theory, papers, and deployment guides · sou350121](https://github.com/sou350121/VLA-Handbook/tree/main) · [Paper index](https://github.com/sou350121/VLA-Handbook/blob/main/theory/foundation/paper_index.md) · [Deployment guide](https://github.com/sou350121/VLA-Handbook/blob/main/deployment/README.md)<br><sub>中文理论、论文与部署路线 · [论文索引](https://github.com/sou350121/VLA-Handbook/blob/main/theory/foundation/paper_index.md) · [部署导航](https://github.com/sou350121/VLA-Handbook/blob/main/deployment/README.md)</sub> |
-| WAM | [Awesome-WAM · OpenMOSS](https://github.com/OpenMOSS/Awesome-WAM) | Paper taxonomy and reading notes · OpenMOSS](https://github.com/OpenMOSS/Awesome-WAM) · [Survey](https://arxiv.org/abs/2605.12090) · [Benchmark leaderboard](https://openmoss.ai/Awesome-WAM/leaderboard/)<br><sub>论文分类与阅读笔记 · [综述](https://arxiv.org/abs/2605.12090) · [基准榜单](https://openmoss.ai/Awesome-WAM/leaderboard/)</sub> |
+| WAM | [Awesome-WAM · OpenMOSS](https://github.com/OpenMOSS/Awesome-WAM) | Paper taxonomy and reading notes · [Survey](https://arxiv.org/abs/2605.12090) · [Benchmark leaderboard](https://openmoss.ai/Awesome-WAM/leaderboard/)<br><sub>论文分类与阅读笔记 · [综述](https://arxiv.org/abs/2605.12090) · [基准榜单](https://openmoss.ai/Awesome-WAM/leaderboard/)</sub> |
 | VLA | [Awesome VLA · junzheyi](https://github.com/junzheyi/awesome-vla) | Models, open checkpoints, and benchmarks<br><sub>模型、开放权重与基准</sub> |
 | WAM | [Awesome World-Action Models · RCL Robotics](https://rcl-robotics.github.io/Awesome-World-Action-Models/) | Surveys, paper indexes, and reading reports<br><sub>综述、论文索引与阅读报告</sub> |
 | WAM | [World Action Models: A Survey](https://world-action-models.github.io/) | Method taxonomy based on how world modeling and action generation interact<br><sub>按世界建模与动作生成方式组织的方法谱系</sub> |

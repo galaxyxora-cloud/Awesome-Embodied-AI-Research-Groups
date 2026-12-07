@@ -3,13 +3,13 @@
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-from html import unescape
+from html import escape, unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import shutil
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 
 from maintain_upstreams import CONFIG, PAPER_NOTES, ROOT, PaperNotesIndex, fetch, repo_id
 from maintain_translations import translate_titles
@@ -18,6 +18,8 @@ from maintain_translations import translate_titles
 FEED = CONFIG.with_name("paper-feed.json")
 REPORT = ROOT / "auto-papers.md"
 TRANSLATIONS = CONFIG.with_name("title_translations.json")
+PAPER_SITE = "https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/"
+ARXIV_SEARCH = "https://arxiv.org/search/"
 
 TOPICS = {
     "vla": {"en": "Vision-Language-Action (VLA)", "zh": "视觉–语言–动作模型", "short": "VLA"},
@@ -26,6 +28,13 @@ TOPICS = {
     "arms": {"en": "Robot Arms", "zh": "机械臂"},
     "hands": {"en": "Dexterous Hands", "zh": "灵巧手"},
     "data": {"en": "Data and Evaluation", "zh": "数据与评测"},
+}
+PREPRINT_QUERIES = {
+    "vla": '"vision-language-action"',
+    "wam": '"world action model" OR "world action models" OR "robot world model" OR "robot world models"',
+    "uav": '"aerial navigation" OR "aerial manipulation" OR "drone navigation" OR "UAV navigation"',
+    "arms": '"robotic manipulation" OR "robot arm" OR "bimanual manipulation"',
+    "hands": '"dexterous manipulation" OR "dexterous hand" OR "in-hand manipulation"',
 }
 TOPIC_PATTERNS = {
     "vla": r"\b(?:[a-z0-9]+[-_])?vla\b|vision[\W_]+language[\W_]+action",
@@ -383,6 +392,20 @@ def pair(english, chinese):
     return f"{english}<br><sub>{chinese}</sub>"
 
 
+def preprint_links():
+    for tag, query in PREPRINT_QUERIES.items():
+        label = TOPICS[tag]
+        params = urlencode({
+            "query": query,
+            "searchtype": "all",
+            "abstracts": "hide",
+            "order": "-announced_date_first",
+        })
+        yield label.get("short", label["en"]), label["zh"], f"{ARXIV_SEARCH}?{params}"
+    yield "Recent Robotics", "机器人学近期论文", "https://arxiv.org/list/cs.RO/recent"
+    yield "Search arXiv", "arXiv 关键词检索", ARXIV_SEARCH
+
+
 def track_labels(tags):
     english = " · ".join(TOPICS[tag]["en"] for tag in tags)
     chinese = " · ".join(TOPICS[tag]["zh"] for tag in tags)
@@ -507,13 +530,20 @@ def build_repo_index(feed, translations):
         "", pair("**[Full Repository Index](paper-index.md)** · [By Conference and Year](conference-papers.md) · [Pending Review](auto-papers.md#review-leads)",
                  "[仓库内完整索引](paper-index.md) · [按会议与年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads)"), "",
     ])
-    site = "https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/"
+    searches = list(preprint_links())
+    overview.extend([
+        "### Preprint Search", "", "*预印本检索*", "",
+        "These links open live arXiv searches. Results are separate from the verified paper index.", "",
+        "*以下链接直达 arXiv 实时检索，搜索结果独立于已核验论文索引。*", "",
+        pair(" · ".join(f"[{en}]({url})" for en, _, url in searches),
+             " · ".join(f"[{zh}]({url})" for _, zh, url in searches)), "",
+    ])
     full = [
         "# Embodied AI Paper Index", "", "*具身智能论文索引*", "",
         pair("[Repository Home](README.md#paper-index) · [By Conference and Year](conference-papers.md) · [Pending Review](auto-papers.md#review-leads) · "
-             f"[Search and Filter]({site})",
+             f"[Search and Filter]({PAPER_SITE}) · [Preprint Search](README.md#preprint-search)",
              "[仓库首页](README.md#paper-index) · [按会议与年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads) · "
-             f"[搜索和筛选]({site})"), "",
+             f"[搜索和筛选]({PAPER_SITE}) · [预印本检索](README.md#preprint-search)"), "",
         totals, "",
         "Select a title to open the original paper. Papers spanning several tracks can appear in multiple sections.", "",
         "*点击标题可打开论文原文，跨方向论文可以出现在多个列表中。*", "",
@@ -547,8 +577,15 @@ def build_repo_index(feed, translations):
 def build_site(destination, feed):
     translations = require_translations(feed)
     destination.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "styles.css", "app.js"):
-        shutil.copyfile(CONFIG.parent / "site" / name, destination / name)
+    source = CONFIG.with_name("site")
+    for name in ("styles.css", "app.js"):
+        shutil.copyfile(source / name, destination / name)
+    index = (source / "index.html").read_text(encoding="utf-8")
+    searches = "\n".join(
+        f'          <a href="{escape(url)}">{escape(en)}<span class="translation" lang="zh-CN">{escape(zh)}</span></a>'
+        for en, zh, url in preprint_links()
+    )
+    write_if_changed(destination / "index.html", index.replace("          <!-- PREPRINT SEARCH LINKS -->", searches))
     data = {
         "topics": TOPICS,
         "papers": [{**row, "title_zh": translations[row["title"]]} for row in merged_papers(feed)],

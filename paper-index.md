@@ -2,7 +2,7 @@
 
 *具身智能论文索引*
 
-[Repository Home](README.md#paper-index) · [By Conference and Year](conference-papers.md) · [Pending Review](auto-papers.md#review-leads) · [Search and Filter](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/)<br><sub>[仓库首页](README.md#paper-index) · [按会议与年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads) · [搜索和筛选](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/)</sub>
+[Repository Home](README.md#paper-index) · [By Conference and Year](conference-papers.md) · [Pending Review](auto-papers.md#review-leads) · [Search and Filter](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/) · [Preprint Search](README.md#preprint-search)<br><sub>[仓库首页](README.md#paper-index) · [按会议与年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads) · [搜索和筛选](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/) · [预印本检索](README.md#preprint-search)</sub>
 
 **218 papers** · 41 curated · 177 verified automatically<br><sub>**218 篇论文** · 41 篇人工精选 · 177 篇自动核验</sub>
 
