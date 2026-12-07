@@ -55,5 +55,3 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 ## How to Contribute / 贡献方式
 
 欢迎提交 Issue 或 PR。新增论文时请提供**正式标题、年份与来源版本、官方论文链接、实验对象**，用一句话说明其研究内容。新增团队时请提供**官方主页或项目页**，并链接可核对归属的代表工作。多机构合作可在代表论文和团队表交叉引用，同一工作沿用已有条目。
-
-初版整理于 2026-12-07。目录组织参考 [Awesome Low-Level Vision Research Groups](https://github.com/Kobaayyy/Awesome-Low-Level-Vision-Research-Groups)。
