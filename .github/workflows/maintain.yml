@@ -67,7 +67,7 @@ jobs:
         run: python3 -B .github/maintain_papers.py refresh
       - name: Restore a failed paper snapshot
         if: steps.papers.outcome == 'failure'
-        run: git restore -- paper-feed.json auto-papers.md
+        run: git restore -- paper-feed.json auto-papers.md README.md paper-index.md
       - name: Report source failures
         if: steps.revisions.outcome == 'failure' || steps.papers.outcome == 'failure'
         env:
@@ -84,7 +84,7 @@ jobs:
           python3 -B .github/maintain_papers.py build-site
       - name: Commit changed snapshots
         run: |
-          git add -- upstream-updates.md paper-feed.json auto-papers.md
+          git add -- upstream-updates.md paper-feed.json auto-papers.md README.md paper-index.md
           if git diff --cached --quiet; then
             echo 'No upstream changes to publish.'
             exit 0

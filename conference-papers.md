@@ -1,6 +1,6 @@
 # Conference Papers 2024–2026 / 近三年顶会论文
 
-[返回目录](README.md) · [在线筛选](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/) · [上游自动收录](auto-papers.md) · [研究团队](groups.md) · [预训练权重与基线](models.md) · [数据与基准](resources.md)
+[返回目录](README.md) · [完整论文索引](paper-index.md) · [上游自动收录](auto-papers.md) · [研究团队](groups.md) · [预训练权重与基线](models.md) · [数据与基准](resources.md)
 
 本页精选 2024、2025、2026 三个会议年份中与具身智能直接相关的正式论文。每条给出**所属方向、所解决的问题和会议来源**。CoRL 等会议按会议举办年份归档，论文集出版年可能更晚。论文链接指向正式论文集、会议页面或作者发布页，PaperNotes 提供中文导读与分类浏览。
 

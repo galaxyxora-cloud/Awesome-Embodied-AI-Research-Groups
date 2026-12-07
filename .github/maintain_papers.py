@@ -363,6 +363,7 @@ def refresh():
     payload = {"papers": sorted(accepted.values(), key=ordering), "pending": pending_rows[:40]}
     write_if_changed(FEED, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     write_if_changed(REPORT, report(payload))
+    build_repo_index(payload)
     print(f"{len(payload['papers'])} automatically verified papers, {len(payload['pending'])} displayed review leads.")
 
 
@@ -400,6 +401,84 @@ def report(payload):
     return "\n".join(lines) + "\n"
 
 
+def merged_papers(feed):
+    return sorted([*curated_papers(), *feed["papers"]], key=ordering)
+
+
+def index_entry(row):
+    title = f"[{field(row['title'])}]({row['paper']})"
+    conference = field(f"{row['venue']} {row['year']}")
+    if row["paper"] != row["official"]:
+        conference = f"[{conference}]({row['official']})"
+    sources = [title, conference]
+    if row.get("source", "").startswith(PAPER_NOTES):
+        sources.append(f"[中文导读]({row['source']})")
+    return "- " + " · ".join(sources)
+
+
+def build_repo_index(feed):
+    start = "<!-- BEGIN GENERATED PAPER INDEX -->"
+    end = "<!-- END GENERATED PAPER INDEX -->"
+    readme_path = ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) >= readme.index(end):
+        raise ValueError("README paper-index markers are missing, repeated, or out of order.")
+
+    rows = merged_papers(feed)
+    curated_count = sum(row["kind"] == "curated" for row in rows)
+    totals = f"**{len(rows)} 篇论文** · {curated_count} 篇人工精选 · {len(rows) - curated_count} 篇自动核验"
+    preview_order = sorted(rows, key=lambda row: (-row["year"], row["kind"] != "curated", *ordering(row)[1:]))
+    groups = {tag: [row for row in preview_order if tag in row["topics"]] for tag in TOPICS}
+    overview = [
+        '<a id="paper-index"></a>', "",
+        "## 论文索引 / Paper Index", "",
+        totals, "",
+        "点击方向可跳到折叠列表。点击论文标题可打开原文。", "",
+        "| 研究方向 | 已收录 | 近期论文 |",
+        "| --- | ---: | --- |",
+    ]
+    for tag, label in TOPICS.items():
+        group = groups[tag]
+        example = "—"
+        if group:
+            sample = next((row for row in group if row["year"] == group[0]["year"] and row["topics"] == [tag]), group[0])
+            label_text = sample["title"].split(": ", 1)[0]
+            example = f"[{field(label_text)}]({sample['paper']})"
+        overview.append(f"| [{label}](#index-{tag}) | {len(group)} | {example} |")
+    overview.extend([
+        "", "**[仓库内完整索引](paper-index.md)** · [按会议年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads)", "",
+    ])
+    full = [
+        "# 具身智能论文索引 / Embodied AI Paper Index", "",
+        "[返回仓库首页](README.md#paper-index) · [按会议年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads) · "
+        "[关键词筛选](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/)", "",
+        totals, "",
+        "点击标题可打开论文原文。跨方向论文可在多个列表中出现。", "",
+        " · ".join(f"[{label}](#papers-{tag})" for tag, label in TOPICS.items()), "",
+    ]
+    for tag, label in TOPICS.items():
+        group = groups[tag]
+        preview = group[:6]
+        overview.extend([
+            f'<a id="index-{tag}"></a>', "",
+            "<details>",
+            f"<summary><strong>{label}</strong> · 近期 {len(preview)} 篇</summary>", "",
+            *(index_entry(row) for row in preview), "",
+            f"[查看全部 {len(group)} 篇 {label} 论文 →](paper-index.md#papers-{tag})", "",
+            "</details>", "",
+        ])
+        full.extend([
+            f'<a id="papers-{tag}"></a>', "",
+            f"## {label} · {len(group)} 篇", "",
+            *(index_entry(row) for row in group), "",
+        ])
+    beginning, rest = readme.split(start, 1)
+    _, ending = rest.split(end, 1)
+    updated_readme = beginning + start + "\n\n" + "\n".join(overview) + "\n" + end + ending
+    write_if_changed(ROOT / "paper-index.md", "\n".join(full))
+    write_if_changed(readme_path, updated_readme)
+
+
 def build_site(destination):
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     destination.mkdir(parents=True, exist_ok=True)
@@ -407,7 +486,7 @@ def build_site(destination):
         shutil.copyfile(ROOT / "site" / name, destination / name)
     data = {
         "topics": TOPICS,
-        "papers": sorted([*curated_papers(), *feed["papers"]], key=ordering),
+        "papers": merged_papers(feed),
         "pending": feed["pending"],
     }
     (destination / "papers.json").write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -417,10 +496,12 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("refresh", "build-site"))
+    parser.add_argument("command", choices=("refresh", "build-site", "build-repo-index"))
     parser.add_argument("--output", type=Path, default=ROOT / "_site")
     options = parser.parse_args()
     if options.command == "refresh":
         refresh()
+    elif options.command == "build-repo-index":
+        build_repo_index(json.loads(FEED.read_text(encoding="utf-8")))
     else:
         build_site(options.output)

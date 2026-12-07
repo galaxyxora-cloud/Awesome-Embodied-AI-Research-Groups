@@ -4,13 +4,133 @@
 
 A curated directory of embodied AI research groups, papers, and resources for VLA, WAM, and robot learning across aerial robots, robot arms, and dexterous hands.
 
-**[在线浏览论文索引](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/)** · [自动收录与待核验候选](auto-papers.md)
+[论文索引](#paper-index) · [研究团队](groups.md) · [预训练权重](models.md) · [数据与基准](resources.md) · [上游更新](upstream-updates.md)
+
+<!-- BEGIN GENERATED PAPER INDEX -->
+
+<a id="paper-index"></a>
+
+## 论文索引 / Paper Index
+
+**218 篇论文** · 41 篇人工精选 · 177 篇自动核验
+
+点击方向可跳到折叠列表。点击论文标题可打开原文。
+
+| 研究方向 | 已收录 | 近期论文 |
+| --- | ---: | --- |
+| [VLA](#index-vla) | 90 | [SimpleVLA-RL](https://proceedings.iclr.cc/paper_files/paper/2026/hash/cbfbcb4da14235bd69b134070898ae9d-Abstract-Conference.html) |
+| [WAM](#index-wam) | 39 | [Motus](https://openaccess.thecvf.com/content/CVPR2026/papers/Bi_Motus_A_Unified_Latent_Action_World_Model_CVPR_2026_paper.pdf) |
+| [无人机](#index-uav) | 13 | [Parse, Search, and Confirmation](https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Parse_Search_and_Confirmation_Training-Free_Aerial_Vision-and-Dialog_Navigation_with_Chain-of-Thought_CVPR_2026_paper.html) |
+| [机械臂](#index-arms) | 73 | [Action-Sketcher](https://openaccess.thecvf.com/content/CVPR2026/papers/Tan_Action-Sketcher_From_Reasoning_to_Action_via_Visual_Sketches_for_Robotic_CVPR_2026_paper.pdf) |
+| [灵巧手](#index-hands) | 22 | [UniDex](https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_UniDex_A_Robot_Foundation_Suite_for_Universal_Dexterous_Hand_Control_CVPR_2026_paper.pdf) |
+| [数据与评测](#index-data) | 7 | [VLA-Arena](https://proceedings.mlr.press/v306/zhang26cp.html) |
+
+**[仓库内完整索引](paper-index.md)** · [按会议年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads)
+
+<a id="index-vla"></a>
+
+<details>
+<summary><strong>VLA</strong> · 近期 6 篇</summary>
+
+- [Cross-Hand Latent Representation for Vision-Language-Action Models](https://openaccess.thecvf.com/content/CVPR2026/papers/Jiang_Cross-Hand_Latent_Representation_for_Vision-Language-Action_Models_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Cross-Hand_Latent_Representation_for_Vision-Language-Action_Models_CVPR_2026_paper.html)
+- [SimpleVLA-RL](https://proceedings.iclr.cc/paper_files/paper/2026/hash/cbfbcb4da14235bd69b134070898ae9d-Abstract-Conference.html) · ICLR 2026
+- [X-VLA](https://proceedings.iclr.cc/paper_files/paper/2026/hash/630d293833e09e1ecd892a898a20b074-Abstract-Conference.html) · ICLR 2026
+- [AIR-VLA](https://proceedings.mlr.press/v306/sun26an.html) · ICML 2026
+- [VLA-Arena](https://proceedings.mlr.press/v306/zhang26cp.html) · ICML 2026
+- [GuidedVLA](https://roboticsproceedings.org/rss22/p084.html) · RSS 2026
+
+[查看全部 90 篇 VLA 论文 →](paper-index.md#papers-vla)
+
+</details>
+
+<a id="index-wam"></a>
+
+<details>
+<summary><strong>WAM</strong> · 近期 6 篇</summary>
+
+- [Motus](https://openaccess.thecvf.com/content/CVPR2026/papers/Bi_Motus_A_Unified_Latent_Action_World_Model_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Bi_Motus_A_Unified_Latent_Action_World_Model_CVPR_2026_paper.html)
+- [Cosmos Policy](https://proceedings.iclr.cc/paper_files/paper/2026/hash/748becc400a57c0e31cfe6a2e7951467-Abstract-Conference.html) · ICLR 2026
+- [DreamDojo](https://proceedings.mlr.press/v306/gao26q.html) · ICML 2026
+- [LingBot-VA · Causal World Modeling for Robot Control](https://roboticsproceedings.org/rss22/p016.html) · RSS 2026
+- [Dexterous World Models](https://openaccess.thecvf.com/content/CVPR2026/papers/Kim_Dexterous_World_Models_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Kim_Dexterous_World_Models_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/dexterous_world_models/)
+- [HandWorld: Hand-Centric Unified Video Action Generation](https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_HandWorld_Hand-Centric_Unified_Video_Action_Generation_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_HandWorld_Hand-Centric_Unified_Video_Action_Generation_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/video_generation/handworld_hand-centric_unified_video_action_generation/)
+
+[查看全部 39 篇 WAM 论文 →](paper-index.md#papers-wam)
+
+</details>
+
+<a id="index-uav"></a>
+
+<details>
+<summary><strong>无人机</strong> · 近期 6 篇</summary>
+
+- [Parse, Search, and Confirmation](https://openaccess.thecvf.com/content/CVPR2026/html/Qi_Parse_Search_and_Confirmation_Training-Free_Aerial_Vision-and-Dialog_Navigation_with_Chain-of-Thought_CVPR_2026_paper.html) · CVPR 2026
+- [HUGE-Bench](https://eccv.ecva.net/virtual/2026/poster/4630) · ECCV 2026
+- [AIR-VLA](https://proceedings.mlr.press/v306/sun26an.html) · ICML 2026
+- [D-Nav](https://roboticsproceedings.org/rss22/p065.html) · RSS 2026
+- [AirSim360: A Panoramic Simulation Platform within Drone View](https://openaccess.thecvf.com/content/CVPR2026/papers/Ge_AirSim360_A_Panoramic_Simulation_Platform_within_Drone_View_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Ge_AirSim360_A_Panoramic_Simulation_Platform_within_Drone_View_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/airsim360_a_panoramic_simulation_platform_within_drone_view/)
+- [HTNav: A Hybrid Navigation Framework with Tiered Structure for Urban Aerial Vision-and-Language Navigation](https://openaccess.thecvf.com/content/CVPR2026/papers/Fan_HTNav_A_Hybrid_Navigation_Framework_with_Tiered_Structure_for_Urban_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Fan_HTNav_A_Hybrid_Navigation_Framework_with_Tiered_Structure_for_Urban_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/htnav_a_hybrid_navigation_framework_with_tiered_structure_for_urban_aerial_visio/)
+
+[查看全部 13 篇 无人机 论文 →](paper-index.md#papers-uav)
+
+</details>
+
+<a id="index-arms"></a>
+
+<details>
+<summary><strong>机械臂</strong> · 近期 6 篇</summary>
+
+- [AIR-VLA](https://proceedings.mlr.press/v306/sun26an.html) · ICML 2026
+- [Action-Sketcher: From Reasoning to Action via Visual Sketches for Robotic Manipulation](https://openaccess.thecvf.com/content/CVPR2026/papers/Tan_Action-Sketcher_From_Reasoning_to_Action_via_Visual_Sketches_for_Robotic_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Tan_Action-Sketcher_From_Reasoning_to_Action_via_Visual_Sketches_for_Robotic_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/action-sketcher_from_reasoning_to_action_via_visual_sketches_for_robotic_manipul/)
+- [ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation](https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_ActiveVLA_Injecting_Active_Perception_into_Vision-Language-Action_Models_for_Precise_3D_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_ActiveVLA_Injecting_Active_Perception_into_Vision-Language-Action_Models_for_Precise_3D_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/activevla_injecting_active_perception_into_vision-language-action_models_for_pre/)
+- [Affordance Field Intervention: Enabling VLAs to Escape Memory Traps in Robotic Manipulation](https://openaccess.thecvf.com/content/CVPR2026/papers/Xu_Affordance_Field_Intervention_Enabling_VLAs_to_Escape_Memory_Traps_in_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Xu_Affordance_Field_Intervention_Enabling_VLAs_to_Escape_Memory_Traps_in_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/affordance_field_intervention_enabling_vlas_to_escape_memory_traps_in_robotic_ma/)
+- [Beyond Success: Refining Elegant Robot Manipulation from Mixed-Quality Data via Just-in-Time Intervention](https://openaccess.thecvf.com/content/CVPR2026/papers/Mao_Beyond_Success_Refining_Elegant_Robot_Manipulation_from_Mixed-Quality_Data_via_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Mao_Beyond_Success_Refining_Elegant_Robot_Manipulation_from_Mixed-Quality_Data_via_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/beyond_success_refining_elegant_robot_manipulation_from_mixed-quality_data_via_j/)
+- [BiPreManip: Learning Affordance-Based Bimanual Preparatory Manipulation through Anticipatory Collaboration](https://openaccess.thecvf.com/content/CVPR2026/papers/Shen_BiPreManip_Learning_Affordance-Based_Bimanual_Preparatory_Manipulation_through_Anticipatory_Collaboration_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Shen_BiPreManip_Learning_Affordance-Based_Bimanual_Preparatory_Manipulation_through_Anticipatory_Collaboration_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/bipremanip_learning_affordance-based_bimanual_preparatory_manipulation_through_a/)
+
+[查看全部 73 篇 机械臂 论文 →](paper-index.md#papers-arms)
+
+</details>
+
+<a id="index-hands"></a>
+
+<details>
+<summary><strong>灵巧手</strong> · 近期 6 篇</summary>
+
+- [Cross-Hand Latent Representation for Vision-Language-Action Models](https://openaccess.thecvf.com/content/CVPR2026/papers/Jiang_Cross-Hand_Latent_Representation_for_Vision-Language-Action_Models_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Cross-Hand_Latent_Representation_for_Vision-Language-Action_Models_CVPR_2026_paper.html)
+- [UniDex](https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_UniDex_A_Robot_Foundation_Suite_for_Universal_Dexterous_Hand_Control_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_UniDex_A_Robot_Foundation_Suite_for_Universal_Dexterous_Hand_Control_CVPR_2026_paper.html)
+- [AdaDexTrack: Dynamic Modulation for Adaptive and Generalizable Dexterous Manipulation Tracking](https://openaccess.thecvf.com/content/CVPR2026/papers/Adalibieke_AdaDexTrack_Dynamic_Modulation_for_Adaptive_and_Generalizable_Dexterous_Manipulation_Tracking_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Adalibieke_AdaDexTrack_Dynamic_Modulation_for_Adaptive_and_Generalizable_Dexterous_Manipulation_Tracking_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/adadextrack_dynamic_modulation_for_adaptive_and_generalizable_dexterous_manipula/)
+- [DextER: Language-driven Dexterous Grasp Generation with Embodied Reasoning](https://openaccess.thecvf.com/content/CVPR2026/papers/Lee_DextER_Language-driven_Dexterous_Grasp_Generation_with_Embodied_Reasoning_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Lee_DextER_Language-driven_Dexterous_Grasp_Generation_with_Embodied_Reasoning_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/dexter_language-driven_dexterous_grasp_generation_with_embodied_reasoning/)
+- [GeoDexGrasp: Geometry-aware Generation for Data-efficient and Physics-plausible Dexterous Grasping](https://openaccess.thecvf.com/content/CVPR2026/papers/Han_GeoDexGrasp_Geometry-aware_Generation_for_Data-efficient_and_Physics-plausible_Dexterous_Grasping_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Han_GeoDexGrasp_Geometry-aware_Generation_for_Data-efficient_and_Physics-plausible_Dexterous_Grasping_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/robotics/geodexgrasp_geometry-aware_generation_for_data-efficient_and_physics-plausible_d/)
+- [HandWorld: Hand-Centric Unified Video Action Generation](https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_HandWorld_Hand-Centric_Unified_Video_Action_Generation_CVPR_2026_paper.pdf) · [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Sun_HandWorld_Hand-Centric_Unified_Video_Action_Generation_CVPR_2026_paper.html) · [中文导读](https://papernotes.org/CVPR2026/video_generation/handworld_hand-centric_unified_video_action_generation/)
+
+[查看全部 22 篇 灵巧手 论文 →](paper-index.md#papers-hands)
+
+</details>
+
+<a id="index-data"></a>
+
+<details>
+<summary><strong>数据与评测</strong> · 近期 6 篇</summary>
+
+- [VLA-Arena](https://proceedings.mlr.press/v306/zhang26cp.html) · ICML 2026
+- [VLABench](https://openaccess.thecvf.com/content/ICCV2025/papers/Zhang_VLABench_A_Large-Scale_Benchmark_for_Language-Conditioned_Robotics_Manipulation_with_Long-Horizon_ICCV_2025_paper.pdf) · [ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_VLABench_A_Large-Scale_Benchmark_for_Language-Conditioned_Robotics_Manipulation_with_Long-Horizon_ICCV_2025_paper.html)
+- [RoboCerebra](https://proceedings.neurips.cc/paper_files/paper/2025/hash/aed3899aa23ae06868aeb2e2a856485d-Abstract-Datasets_and_Benchmarks_Track.html) · NeurIPS Datasets &amp; Benchmarks 2025
+- [RoboMIND](https://roboticsproceedings.org/rss21/p152.html) · RSS 2025
+- [Open X-Embodiment](https://is.mpg.de/ei/publications/openx24) · ICRA 2024
+- [DROID](https://roboticsproceedings.org/rss20/p120.html) · RSS 2024
+
+[查看全部 7 篇 数据与评测 论文 →](paper-index.md#papers-data)
+
+</details>
+
+<!-- END GENERATED PAPER INDEX -->
 
 ## Contents / 目录
 
 - [Start Here / 快速入门](#start-here)
 - [Related Collections / 相关整理](#related-collections)
 - [Research Groups / 研究团队](groups.md)
+- [完整论文索引 / Paper Index](paper-index.md)
 - [Conference Papers 2024–2026 / 三年顶会论文](conference-papers.md)
 - [Automatic Paper Feed / 上游论文自动收录](auto-papers.md)
 - [Papers by Method / 按研究方向读论文](#papers-by-method)
@@ -31,7 +151,7 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 | VLA 怎么训练和执行 | [微调、强化学习与实时执行](papers/vla.md#training-and-execution) → [数据、基准与工具](resources.md) |
 | WAM 怎么结合预测和控制 | [串联预测](papers/wam.md#cascaded-wam) → [联合建模](papers/wam.md#joint-wam) → [世界模型如何支持 VLA](papers/wam.md#world-model-for-vla) |
 | 哪些团队在做我的研究对象 | [研究团队](groups.md) · [无人机](embodiments/uavs.md) · [机械臂](embodiments/arms.md) · [灵巧手](embodiments/hands.md) |
-| 筛选与搜索论文 | [在线论文索引](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/) · [自动收录](auto-papers.md#verified-papers) · [待核验候选](auto-papers.md#review-leads) |
+| 浏览论文 | [仓库内完整索引](paper-index.md) · [自动收录](auto-papers.md#verified-papers) · [待核验候选](auto-papers.md#review-leads) |
 | 近三年各方向有哪些顶会论文 | [2026](conference-papers.md#year-2026) · [2025](conference-papers.md#year-2025) · [2024](conference-papers.md#year-2024) · [PaperNotes 分类](conference-papers.md#papernotes-categories) |
 | 怎么选实验资源 | [预训练权重与复现基线](models.md) · [数据下载](resources.md#training-data) · [机器人策略评测](resources.md#policy-evaluation) · [世界模型评测](resources.md#world-model-evaluation) |
 
@@ -82,7 +202,7 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 
 [上游更新](upstream-updates.md)每周三北京时间 09:23 同步跟踪清单中的 GitHub 默认分支、Hugging Face 模型与数据修订，以及 PaperNotes 会议目录。只有内容发生变化时才提交新版快照。上游请求失败时保留上次成功的结果，失败详情见 Actions。
 
-[自动收录](auto-papers.md)从 PaperNotes、VLA Handbook、Awesome-WAM 和 Awesome VLA for UAVs 发现候选。按 VLA、WAM、无人机、机械臂、灵巧手打标签，题名匹配到官方会议记录并找到原文后收录。暂缺会议出处或原文的候选进入待核验区。在线索引合并人工精选和已核验的自动条目。
+[自动收录](auto-papers.md)从 PaperNotes、VLA Handbook、Awesome-WAM 和 Awesome VLA for UAVs 发现候选。按 VLA、WAM、无人机、机械臂、灵巧手打标签，题名匹配到官方会议记录并找到原文后收录。暂缺会议出处或原文的候选进入待核验区。首页和完整索引随自动收录更新。
 
 可在 [GitHub Actions](https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/actions/workflows/maintain.yml) 手动运行，也可编辑 [上游跟踪清单](.github/upstreams.json) 增减来源。Push 和 Pull Request 会检查站内文件与锚点。
 
