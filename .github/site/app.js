@@ -53,7 +53,7 @@ function makeCard(row) {
     curated: ["Curated", "人工精选"], auto: ["Auto-verified", "自动核验"], pending: ["Pending", "待核验"],
   };
   meta.append(setLabel(element("span"), ...origin[row.kind]));
-  item.append(meta, setLabel(element("h3"), row.title, row.title_zh));
+  item.append(meta, element("h3", row.title));
   if (row.detail) item.append(setLabel(element("p"), row.detail, row.detail_zh));
   const links = element("div", "", "paper-links");
   if (row.paper && row.official && row.paper === row.official) {
@@ -90,7 +90,7 @@ function render() {
     if (controls.year.value && String(row.year) !== controls.year.value) return false;
     if (controls.venue.value && row.venue !== controls.venue.value) return false;
     const tracks = row.topics.flatMap((tag) => [index.topics[tag].en, index.topics[tag].zh]);
-    const search = [row.title, row.title_zh, row.detail, row.detail_zh, row.venue, row.year, ...tracks].join(" ").toLowerCase();
+    const search = [row.title, row.detail, row.detail_zh, row.venue, row.year, ...tracks].join(" ").toLowerCase();
     return query.every((key) => search.includes(key));
   });
   const pages = Math.max(1, Math.ceil(matching.length / pageSize));

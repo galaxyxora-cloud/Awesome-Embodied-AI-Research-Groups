@@ -8,7 +8,13 @@
     "OpenMOSS/EasyWAM",
     "OpenWAM/OpenWAM",
     "Lifelong-Robot-Learning/LIBERO",
-    "RoboTwin-Platform/RoboTwin"
+    "RoboTwin-Platform/RoboTwin",
+    "ZJU-FAST-Lab/zju-fast-lab.github.io",
+    "ZJU-FAST-Lab/ego-planner-swarm",
+    "HKUST-Aerial-Robotics/FUEL",
+    "hku-mars/SUPER",
+    "uzh-rpg/flightmare",
+    "1x-technologies/1xgpt"
   ],
   "models": [
     "openvla/openvla-7b",

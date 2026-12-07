@@ -14,7 +14,7 @@ GitHub Actions syncs these sources at 09:23 Beijing time on the first day of eac
 
 | Source<br><sub>上游</sub> | Revision<br><sub>修订</sub> | Upstream Updated (UTC)<br><sub>上游更新时间（UTC）</sub> | Status<br><sub>状态</sub> |
 | --- | --- | --- | --- |
-| [sou350121/VLA-Handbook](https://github.com/sou350121/VLA-Handbook) | [89d0b16c](https://github.com/sou350121/VLA-Handbook/commit/89d0b16ce1066c8d54df8e5b96a6219f8ea6814b) | 2026-12-07 | Available<br><sub>可浏览</sub> |
+| [sou350121/VLA-Handbook](https://github.com/sou350121/VLA-Handbook) | [a5e66d59](https://github.com/sou350121/VLA-Handbook/commit/a5e66d59b5393fc23a987b2431c1e9d5a83e2f23) | 2026-12-07 | Available<br><sub>可浏览</sub> |
 | [OpenMOSS/Awesome-WAM](https://github.com/OpenMOSS/Awesome-WAM) | [aa6cd050](https://github.com/OpenMOSS/Awesome-WAM/commit/aa6cd0508a089e7556dd2fa0347e847c91ca986b) | 2026-09-06 | Available<br><sub>可浏览</sub> |
 | [Physical-Intelligence/openpi](https://github.com/Physical-Intelligence/openpi) | [215abfb2](https://github.com/Physical-Intelligence/openpi/commit/215abfb217dbac7d5f1273282331b9b1866c0479) | 2026-08-24 | Available<br><sub>可浏览</sub> |
 | [openvla/openvla](https://github.com/openvla/openvla) | [c8f03f48](https://github.com/openvla/openvla/commit/c8f03f48af692657d3060c19588038c7220e9af9) | 2025-03-23 | Available<br><sub>可浏览</sub> |
@@ -23,6 +23,12 @@ GitHub Actions syncs these sources at 09:23 Beijing time on the first day of eac
 | [OpenWAM/OpenWAM](https://github.com/OpenWAM/OpenWAM) | [526fe379](https://github.com/OpenWAM/OpenWAM/commit/526fe379fa4696acf815ab0e4bad4ce7d93ceea7) | 2026-11-13 | Available<br><sub>可浏览</sub> |
 | [Lifelong-Robot-Learning/LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) | [8f1084e3](https://github.com/Lifelong-Robot-Learning/LIBERO/commit/8f1084e3132a39270c3a13ebe37270a43ece2a01) | 2025-03-15 | Available<br><sub>可浏览</sub> |
 | [RoboTwin-Platform/RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin) | [11702113](https://github.com/RoboTwin-Platform/RoboTwin/commit/11702113eb0ef07d57222e2de88770d020b925c5) | 2026-12-01 | Available<br><sub>可浏览</sub> |
+| [ZJU-FAST-Lab/zju-fast-lab.github.io](https://github.com/ZJU-FAST-Lab/zju-fast-lab.github.io) | [2be9e107](https://github.com/ZJU-FAST-Lab/zju-fast-lab.github.io/commit/2be9e107e50e136fd619b85b65791e4ce542630d) | 2025-11-14 | Available<br><sub>可浏览</sub> |
+| [ZJU-FAST-Lab/ego-planner-swarm](https://github.com/ZJU-FAST-Lab/ego-planner-swarm) | [92fe9f72](https://github.com/ZJU-FAST-Lab/ego-planner-swarm/commit/92fe9f7227b2da819133eb8e0e8c7fc000f6ae20) | 2025-03-08 | Available<br><sub>可浏览</sub> |
+| [HKUST-Aerial-Robotics/FUEL](https://github.com/HKUST-Aerial-Robotics/FUEL) | [662dd23c](https://github.com/HKUST-Aerial-Robotics/FUEL/commit/662dd23c7b52b258d3c4a0155ff6632118e8984f) | 2024-11-19 | Available<br><sub>可浏览</sub> |
+| [hku-mars/SUPER](https://github.com/hku-mars/SUPER) | [2ad3419c](https://github.com/hku-mars/SUPER/commit/2ad3419c127a617c6d7df6925e81a14175a9c096) | 2025-06-04 | Available<br><sub>可浏览</sub> |
+| [uzh-rpg/flightmare](https://github.com/uzh-rpg/flightmare) | [d4218aed](https://github.com/uzh-rpg/flightmare/commit/d4218aedac18cbe9364a0a0df10ab992c4b65e4f) | 2023-05-15 | Available<br><sub>可浏览</sub> |
+| [1x-technologies/1xgpt](https://github.com/1x-technologies/1xgpt) | [00697344](https://github.com/1x-technologies/1xgpt/commit/006973446bda975b93a7f93ac6a41e33ddccc865) | 2024-11-08 | Available<br><sub>可浏览</sub> |
 
 ## Pretrained Models
 

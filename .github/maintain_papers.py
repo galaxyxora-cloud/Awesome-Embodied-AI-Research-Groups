@@ -12,12 +12,10 @@ import shutil
 from urllib.parse import urlencode, urljoin, urlsplit
 
 from maintain_upstreams import CONFIG, PAPER_NOTES, ROOT, PaperNotesIndex, fetch, repo_id
-from maintain_translations import translate_titles
 
 
 FEED = CONFIG.with_name("paper-feed.json")
 REPORT = ROOT / "auto-papers.md"
-TRANSLATIONS = CONFIG.with_name("title_translations.json")
 PAPER_SITE = "https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/"
 ARXIV_SEARCH = "https://arxiv.org/search/"
 
@@ -295,7 +293,7 @@ def ordering(row):
     return (-row["year"], row["venue"].casefold(), row["title"].casefold())
 
 
-def refresh(collect_only=False):
+def refresh():
     latest = datetime.now(timezone(timedelta(hours=8))).year
     years = range(latest - 2, latest + 1)
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -373,8 +371,7 @@ def refresh(collect_only=False):
         key=lambda row: (-(row["year"] or 0), row["title"].casefold()),
     )
     payload = {"papers": sorted(accepted.values(), key=ordering), "pending": pending_rows[:40]}
-    if not collect_only:
-        render_papers(payload)
+    render_papers(payload)
     write_if_changed(FEED, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     print(f"{len(payload['papers'])} automatically verified papers, {len(payload['pending'])} displayed review leads.")
 
@@ -412,34 +409,16 @@ def track_labels(tags):
     return pair(english, chinese)
 
 
-def translation_cache():
-    return json.loads(TRANSLATIONS.read_text(encoding="utf-8"))
-
-
-def missing_titles(feed, translations):
-    rows = [*merged_papers(feed), *feed["pending"]]
-    return sorted({row["title"] for row in rows if not translations.get(row["title"])})
-
-
-def require_translations(feed):
-    translations = translation_cache()
-    missing = missing_titles(feed, translations)
-    if missing:
-        raise ValueError(f"Missing Chinese paper titles: {', '.join(missing)}")
-    return translations
-
-
 def read_feed():
     return json.loads(FEED.read_text(encoding="utf-8"))
 
 
 def render_papers(feed):
-    translations = require_translations(feed)
-    write_if_changed(REPORT, report(feed, translations))
-    build_repo_index(feed, translations)
+    write_if_changed(REPORT, report(feed))
+    build_repo_index(feed)
 
 
-def report(payload, translations):
+def report(payload):
     lines = [
         "# Automatic Paper Feed", "", "*上游论文自动收录*", "",
         pair("[Repository Guide](README.md) · [Curated Papers](conference-papers.md) · [Upstream Updates](upstream-updates.md)",
@@ -447,8 +426,6 @@ def report(payload, translations):
         "The monthly sync finds candidates in PaperNotes and upstream repositories. It checks the title and venue against official proceedings or conference records and links to the paper. A paper can have more than one research tag.", "",
         "*每月同步从 PaperNotes 和上游仓库发现候选，根据官方论文集或会议页面核对题名和会议，并附上论文原文。每篇论文可以归入多个研究方向。*",
         "",
-        "The sync uses [Helsinki-NLP OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh) to translate new titles. Corrections to the [Chinese title list](.github/title_translations.json) are used in later runs.", "",
-        "*自动同步使用 [Helsinki-NLP OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh) 翻译新增题名。后续运行会沿用[中文题名清单](.github/title_translations.json)中的人工修订。*", "",
         pair("[Verified Papers](#verified-papers) · [Pending Review](#review-leads)",
              "[正式收录](#verified-papers) · [待核验候选](#review-leads)"), "",
         '<a id="verified-papers"></a>', "", "## Verified Papers", "", "*正式收录*", "",
@@ -457,7 +434,7 @@ def report(payload, translations):
     ]
     for row in payload["papers"]:
         tags = track_labels(row["topics"])
-        title = pair(field(row["title"]), field(translations[row["title"]]))
+        title = field(row["title"])
         paper = pair(f"[Paper]({row['paper']})", f"[论文原文]({row['paper']})")
         source = pair(f"[Upstream]({row['source']})", f"[上游]({row['source']})")
         lines.append(f"| {title} | {tags} | [{row['venue']} {row['year']}]({row['official']}) | {paper} | {source} |")
@@ -470,7 +447,7 @@ def report(payload, translations):
     ])
     for row in payload["pending"]:
         tags = track_labels(row["topics"])
-        title = pair(field(row["title"]), field(translations[row["title"]]))
+        title = field(row["title"])
         hint = f"{row['venue']} {row['year']}" if row["venue"] else pair("Upstream list", "上游清单")
         source = pair(f"[Source]({row['source']})", f"[来源]({row['source']})")
         lines.append(f"| {title} | {tags} | {hint} | {source} |")
@@ -481,20 +458,19 @@ def merged_papers(feed):
     return sorted([*curated_papers(), *feed["papers"]], key=ordering)
 
 
-def index_entry(row, translated_title):
+def index_entry(row):
     title = f"[{field(row['title'])}]({row['paper']})"
     conference = field(f"{row['venue']} {row['year']}")
     if row["paper"] != row["official"]:
         conference = f"[{conference}]({row['official']})"
     sources = [title, conference]
-    chinese = field(translated_title)
     if row.get("source", "").startswith(PAPER_NOTES):
-        sources.append(f"[PaperNotes reading notes]({row['source']})")
-        chinese += f" · [中文导读]({row['source']})"
-    return "- " + pair(" · ".join(sources), chinese)
+        notes = row["source"]
+        sources.append(pair(f"[PaperNotes reading notes]({notes})", f"[PaperNotes 中文导读]({notes})"))
+    return "- " + " · ".join(sources)
 
 
-def build_repo_index(feed, translations):
+def build_repo_index(feed):
     start = "<!-- BEGIN GENERATED PAPER INDEX -->"
     end = "<!-- END GENERATED PAPER INDEX -->"
     readme_path = ROOT / "README.md"
@@ -523,7 +499,7 @@ def build_repo_index(feed, translations):
         example = "—"
         if group:
             sample = next((row for row in group if row["year"] == group[0]["year"] and row["topics"] == [tag]), group[0])
-            example = pair(f"[{field(sample['title'])}]({sample['paper']})", field(translations[sample["title"]]))
+            example = f"[{field(sample['title'])}]({sample['paper']})"
         track = pair(f"[{label['en']}](#index-{tag})", label["zh"])
         overview.append(f"| {track} | {len(group)} | {example} |")
     overview.extend([
@@ -560,14 +536,14 @@ def build_repo_index(feed, translations):
             f'<a id="index-{tag}"></a>', "",
             "<details>",
             f"<summary>{pair(f'<strong>{english}</strong> · {len(preview)} recent papers', f'{chinese} · 近期 {len(preview)} 篇')}</summary>", "",
-            *(index_entry(row, translations[row["title"]]) for row in preview), "",
+            *(index_entry(row) for row in preview), "",
             pair(f"[See all {len(group)} papers →]({see_all})", f"[查看本方向全部 {len(group)} 篇论文]({see_all})"), "",
             "</details>", "",
         ])
         full.extend([
             f'<a id="papers-{tag}"></a>', "",
             f"## {english} · {len(group)} papers", "", f"*{chinese} · {len(group)} 篇*", "",
-            *(index_entry(row, translations[row["title"]]) for row in group), "",
+            *(index_entry(row) for row in group), "",
         ])
     beginning, rest = readme.split(start, 1)
     _, ending = rest.split(end, 1)
@@ -577,7 +553,6 @@ def build_repo_index(feed, translations):
 
 
 def build_site(destination, feed):
-    translations = require_translations(feed)
     destination.mkdir(parents=True, exist_ok=True)
     source = CONFIG.with_name("site")
     for name in ("styles.css", "app.js"):
@@ -590,8 +565,8 @@ def build_site(destination, feed):
     write_if_changed(destination / "index.html", index.replace("          <!-- PREPRINT SEARCH LINKS -->", searches))
     data = {
         "topics": TOPICS,
-        "papers": [{**row, "title_zh": translations[row["title"]]} for row in merged_papers(feed)],
-        "pending": [{**row, "title_zh": translations[row["title"]]} for row in feed["pending"]],
+        "papers": merged_papers(feed),
+        "pending": feed["pending"],
     }
     (destination / "papers.json").write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -600,25 +575,16 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("refresh", "build-site", "build-repo-index", "render-papers", "missing-title-translations", "translate-titles"))
-    parser.add_argument("--collect-only", action="store_true")
+    parser.add_argument("command", choices=("refresh", "build-site", "build-repo-index", "render-papers"))
     parser.add_argument("--output", type=Path, default=ROOT / "_site")
     options = parser.parse_args()
     if options.command == "refresh":
-        refresh(collect_only=options.collect_only)
+        refresh()
     else:
         feed = read_feed()
         if options.command == "build-repo-index":
-            build_repo_index(feed, require_translations(feed))
+            build_repo_index(feed)
         elif options.command == "render-papers":
             render_papers(feed)
-        elif options.command == "build-site":
-            build_site(options.output, feed)
         else:
-            translations = translation_cache()
-            missing = missing_titles(feed, translations)
-            if options.command == "missing-title-translations":
-                print(len(missing))
-            elif missing:
-                translations.update(translate_titles(missing))
-                write_if_changed(TRANSLATIONS, json.dumps(translations, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+            build_site(options.output, feed)

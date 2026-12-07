@@ -76,7 +76,6 @@ legend, .control-label { margin-bottom: 7px; color: var(--ink); font-size: .87re
 .paper-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--muted); font-size: .83rem; }
 .paper-tag { color: #204e3d; background: var(--soft-green); border-radius: 4px; padding: 1px 6px; }
 .paper h3 { font-size: 1.04rem; line-height: 1.45; overflow-wrap: anywhere; }
-.paper h3 .translation { font-size: .94em; }
 .paper p { color: var(--muted); font-size: .9rem; }
 .paper-links { margin-top: auto; padding-top: 3px; display: flex; flex-wrap: wrap; gap: 5px 13px; font-size: .88rem; }
 .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 22px 0; }
