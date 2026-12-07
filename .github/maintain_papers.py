@@ -14,7 +14,7 @@ from urllib.parse import urljoin, urlsplit
 from maintain_upstreams import CONFIG, PAPER_NOTES, ROOT, PaperNotesIndex, fetch, repo_id
 
 
-FEED = ROOT / "paper-feed.json"
+FEED = CONFIG.with_name("paper-feed.json")
 REPORT = ROOT / "auto-papers.md"
 
 TOPICS = {
@@ -483,7 +483,7 @@ def build_site(destination):
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     destination.mkdir(parents=True, exist_ok=True)
     for name in ("index.html", "styles.css", "app.js"):
-        shutil.copyfile(ROOT / "site" / name, destination / name)
+        shutil.copyfile(CONFIG.parent / "site" / name, destination / name)
     data = {
         "topics": TOPICS,
         "papers": merged_papers(feed),

@@ -5,16 +5,16 @@ on:
     branches: [main]
     paths:
       - '**.md'
-      - 'paper-feed.json'
-      - 'site/**'
+      - '.github/paper-feed.json'
+      - '.github/site/**'
       - '.github/maintain_*.py'
       - '.github/upstreams.json'
       - '.github/workflows/maintain.yml'
   pull_request:
     paths:
       - '**.md'
-      - 'paper-feed.json'
-      - 'site/**'
+      - '.github/paper-feed.json'
+      - '.github/site/**'
       - '.github/maintain_*.py'
       - '.github/upstreams.json'
       - '.github/workflows/maintain.yml'
@@ -37,7 +37,7 @@ jobs:
       - name: Validate Markdown and build the site
         run: |
           python3 -B .github/maintain_upstreams.py check-links
-          node --check site/app.js
+          node --check .github/site/app.js
           python3 -B .github/maintain_papers.py build-site
 
   refresh-upstreams:
@@ -67,7 +67,7 @@ jobs:
         run: python3 -B .github/maintain_papers.py refresh
       - name: Restore a failed paper snapshot
         if: steps.papers.outcome == 'failure'
-        run: git restore -- paper-feed.json auto-papers.md README.md paper-index.md
+        run: git restore -- .github/paper-feed.json auto-papers.md README.md paper-index.md
       - name: Report source failures
         if: steps.revisions.outcome == 'failure' || steps.papers.outcome == 'failure'
         env:
@@ -84,14 +84,14 @@ jobs:
           python3 -B .github/maintain_papers.py build-site
       - name: Commit changed snapshots
         run: |
-          git add -- upstream-updates.md paper-feed.json auto-papers.md README.md paper-index.md
+          git add -- upstream-updates.md .github/paper-feed.json auto-papers.md README.md paper-index.md
           if git diff --cached --quiet; then
             echo 'No upstream changes to publish.'
             exit 0
           fi
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'Update upstream revisions and verified papers'
+              commit -m 'Refresh papers and resources'
           git push
 
   deploy-index:
