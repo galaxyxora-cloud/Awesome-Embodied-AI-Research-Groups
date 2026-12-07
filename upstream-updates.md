@@ -8,7 +8,7 @@ GitHub Actions 每周三北京时间 09:23 同步以下上游入口。表中日�
 
 | 上游 | 修订 | 上游更新时间（UTC） | 状态 |
 | --- | --- | --- | --- |
-| [sou350121/VLA-Handbook](https://github.com/sou350121/VLA-Handbook) | [de0257da](https://github.com/sou350121/VLA-Handbook/commit/de0257da1554627d8050bca22b82dfc9e42726a9) | 2026-12-07 | 可浏览 |
+| [sou350121/VLA-Handbook](https://github.com/sou350121/VLA-Handbook) | [89d0b16c](https://github.com/sou350121/VLA-Handbook/commit/89d0b16ce1066c8d54df8e5b96a6219f8ea6814b) | 2026-12-07 | 可浏览 |
 | [OpenMOSS/Awesome-WAM](https://github.com/OpenMOSS/Awesome-WAM) | [aa6cd050](https://github.com/OpenMOSS/Awesome-WAM/commit/aa6cd0508a089e7556dd2fa0347e847c91ca986b) | 2026-09-06 | 可浏览 |
 | [Physical-Intelligence/openpi](https://github.com/Physical-Intelligence/openpi) | [215abfb2](https://github.com/Physical-Intelligence/openpi/commit/215abfb217dbac7d5f1273282331b9b1866c0479) | 2026-08-24 | 可浏览 |
 | [openvla/openvla](https://github.com/openvla/openvla) | [c8f03f48](https://github.com/openvla/openvla/commit/c8f03f48af692657d3060c19588038c7220e9af9) | 2025-03-23 | 可浏览 |
