@@ -1,0 +1,39 @@
+# Vision–Language–Action / 视觉–语言–动作模型
+
+[返回目录](../README.md) · [世界–动作模型](wam.md) · [研究团队](../groups.md)
+
+这一页收录用视觉与语言条件生成机器人动作的代表模型。各项代码与权重的使用条件以对应项目为准。面向无人机和多指手的专门模型见[无人机](../embodiments/uavs.md)和[灵巧手](../embodiments/hands.md)。
+
+## 从机器人 Transformer 到开放基础策略
+
+| 论文 | 来源版本 | 研究内容 | 项目资源 |
+| --- | --- | --- | --- |
+| <a id="rt-1"></a>[RT-1: Robotics Transformer for Real-World Control at Scale](https://arxiv.org/abs/2212.06817) | 2022 预印本 | 以真实机器人示范训练语言条件机械臂策略，将动作离散为 token。 | [项目](https://robotics-transformer1.github.io/) |
+| <a id="rt-2"></a>[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](https://proceedings.mlr.press/v229/zitkovich23a.html) | CoRL 2023 | 将机器人动作作为文本 token，与视觉语言数据一起训练。 | [项目](https://robotics-transformer2.github.io/) |
+| <a id="octo"></a>[Octo: An Open-Source Generalist Robot Policy](https://arxiv.org/abs/2405.12213) | 2024 预印本 | 基于 Open X-Embodiment 训练，可用语言指令或目标图像调节的通用策略。 | [项目](https://octo-models.github.io/) · [代码](https://github.com/octo-models/octo) |
+| <a id="openvla"></a>[OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246) | 2024 预印本 | 用大型多机器人数据训练视觉语言模型生成离散机械臂动作。 | [项目](https://openvla.github.io/) · [代码](https://github.com/openvla/openvla) |
+| <a id="openvla-oft"></a>[Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success](https://arxiv.org/abs/2502.19645) | 2025 预印本 | 以并行解码、动作分块与连续动作表示研究 OpenVLA 的微调及推理。 | [代码](https://github.com/moojink/openvla-oft) |
+
+<a id="pi-series"></a>
+
+## π 系列与连续动作
+
+| 论文 | 来源版本 | 研究内容 | 项目资源 |
+| --- | --- | --- | --- |
+| <a id="pi0"></a>[π₀: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164) | 2024 预印本 | 用 flow matching 生成连续动作块，覆盖不同的机械臂配置。 | [项目](https://www.pi.website/blog/pi0) · [openpi](https://github.com/Physical-Intelligence/openpi) |
+| [FAST: Efficient Action Tokenization for Vision-Language-Action Models](https://arxiv.org/abs/2501.09747) | 2025 预印本 | 用离散余弦变换压缩机器人动作序列，得到适于自回归训练的动作 token。 | [openpi](https://github.com/Physical-Intelligence/openpi) |
+| [π₀.₅: A Vision-Language-Action Model with Open-World Generalization](https://arxiv.org/abs/2504.16054) | 2025 预印本 | 结合多种训练数据与分层动作决策，考察家庭环境中的开放世界泛化。 | [openpi](https://github.com/Physical-Intelligence/openpi) |
+| [π₀.₇: A Steerable Generalist Robotic Foundation Model with Emergent Capabilities](https://arxiv.org/abs/2604.15483) | 2026 预印本 | 使用文本和图像等控制条件引导通用机器人策略。 | [项目](https://www.pi.website/blog/pi07) |
+| <a id="rdt"></a>[RDT-1B: A Diffusion Foundation Model for Bimanual Manipulation](https://arxiv.org/abs/2410.07864) | 2024 预印本 | 为双臂操作设计扩散基础策略与跨机器人动作表示。 | [项目](https://rdt-robotics.github.io/rdt-robotics/) · [代码](https://github.com/thu-ml/RoboticsDiffusionTransformer) |
+
+## 跨本体、轻量化与通用操作
+
+| 论文或项目 | 来源版本 | 研究内容 | 项目资源 |
+| --- | --- | --- | --- |
+| <a id="gemini"></a>[Gemini Robotics: Bringing AI into the Physical World](https://arxiv.org/abs/2503.20020) | 2025 技术报告 | Gemini Robotics VLA 与具身推理模型，用于操作与跨本体实验。 | [Gemini Robotics 2 官方发布](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) |
+| <a id="groot"></a>[GR00T N1: An Open Foundation Model for Generalist Humanoid Robots](https://arxiv.org/abs/2503.14734) | 2025 技术报告 | 面向人形机器人的视觉语言推理与连续动作生成。 | [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) |
+| <a id="smolvla"></a>[SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics](https://arxiv.org/abs/2506.01844) | 2025 预印本 | 使用 LeRobot 社区数据训练轻量 VLA，支持消费级机器人实验。 | [LeRobot](https://github.com/huggingface/lerobot) |
+| <a id="univla"></a>[UniVLA: Learning to Act Anywhere with Task-centric Latent Actions](https://arxiv.org/abs/2505.06111) | 2025 预印本 | 从视频学习任务相关的潜在动作，并将其转为具体本体动作。 | [代码](https://github.com/OpenDriveLab/UniVLA) |
+| <a id="spatialvla"></a>[SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Model](https://arxiv.org/abs/2501.15830) | 2025 预印本 | 在视觉表示与动作 token 中显式引入三维空间信息。 | [项目](https://spatialvla.github.io/) |
+| <a id="molmoact"></a>[MolmoAct: Action Reasoning Models that can Reason in Space](https://arxiv.org/abs/2508.07917) | 2025 预印本 | 对单臂操作中的深度与动作轨迹进行空间推理。 | [Ai2 项目](https://allenai.org/blog/molmoact) |
+| <a id="qwen-vla"></a>[Qwen-VLA](https://github.com/QwenLM/Qwen-VLA) | 官方项目 | 项目提供视觉语言动作模型及相关训练与部署资源。 | [官方仓库](https://github.com/QwenLM/Qwen-VLA) |
