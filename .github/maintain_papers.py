@@ -555,14 +555,14 @@ def build_repo_index(feed):
 def build_site(destination, feed):
     destination.mkdir(parents=True, exist_ok=True)
     source = CONFIG.with_name("site")
-    for name in ("styles.css", "app.js"):
+    for name in ("styles.css", "app.js", "robotics-hero.webp"):
         shutil.copyfile(source / name, destination / name)
     index = (source / "index.html").read_text(encoding="utf-8")
     searches = "\n".join(
-        f'          <a href="{escape(url)}">{escape(en)}<span class="translation" lang="zh-CN">{escape(zh)}</span></a>'
+        f'              <a href="{escape(url)}">{escape(en)}<span class="translation" lang="zh-CN">{escape(zh)}</span></a>'
         for en, zh, url in preprint_links()
     )
-    write_if_changed(destination / "index.html", index.replace("          <!-- PREPRINT SEARCH LINKS -->", searches))
+    write_if_changed(destination / "index.html", index.replace("              <!-- PREPRINT SEARCH LINKS -->", searches))
     data = {
         "topics": TOPICS,
         "papers": merged_papers(feed),

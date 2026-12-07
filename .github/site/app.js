@@ -44,17 +44,25 @@ function makeCard(row) {
   const item = element("article", "", "paper");
   const meta = element("div", "", "paper-meta");
   const venue = [row.venue, row.year].filter(Boolean).join(" ");
-  meta.append(venue ? element("span", venue) : setLabel(element("span"), "Venue unverified", "会议待核验"));
-  for (const tag of row.topics) {
-    const { en, zh, short = en } = index.topics[tag];
-    meta.append(setLabel(element("span", "", "paper-tag"), short, zh));
-  }
+  const venueLabel = element("span", venue, "paper-venue");
+  if (!venue) setLabel(venueLabel, "Venue unverified", "会议待核验");
   const origin = {
     curated: ["Curated", "人工精选"], auto: ["Auto-verified", "自动核验"], pending: ["Pending", "待核验"],
   };
-  meta.append(setLabel(element("span"), ...origin[row.kind]));
-  item.append(meta, element("h3", row.title));
+  meta.append(venueLabel, setLabel(element("span", "", "paper-origin"), ...origin[row.kind]));
+
+  const title = element("h3");
+  addLink(title, [row.title], row.paper);
+  if (!title.firstChild) title.textContent = row.title;
+  item.append(meta, title);
   if (row.detail) item.append(setLabel(element("p"), row.detail, row.detail_zh));
+
+  const tags = element("div", "", "paper-tags");
+  for (const tag of row.topics) {
+    const { en, zh, short = en } = index.topics[tag];
+    tags.append(setLabel(element("span", "", "paper-tag"), short, zh));
+  }
+  item.append(tags);
   const links = element("div", "", "paper-links");
   if (row.paper && row.official && row.paper === row.official) {
     addLink(links, ["Paper and proceedings", "论文与会议出处"], row.paper);
@@ -110,6 +118,7 @@ function render() {
   for (const button of byId("topic-options").children) {
     button.setAttribute("aria-pressed", String(button.dataset.topic === direction));
   }
+  byId("reset").disabled = !direction && !Object.values(controls).some((control) => control.value);
   syncUrl();
 }
 
