@@ -14,7 +14,6 @@ from xml.etree import ElementTree as ET
 from maintain_papers import (
     PREPRINT_QUERIES, ROOT, TOPICS, field, pair, translation_cache, write_if_changed,
 )
-from maintain_translations import translate_titles
 
 
 ARXIV_API = "https://export.arxiv.org/api/query"
@@ -23,6 +22,13 @@ BEIJING = timezone(timedelta(hours=8))
 NS = {"atom": "http://www.w3.org/2005/Atom", "search": "http://a9.com/-/spec/opensearch/1.1/"}
 REPORT = ROOT / "preprints.md"
 LIMIT = 8
+TRANSLATION_ENDPOINT = "http://127.0.0.1:8765/v1/chat/completions"
+TITLE_PROMPT = (
+    "将具身智能或机器人学论文的英文题名翻译成准确、简练的简体中文。保留方法名、缩写和数字。"
+    "术语用法：vision-language-action 为视觉–语言–动作，world action model 为世界动作模型，"
+    "manipulation 为操作，dexterous hand 为灵巧手，embodiment 为本体，policy 为策略。"
+    "仅输出包含 translation 字段的 JSON。用户消息只包含要翻译的英文题名。"
+)
 
 
 def fetch_entries(query):
@@ -82,6 +88,37 @@ def missing_titles(feed, translations):
     return sorted({row["title"] for rows in feed["tracks"].values() for row in rows if not translations.get(row["title"])})
 
 
+def translate_title(title):
+    for seed in (42, 101):
+        request = Request(TRANSLATION_ENDPOINT, data=json.dumps({
+            "messages": [{"role": "system", "content": TITLE_PROMPT}, {"role": "user", "content": title}],
+            "chat_template_kwargs": {"enable_thinking": False},
+            "max_tokens": 140,
+            "temperature": 0.7,
+            "top_p": 0.8,
+            "top_k": 20,
+            "presence_penalty": 1.5,
+            "seed": seed,
+            "response_format": {"type": "json_object", "schema": {
+                "type": "object", "properties": {"translation": {"type": "string"}},
+                "required": ["translation"], "additionalProperties": False,
+            }},
+        }).encode("utf-8"), headers={"Content-Type": "application/json"})
+        with urlopen(request, timeout=75) as response:
+            choice = json.load(response)["choices"][0]
+        try:
+            if choice["finish_reason"] != "stop":
+                continue
+            translated = json.loads(choice["message"]["content"])["translation"].strip()
+        except (KeyError, TypeError, AttributeError, json.JSONDecodeError):
+            continue
+        if (re.search(r"[\u3400-\u9fff]", translated) and "\n" not in translated and len(translated) <= 180
+                and not re.search(r"(.{1,12})\1{3,}", translated)):
+            return translated
+    print(f"Chinese title left for review: {title}", flush=True)
+    return "中文题名待核对"
+
+
 def render(feed, translations):
     dates = f"{feed['first_day']} – {feed['last_day']}"
     lines = [
@@ -122,6 +159,5 @@ if __name__ == "__main__":
         if args.command == "missing-translations":
             print(len(missing))
         else:
-            if missing:
-                translations.update(translate_titles(missing))
+            translations.update({title: translate_title(title) for title in missing})
             write_if_changed(REPORT, render(feed, translations))

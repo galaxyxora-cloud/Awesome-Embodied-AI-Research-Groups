@@ -24,19 +24,41 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
       - name: Collect and translate the weekly arXiv digest
         env:
-          HF_HUB_DISABLE_XET: '1'
+          NO_PROXY: 127.0.0.1
         run: |
           snapshot="$RUNNER_TEMP/weekly-preprints.json"
           python3 -B .github/maintain_preprints.py collect "$snapshot"
           missing=$(python3 -B .github/maintain_preprints.py missing-translations "$snapshot")
-          translator=python3
           if [ "$missing" -gt 0 ]; then
-            python3 -m venv "$RUNNER_TEMP/preprint-translations"
-            translator="$RUNNER_TEMP/preprint-translations/bin/python"
-            "$translator" -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6,<3'
-            "$translator" -m pip install 'transformers==4.57.6' 'sentencepiece>=0.2,<1' sacremoses
+            runtime="$RUNNER_TEMP/preprint-runtime"
+            mkdir -p "$runtime"
+            curl -fsSL --retry 3 --retry-all-errors -o "$runtime/llama.tar.gz" \
+              https://github.com/ggml-org/llama.cpp/releases/download/b13043/llama-b13043-bin-ubuntu-x64.tar.gz
+            echo "97afa2b9ca26cbec258f5dccd9f1dc05a0d3ec2b498fef13df67a8ab12a16831  $runtime/llama.tar.gz" | sha256sum -c
+            tar -xzf "$runtime/llama.tar.gz" -C "$runtime"
+            curl -fsSL --retry 3 --retry-all-errors -o "$runtime/qwen.gguf" \
+              https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf
+            echo "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a  $runtime/qwen.gguf" | sha256sum -c
+            server=$(find "$runtime" -name llama-server -type f -print -quit)
+            "$server" --model "$runtime/qwen.gguf" --host 127.0.0.1 --port 8765 --threads 4 --ctx-size 2048 --parallel 1 \
+              > "$runtime/server.log" 2>&1 &
+            server_pid=$!
+            trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+            ready=
+            for attempt in {1..30}; do
+              if curl -fsS http://127.0.0.1:8765/health >/dev/null 2>&1; then
+                ready=1
+                break
+              fi
+              if ! kill -0 "$server_pid" 2>/dev/null; then break; fi
+              sleep 2
+            done
+            if [ -z "$ready" ]; then
+              cat "$runtime/server.log"
+              exit 1
+            fi
           fi
-          "$translator" -B .github/maintain_preprints.py publish "$snapshot"
+          python3 -B .github/maintain_preprints.py publish "$snapshot"
       - name: Validate and publish the digest
         run: |
           python3 -B .github/maintain_upstreams.py check-links
