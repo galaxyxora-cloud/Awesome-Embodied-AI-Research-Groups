@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime, time, timedelta, timezone
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -23,10 +24,15 @@ NS = {"atom": "http://www.w3.org/2005/Atom", "search": "http://a9.com/-/spec/ope
 REPORT = ROOT / "preprints.md"
 LIMIT = 8
 TRANSLATION_ENDPOINT = "http://127.0.0.1:8765/v1/chat/completions"
+REPORT_ENTRY = re.compile(
+    r"^- \[(.+)\]\(https://arxiv\.org/abs/\d{4}\.\d{4,5}\) · \d{4}-\d{2}-\d{2}<br><sub>(.+)</sub>$", re.M,
+)
+AWAITING_TRANSLATION = "中文题名待核对"
 TITLE_PROMPT = (
     "将具身智能或机器人学论文的英文题名翻译成准确、简练的简体中文。保留方法名、缩写和数字。"
     "术语用法：vision-language-action 为视觉–语言–动作，world action model 为世界动作模型，"
-    "manipulation 为操作，dexterous hand 为灵巧手，embodiment 为本体，policy 为策略。"
+    "manipulation 为操作，dexterous hand 为灵巧手，embodiment 为本体，policy 为策略，"
+    "latent 为潜在，out-of-distribution 为分布外，action chunk 为动作块。"
     "仅输出包含 translation 字段的 JSON。用户消息只包含要翻译的英文题名。"
 )
 
@@ -88,10 +94,22 @@ def missing_titles(feed, translations):
     return sorted({row["title"] for rows in feed["tracks"].values() for row in rows if not translations.get(row["title"])})
 
 
+def known_translations():
+    translations = translation_cache()
+    if REPORT.exists():
+        for title, chinese in REPORT_ENTRY.findall(REPORT.read_text(encoding="utf-8")):
+            if chinese != AWAITING_TRANSLATION:
+                translations[unescape(title)] = unescape(chinese)
+    return translations
+
+
 def translate_title(title):
+    name, colon, subtitle = title.partition(":")
+    method = name.replace("$", "") if colon and re.fullmatch(r"[\w.$+-]+", name) and subtitle.strip() else ""
+    text = subtitle.strip() if method else title
     for seed in (42, 101):
         request = Request(TRANSLATION_ENDPOINT, data=json.dumps({
-            "messages": [{"role": "system", "content": TITLE_PROMPT}, {"role": "user", "content": title}],
+            "messages": [{"role": "system", "content": TITLE_PROMPT}, {"role": "user", "content": text}],
             "chat_template_kwargs": {"enable_thinking": False},
             "max_tokens": 140,
             "temperature": 0.7,
@@ -114,9 +132,9 @@ def translate_title(title):
             continue
         if (re.search(r"[\u3400-\u9fff]", translated) and "\n" not in translated and len(translated) <= 180
                 and not re.search(r"(.{1,12})\1{3,}", translated)):
-            return translated
+            return f"{method}：{translated}" if method else translated
     print(f"Chinese title left for review: {title}", flush=True)
-    return "中文题名待核对"
+    return AWAITING_TRANSLATION
 
 
 def render(feed, translations):
@@ -154,7 +172,7 @@ if __name__ == "__main__":
         write_if_changed(args.snapshot, json.dumps(collect(), ensure_ascii=False, indent=2) + "\n")
     else:
         feed = json.loads(args.snapshot.read_text(encoding="utf-8"))
-        translations = translation_cache()
+        translations = known_translations()
         missing = missing_titles(feed, translations)
         if args.command == "missing-translations":
             print(len(missing))
