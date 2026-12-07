@@ -1,0 +1,29 @@
+{
+  "github": [
+    "sou350121/VLA-Handbook",
+    "OpenMOSS/Awesome-WAM",
+    "Physical-Intelligence/openpi",
+    "openvla/openvla",
+    "huggingface/lerobot",
+    "OpenMOSS/EasyWAM",
+    "OpenWAM/OpenWAM",
+    "Lifelong-Robot-Learning/LIBERO",
+    "RoboTwin-Platform/RoboTwin"
+  ],
+  "models": [
+    "openvla/openvla-7b",
+    "lerobot/xvla-base",
+    "lerobot/smolvla_base",
+    "robbyant/lingbot-va-base",
+    "OpenWAM-Stanford/OpenWAM-Pretraining",
+    "nvidia/Cosmos-Policy-LIBERO-Predict2-2B"
+  ],
+  "datasets": [
+    "lerobot/libero",
+    "TianxingChen/RoboTwin2.0",
+    "x-humanoid-robomind/RoboMIND",
+    "agibot-world/AgiBotWorld-Alpha",
+    "real-stanford/DexUMI",
+    "wangxiangyu0814/TravelUAV"
+  ]
+}

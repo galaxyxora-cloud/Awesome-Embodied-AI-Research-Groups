@@ -14,6 +14,7 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 - [Papers by Embodiment / 按研究对象读论文](#papers-by-embodiment)
 - [Data, Benchmarks & Tools / 数据、基准与工具](resources.md)
 - [Pretrained Models & Baselines / 预训练权重与基线](models.md)
+- [Upstream Updates / 上游更新](upstream-updates.md)
 - [Acknowledgments / 致谢](#acknowledgments)
 - [How to Contribute / 贡献方式](#contributing)
 
@@ -70,6 +71,14 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 | [无人机 / UAVs](embodiments/uavs.md) | 空中语言导航、连续飞行控制、空中操作 | [AerialVLN](embodiments/uavs.md#aerialvln) · [TravelUAV](embodiments/uavs.md#traveluav) · [AIR-VLA](embodiments/uavs.md#air-vla) |
 | [机械臂 / Robot Arms](embodiments/arms.md) | 单臂、双臂、跨本体策略、数据与评测 | [ACT / ALOHA](embodiments/arms.md#act) · [Diffusion Policy](embodiments/arms.md#diffusion-policy) · [DROID](embodiments/arms.md#droid) |
 | [灵巧手 / Dexterous Hands](embodiments/hands.md) | 多指抓取、手内操作、触觉、遥操作、人手数据迁移 | [DexGraspNet](embodiments/hands.md#dexgraspnet) · [DexUMI](embodiments/hands.md#dexumi) · [Cross-Hand VLA](embodiments/hands.md#cross-hand-vla) |
+
+<a id="maintenance"></a>
+
+## Upstream Maintenance / 自动维护
+
+[上游更新](upstream-updates.md)每周三北京时间 09:23 同步跟踪清单中的 GitHub 默认分支、Hugging Face 模型与数据修订，以及 PaperNotes 会议目录。只有内容发生变化时才提交新版快照。上游请求失败时保留上次成功的快照，失败详情见 Actions。新增论文和评测说明仍按原始来源核对。
+
+可在 [GitHub Actions](https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/actions/workflows/maintain.yml) 手动运行，也可编辑 [上游跟踪清单](.github/upstreams.json) 增减来源。Push 和 Pull Request 会检查站内文件与锚点。
 
 <a id="acknowledgments"></a>
 
