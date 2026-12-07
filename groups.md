@@ -1,10 +1,14 @@
 # Research Groups / 研究团队
 
-[返回目录](README.md) · [VLA 论文](papers/vla.md) · [WAM 论文](papers/wam.md) · [无人机](embodiments/uavs.md) · [机械臂](embodiments/arms.md) · [灵巧手](embodiments/hands.md)
+[返回目录](README.md) · [VLA 论文](papers/vla.md) · [WAM 论文](papers/wam.md) · [无人机](embodiments/uavs.md) · [机械臂](embodiments/arms.md) · [灵巧手](embodiments/hands.md) · [数据与评测](resources.md)
 
 团队按机构与地区索引。方向标签对应表中列出的代表工作。跨机构项目可能出现在多个条目中，完整作者及机构关系见原论文。
 
+[中国及亚太](#china-asia-pacific) · [北美](#north-america) · [企业与开放研究团队](#industry-open-research)
+
 ## 高校与研究机构 / Academic & Research Institutions
+
+<a id="china-asia-pacific"></a>
 
 ### 中国及亚太 / China & Asia-Pacific
 
@@ -18,8 +22,11 @@
 | 西北工业大学 AerialVLN 团队 | 无人机 · 空中 VLN | [AerialVLN](embodiments/uavs.md#aerialvln) | [官方项目](https://github.com/AirVLN/AirVLN) |
 | 上海人工智能实验室 OpenDriveLab | VLA · 操作数据 · 跨本体 | [UniVLA](papers/vla.md#univla) · [AgiBot World](embodiments/arms.md#agibot-world) | [OpenDriveLab](https://opendrivelab.com/) |
 | 上海交通大学人工智能研究院 RoboTwin 团队 | 双臂 · 仿真数据与评测 | [RoboTwin 2.0](embodiments/arms.md#robotwin) | [官方项目](https://robotwin-platform.github.io/) |
+| OpenMOSS（上海创智学院、复旦大学 NLP 实验室、MOSI Intelligence） | WAM · 语言条件操作评测 | [WAM 综述](papers/wam.md#wam-surveys) · [VLABench](resources.md#vlabench) · [EasyWAM](resources.md#easywam) | [OpenMOSS](https://openmoss.ai/) |
 | 香港大学 MMLab | VLA · 双臂 · 仿真评测 | [UniVLA（合作）](papers/vla.md#univla) · [RoboTwin 2.0（合作）](embodiments/arms.md#robotwin) | [MMLab@HKU](https://mmlab.hk/) |
 | 阿德莱德大学空中导航研究者 | 无人机 · 空中 VLN | [AerialVLN（合作）](embodiments/uavs.md#aerialvln) | [官方项目](https://github.com/AirVLN/AirVLN) |
+
+<a id="north-america"></a>
 
 ### 北美 / North America
 
@@ -35,12 +42,14 @@
 | UMass Amherst Embodied AGI Group | 三维具身表征 · 世界模型 | [3D-VLA](papers/wam.md#3d-vla) | [团队项目](https://github.com/UMass-Embodied-AGI) |
 | Allen Institute for AI（Ai2）Robotics | 空间推理 · 机械臂 VLA | [MolmoAct](papers/vla.md#molmoact) | [官方项目](https://allenai.org/blog/molmoact) |
 
+<a id="industry-open-research"></a>
+
 ## 企业与开放研究团队 / Industry & Open Research
 
 | 团队 | 地区 | 方向 | 代表工作 | 官网或官方项目 |
 | --- | --- | --- | --- | --- |
 | Google DeepMind Robotics | 英国 / 美国 | VLA · 多本体 | [RT-2](papers/vla.md#rt-2) · [Gemini Robotics](papers/vla.md#gemini) | [Google DeepMind](https://deepmind.google/) |
-| Physical Intelligence | 美国 | 连续动作 VLA · 双臂 | [π₀ 系列](papers/vla.md#pi-series) | [Physical Intelligence](https://www.pi.website/) |
+| Physical Intelligence | 美国 | 连续动作 VLA · 双臂 | [π₀ 系列](papers/vla.md#pi-series) · [RECAP](papers/vla.md#recap) · [RTC](papers/vla.md#rtc) | [Physical Intelligence](https://www.pi.website/) |
 | NVIDIA GEAR / Cosmos | 美国 | WAM · 人形 · 多指手 | [DreamZero](papers/wam.md#dreamzero) · [DreamDojo](papers/wam.md#dreamdojo) · [Cosmos Policy](papers/wam.md#cosmos-policy) · [GR00T 2](papers/wam.md#groot-2) | [GEAR](https://research.nvidia.com/labs/gear/) · [Cosmos Lab](https://research.nvidia.com/labs/cosmos-lab/) |
 | Hugging Face LeRobot | 国际开源团队 | 轻量 VLA · 数据工具 | [SmolVLA](papers/vla.md#smolvla) | [LeRobot](https://github.com/huggingface/lerobot) |
 | ByteDance Research 及其合作者 | 跨地区 | 视频预训练 · 视觉操作 | [GR-1](papers/wam.md#gr1) | [官方项目](https://gr1-manipulation.github.io/) |

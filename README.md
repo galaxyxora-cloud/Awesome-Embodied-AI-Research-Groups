@@ -6,11 +6,26 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 
 ## Contents / 目录
 
+- [Start Here / 快速入门](#start-here)
 - [Related Collections / 相关整理](#related-collections)
 - [Research Groups / 研究团队](groups.md)
 - [Papers by Method / 按研究方向读论文](#papers-by-method)
 - [Papers by Embodiment / 按研究对象读论文](#papers-by-embodiment)
+- [Data, Benchmarks & Tools / 数据、基准与工具](resources.md)
+- [Acknowledgments / 致谢](#acknowledgments)
 - [How to Contribute / 贡献方式](#contributing)
+
+<a id="start-here"></a>
+
+## Start Here / 快速入门
+
+| 我想了解 | 从这里读起 |
+| --- | --- |
+| VLA 怎么生成动作 | [动作表示与生成](papers/vla.md#action-design) → [RT-2](papers/vla.md#rt-2) · [OpenVLA](papers/vla.md#openvla) · [π₀](papers/vla.md#pi0) |
+| VLA 怎么训练和执行 | [微调、强化学习与实时执行](papers/vla.md#training-and-execution) → [数据、基准与工具](resources.md) |
+| WAM 怎么结合预测和控制 | [串联预测](papers/wam.md#cascaded-wam) → [联合建模](papers/wam.md#joint-wam) → [世界模型如何支持 VLA](papers/wam.md#world-model-for-vla) |
+| 哪些团队在做我的研究对象 | [研究团队](groups.md) · [无人机](embodiments/uavs.md) · [机械臂](embodiments/arms.md) · [灵巧手](embodiments/hands.md) |
+| 怎么选实验资源 | [训练数据](resources.md#training-data) · [机器人策略评测](resources.md#policy-evaluation) · [世界模型评测](resources.md#world-model-evaluation) |
 
 <a id="related-collections"></a>
 
@@ -18,6 +33,8 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 
 | 方向 | 资源 | 内容 |
 | --- | --- | --- |
+| VLA | [VLA Handbook · sou350121](https://github.com/sou350121/VLA-Handbook/tree/main) | 中文理论、论文与部署路线 · [论文索引](https://github.com/sou350121/VLA-Handbook/blob/main/theory/foundation/paper_index.md) · [部署导航](https://github.com/sou350121/VLA-Handbook/blob/main/deployment/README.md) |
+| WAM | [Awesome-WAM · OpenMOSS](https://github.com/OpenMOSS/Awesome-WAM) | 论文分类与阅读笔记 · [综述](https://arxiv.org/abs/2605.12090) · [基准榜单](https://openmoss.ai/Awesome-WAM/leaderboard/) |
 | VLA | [Awesome VLA · junzheyi](https://github.com/junzheyi/awesome-vla) | 模型、开放权重与基准 |
 | WAM | [Awesome World-Action Models · RCL Robotics](https://rcl-robotics.github.io/Awesome-World-Action-Models/) | 综述、论文索引与阅读报告 |
 | WAM | [World Action Models: A Survey](https://world-action-models.github.io/) | 按世界建模与动作生成方式组织的方法谱系 |
@@ -35,10 +52,10 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 
 | 方向 | 关注的问题 | 论文入口 |
 | --- | --- | --- |
-| [VLA](papers/vla.md) | 如何从视觉观察与语言指令生成机器人动作 | [RT-2](papers/vla.md#rt-2) · [OpenVLA](papers/vla.md#openvla) · [π₀ 系列](papers/vla.md#pi-series) |
-| [WAM 与机器人世界模型](papers/wam.md) | 如何把动作生成和预测未来观察、状态或视觉表征结合起来 | [UniPi](papers/wam.md#unipi) · [DreamZero](papers/wam.md#dreamzero) · [Motus](papers/wam.md#motus) · [OpenWAM](papers/wam.md#openwam) |
+| [VLA](papers/vla.md) | 如何从视觉观察与语言指令生成机器人动作 | [动作表示与生成](papers/vla.md#action-design) · [π₀ 系列](papers/vla.md#pi-series) · [训练与执行](papers/vla.md#training-and-execution) |
+| [WAM 与机器人世界模型](papers/wam.md) | 如何把动作生成和预测未来观察、状态或视觉表征结合起来 | [串联](papers/wam.md#cascaded-wam) · [联合](papers/wam.md#joint-wam) · [可组合框架](papers/wam.md#multi-mode-wam) · [世界模型支持 VLA](papers/wam.md#world-model-for-vla) |
 
-一项工作可以同时具有 VLA 和 WAM 特征。WAM 页也收录用于预测或仿真的相邻工作，并以「世界模型」单独标注。年份采用所链接论文版本的年份。表中的「预印本」和「技术报告」指当前所链接的来源版本，项目发布另行标注。
+一项工作可以同时具有 VLA 和 WAM 特征。WAM 页也收录以世界模型辅助训练、推理或评测的工作。表中年份与版本以所链接来源为准，正式发表信息在确认后单列。
 
 <a id="papers-by-embodiment"></a>
 
@@ -49,6 +66,13 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 | [无人机 / UAVs](embodiments/uavs.md) | 空中语言导航、连续飞行控制、空中操作 | [AerialVLN](embodiments/uavs.md#aerialvln) · [TravelUAV](embodiments/uavs.md#traveluav) · [AIR-VLA](embodiments/uavs.md#air-vla) |
 | [机械臂 / Robot Arms](embodiments/arms.md) | 单臂、双臂、跨本体策略、数据与评测 | [ACT / ALOHA](embodiments/arms.md#act) · [Diffusion Policy](embodiments/arms.md#diffusion-policy) · [DROID](embodiments/arms.md#droid) |
 | [灵巧手 / Dexterous Hands](embodiments/hands.md) | 多指抓取、手内操作、触觉、遥操作、人手数据迁移 | [DexGraspNet](embodiments/hands.md#dexgraspnet) · [DexUMI](embodiments/hands.md#dexumi) · [Cross-Hand VLA](embodiments/hands.md#cross-hand-vla) |
+
+<a id="acknowledgments"></a>
+
+## Acknowledgments / 致谢
+
+- 感谢 sou350121 和 VLA Handbook 的贡献者开放中文技术资料。本项目的入门路线以及从动作建模到训练、部署的导航，参考了 [VLA Handbook](https://github.com/sou350121/VLA-Handbook/tree/main)。
+- 感谢 OpenMOSS 团队和 Awesome-WAM 的贡献者维护综述、论文索引与评测入口。本项目采用其串联与联合 WAM 的分类思路，并补充了世界模型支持 VLA 的入口。[Awesome-WAM](https://github.com/OpenMOSS/Awesome-WAM) · [原始综述](https://arxiv.org/abs/2605.12090)
 
 <a id="contributing"></a>
 
