@@ -74,10 +74,11 @@ def github_row(name):
     commit = commits[0]
     base = f"https://github.com/{canonical}"
     timestamp = date.fromisoformat(commit["commit"]["committer"]["date"][:10])
-    status = "已归档" if metadata["archived"] else "可浏览"
+    status, status_zh = ("Archived", "已归档") if metadata["archived"] else ("Available", "可浏览")
     if canonical.casefold() != name.casefold():
-        status += f" · 原引用 {name}"
-    return f"| [{canonical}]({base}) | {revision_link(base, commit['sha'])} | {timestamp} | {status} |"
+        status += f" · Previously {name}"
+        status_zh += f" · 原引用 {name}"
+    return f"| [{canonical}]({base}) | {revision_link(base, commit['sha'])} | {timestamp} | {status}<br><sub>{status_zh}</sub> |"
 
 
 def hub_row(kind, name):
@@ -85,7 +86,7 @@ def hub_row(kind, name):
     response = json.loads(fetch(f"https://huggingface.co/api/{kind}/{name}"))
     base = f"https://huggingface.co/{'datasets/' if kind == 'datasets' else ''}{name}"
     timestamp = date.fromisoformat(response["lastModified"][:10])
-    status = "需接受访问条款" if response.get("gated") else "可浏览"
+    status = "Access terms required<br><sub>需接受访问条款</sub>" if response.get("gated") else "Available<br><sub>可浏览</sub>"
     return f"| [{name}]({base}) | {revision_link(base, response['sha'])} | {timestamp} | {status} |"
 
 
@@ -129,28 +130,32 @@ def snapshot():
         notes = pool.submit(notes_rows)
 
         lines = [
-            "# Upstream Updates / 上游更新",
+            "# Upstream Updates", "", "*上游更新*",
             "",
-            "[返回目录](README.md) · [顶会论文](conference-papers.md) · [预训练权重](models.md) · [数据与基准](resources.md)",
+            "[Repository Guide](README.md) · [Conference Papers](conference-papers.md) · [Pretrained Weights](models.md) · [Data and Benchmarks](resources.md)<br>"
+            "<sub>[返回目录](README.md) · [顶会论文](conference-papers.md) · [预训练权重](models.md) · [数据与基准](resources.md)</sub>",
             "",
-            "GitHub Actions 每周三北京时间 09:23 同步以下上游入口。表中日期来自各项目的默认分支或 Hub 修订。"
-            "研究方向、论文归属和资源说明继续以正式论文及项目文档为依据。",
+            "GitHub Actions syncs these sources at 09:23 Beijing time on the first day of each month. Dates reflect the default branch or Hub revision. Research tracks, venue records, and resource notes follow official papers and project documentation.",
+            "",
+            "*GitHub Actions 每月 1 日北京时间 09:23 同步以下上游入口。表中日期来自各项目的默认分支或 Hub 修订。研究方向、论文归属和资源说明以正式论文和项目文档为依据。*",
             "",
         ]
-        for title, rows in (
-            ("GitHub 仓库", github), ("预训练模型", models), ("数据集", datasets),
+        for title, chinese, rows in (
+            ("GitHub Repositories", "GitHub 仓库", github),
+            ("Pretrained Models", "预训练模型", models), ("Datasets", "数据集", datasets),
         ):
             lines.extend([
-                f"## {title}", "",
-                "| 上游 | 修订 | 上游更新时间（UTC） | 状态 |",
+                f"## {title}", "", f"*{chinese}*", "",
+                "| Source<br><sub>上游</sub> | Revision<br><sub>修订</sub> | Upstream Updated (UTC)<br><sub>上游更新时间（UTC）</sub> | Status<br><sub>状态</sub> |",
                 "| --- | --- | --- | --- |",
                 *(row.result() for row in rows), "",
             ])
         lines.extend([
-            "## PaperNotes 会议索引", "",
-            "| 年份 | 会议目录 |", "| --- | --- |",
+            "## PaperNotes Conference Index", "", "*PaperNotes 会议索引*", "",
+            "| Year<br><sub>年份</sub> | Venue Index<br><sub>会议目录</sub> |", "| --- | --- |",
             *notes.result(), "",
-            "维护源见 [跟踪清单](.github/upstreams.json)。",
+            "See the [source list](.github/upstreams.json) for tracked resources.", "",
+            "*维护源见[跟踪清单](.github/upstreams.json)。*",
         ])
     return "\n".join(lines) + "\n"
 

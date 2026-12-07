@@ -17,11 +17,21 @@ function element(tag, content, className) {
   return node;
 }
 
+function setLabel(node, en, zh) {
+  node.textContent = en;
+  if (zh) {
+    const translation = element("span", zh, "translation");
+    translation.lang = "zh-CN";
+    node.append(translation);
+  }
+  return node;
+}
+
 function addLink(section, label, address) {
   if (!address) return;
   const target = new URL(address);
   if (target.protocol !== "https:") return;
-  const anchor = element("a", label);
+  const anchor = setLabel(element("a"), ...label);
   anchor.href = target.href;
   section.append(anchor);
 }
@@ -29,22 +39,28 @@ function addLink(section, label, address) {
 function makeCard(row) {
   const item = element("article", "", "paper");
   const meta = element("div", "", "paper-meta");
-  meta.append(element("span", [row.venue, row.year].filter(Boolean).join(" ") || "待核验会议"));
+  const venue = [row.venue, row.year].filter(Boolean).join(" ");
+  meta.append(venue ? element("span", venue) : setLabel(element("span"), "Venue unverified", "会议待核验"));
   for (const tag of row.topics) {
-    meta.append(element("span", index.topics[tag], "paper-tag"));
+    const { en, zh, short = en } = index.topics[tag];
+    meta.append(setLabel(element("span", "", "paper-tag"), short, zh));
   }
-  const origin = { curated: "人工精选", auto: "自动核验", pending: "待核验" };
-  meta.append(element("span", origin[row.kind]));
-  item.append(meta, element("h3", row.title));
-  if (row.detail) item.append(element("p", row.detail));
+  const origin = {
+    curated: ["Curated", "人工精选"], auto: ["Auto-verified", "自动核验"], pending: ["Pending", "待核验"],
+  };
+  meta.append(setLabel(element("span"), ...origin[row.kind]));
+  item.append(meta, setLabel(element("h3"), row.title, row.title_zh));
+  if (row.detail) item.append(setLabel(element("p"), row.detail, row.detail_zh));
   const links = element("div", "", "paper-links");
   if (row.paper && row.official && row.paper === row.official) {
-    addLink(links, "论文与会议出处", row.paper);
+    addLink(links, ["Paper and proceedings", "论文与会议出处"], row.paper);
   } else {
-    addLink(links, "论文原文", row.paper);
-    addLink(links, "官方会议信息", row.official);
+    addLink(links, ["Original paper", "论文原文"], row.paper);
+    addLink(links, ["Official proceedings", "官方会议信息"], row.official);
   }
-  addLink(links, row.source?.startsWith("https://papernotes.org/") ? "PaperNotes 导读" : "上游来源", row.source);
+  const sourceLabel = row.source?.startsWith("https://papernotes.org/")
+    ? ["PaperNotes reading notes", "PaperNotes 导读"] : ["Upstream source", "上游来源"];
+  addLink(links, sourceLabel, row.source);
   item.append(links);
   return item;
 }
@@ -68,17 +84,20 @@ function render() {
     if (direction && !row.topics.includes(direction)) return false;
     if (controls.year.value && String(row.year) !== controls.year.value) return false;
     if (controls.venue.value && row.venue !== controls.venue.value) return false;
-    const search = [row.title, row.detail, row.venue, row.year, ...row.topics.map((tag) => index.topics[tag])].join(" ").toLowerCase();
+    const tracks = row.topics.flatMap((tag) => [index.topics[tag].en, index.topics[tag].zh]);
+    const search = [row.title, row.title_zh, row.detail, row.detail_zh, row.venue, row.year, ...tracks].join(" ").toLowerCase();
     return query.every((key) => search.includes(key));
   });
   const pages = Math.max(1, Math.ceil(matching.length / pageSize));
   page = Math.min(page, pages);
   const start = (page - 1) * pageSize;
   byId("papers").replaceChildren(...matching.slice(start, start + pageSize).map(makeCard));
-  byId("summary").textContent = matching.length
-    ? String(matching.length) + " 篇 · 显示 " + (start + 1) + "–" + Math.min(start + pageSize, matching.length)
-    : "没有匹配的论文。可调整搜索词或清除筛选。";
-  byId("results-title").textContent = scope === "pending" ? "待核验候选" : "论文";
+  const range = (start + 1) + "–" + Math.min(start + pageSize, matching.length);
+  const summary = matching.length
+    ? [matching.length + " results · Showing " + range, matching.length + " 篇 · 显示 " + range]
+    : ["No matching papers. Try adjusting your filters.", "没有匹配的论文。可调整搜索词或筛选条件。"];
+  setLabel(byId("summary"), ...summary);
+  setLabel(byId("results-title"), ...(scope === "pending" ? ["Pending Review", "待核验候选"] : ["Papers", "论文"]));
   byId("pagination").hidden = pages === 1;
   byId("previous").disabled = page === 1;
   byId("next").disabled = page === pages;
@@ -106,8 +125,10 @@ function init(data) {
   const combined = [...index.papers, ...index.pending];
   addOptions(controls.year, [...new Set(combined.map((row) => row.year).filter(Boolean))].sort((a, b) => b - a));
   addOptions(controls.venue, [...new Set(combined.map((row) => row.venue).filter(Boolean))].sort());
-  for (const [key, label] of [["", "全部方向"], ...Object.entries(index.topics)]) {
-    const button = element("button", label);
+  const labels = { "": { en: "All Tracks", zh: "全部方向" }, ...index.topics };
+  for (const [key, { en, zh, short = en }] of Object.entries(labels)) {
+    const button = setLabel(element("button"), short, zh);
+    if (short !== en) button.title = en;
     button.type = "button";
     button.dataset.topic = key;
     button.addEventListener("click", () => { direction = key; page = 1; render(); });
@@ -138,6 +159,6 @@ fetch("./papers.json").then((response) => {
   if (!response.ok) throw new Error("Unavailable index");
   return response.json();
 }).then(init).catch((error) => {
-  byId("summary").textContent = "论文索引暂时无法加载，可从顶部 GitHub 链接查阅。";
+  setLabel(byId("summary"), "The index is unavailable. Use the GitHub link above to browse papers.", "论文索引暂时无法加载，可从顶部 GitHub 链接查阅。");
   console.error(error);
 });

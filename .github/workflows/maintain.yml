@@ -6,6 +6,7 @@ on:
     paths:
       - '**.md'
       - '.github/paper-feed.json'
+      - '.github/title_translations.json'
       - '.github/site/**'
       - '.github/maintain_*.py'
       - '.github/upstreams.json'
@@ -14,13 +15,14 @@ on:
     paths:
       - '**.md'
       - '.github/paper-feed.json'
+      - '.github/title_translations.json'
       - '.github/site/**'
       - '.github/maintain_*.py'
       - '.github/upstreams.json'
       - '.github/workflows/maintain.yml'
   workflow_dispatch:
   schedule:
-    - cron: '23 1 * * 3'
+    - cron: '23 1 1 * *'
 
 permissions:
   contents: read
@@ -45,7 +47,7 @@ jobs:
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
       && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     permissions:
       contents: write
     concurrency:
@@ -61,13 +63,25 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 -B .github/maintain_upstreams.py refresh
-      - name: Verify and merge newly discovered papers
+      - name: Verify and translate newly discovered papers
         id: papers
         continue-on-error: true
-        run: python3 -B .github/maintain_papers.py refresh
+        env:
+          HF_HUB_DISABLE_XET: '1'
+        run: |
+          python3 -B .github/maintain_papers.py refresh --collect-only
+          missing=$(python3 -B .github/maintain_papers.py missing-title-translations)
+          if [ "$missing" -gt 0 ]; then
+            python3 -m venv "$RUNNER_TEMP/paper-translations"
+            translator="$RUNNER_TEMP/paper-translations/bin/python"
+            "$translator" -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6,<3'
+            "$translator" -m pip install 'transformers==4.57.6' 'sentencepiece>=0.2,<1' sacremoses
+            "$translator" -B .github/maintain_papers.py translate-titles
+          fi
+          python3 -B .github/maintain_papers.py render-papers
       - name: Restore a failed paper snapshot
         if: steps.papers.outcome == 'failure'
-        run: git restore -- .github/paper-feed.json auto-papers.md README.md paper-index.md
+        run: git restore -- .github/paper-feed.json .github/title_translations.json auto-papers.md README.md paper-index.md
       - name: Report source failures
         if: steps.revisions.outcome == 'failure' || steps.papers.outcome == 'failure'
         env:
@@ -84,7 +98,7 @@ jobs:
           python3 -B .github/maintain_papers.py build-site
       - name: Commit changed snapshots
         run: |
-          git add -- upstream-updates.md .github/paper-feed.json auto-papers.md README.md paper-index.md
+          git add -- upstream-updates.md .github/paper-feed.json .github/title_translations.json auto-papers.md README.md paper-index.md
           if git diff --cached --quiet; then
             echo 'No upstream changes to publish.'
             exit 0

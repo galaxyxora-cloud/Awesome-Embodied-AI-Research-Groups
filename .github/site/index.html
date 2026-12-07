@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="具身智能论文索引。按 VLA、WAM、无人机、机械臂和灵巧手查找论文及正式会议出处。">
-  <title>具身智能论文索引</title>
+  <meta name="description" content="A bilingual Embodied AI paper index for VLA, WAM, UAVs, robot arms, and dexterous hands.">
+  <title>Embodied AI Paper Index</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#filters">跳到筛选</a>
+  <a class="skip" href="#filters">Skip to filters<span class="translation" lang="zh-CN">跳到筛选</span></a>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <a class="site-name" href="./">具身智能研究索引</a>
-      <nav aria-label="仓库资源">
-        <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/models.md">预训练权重</a>
-        <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/resources.md">数据与基准</a>
+      <a class="site-name" href="./">Embodied AI Research<span class="translation" lang="zh-CN">具身智能研究索引</span></a>
+      <nav aria-label="Repository resources">
+        <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/models.md">Pretrained Models<span class="translation" lang="zh-CN">预训练模型</span></a>
+        <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/resources.md">Data and Benchmarks<span class="translation" lang="zh-CN">数据与基准</span></a>
         <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups">GitHub</a>
       </nav>
     </div>
@@ -23,51 +23,51 @@
   <main class="shell">
     <section class="intro" aria-labelledby="page-title">
       <div>
-        <h1 id="page-title">具身智能论文索引</h1>
-        <p>从机器人策略到世界模型，查找论文原文和正式会议出处。</p>
+        <h1 id="page-title">Embodied AI Paper Index<span class="translation" lang="zh-CN">具身智能论文索引</span></h1>
+        <p>Find original papers and official proceedings, from robot policies to world models.<span class="translation" lang="zh-CN">从机器人策略到世界模型，查找论文原文和正式会议出处。</span></p>
       </div>
-      <dl class="overview" aria-label="索引概况">
-        <div><dt>已收录</dt><dd id="verified-count">—</dd></div>
-        <div><dt>自动核验</dt><dd id="auto-count">—</dd></div>
-        <div><dt>待核验</dt><dd id="pending-count">—</dd></div>
+      <dl class="overview" aria-label="Index overview">
+        <div><dt>Verified<span class="translation" lang="zh-CN">已收录</span></dt><dd id="verified-count">—</dd></div>
+        <div><dt>Auto-verified<span class="translation" lang="zh-CN">自动核验</span></dt><dd id="auto-count">—</dd></div>
+        <div><dt>Pending<span class="translation" lang="zh-CN">待核验</span></dt><dd id="pending-count">—</dd></div>
       </dl>
     </section>
-    <section id="filters" class="filters" aria-label="筛选论文">
+    <section id="filters" class="filters" aria-label="Filter papers">
       <fieldset id="topics">
-        <legend>研究方向</legend>
+        <legend>Research Track<span class="translation" lang="zh-CN">研究方向</span></legend>
         <div id="topic-options" class="topic-options"></div>
       </fieldset>
       <div class="controls">
         <label class="search">
-          <span>搜索</span>
-          <input id="query" type="search" placeholder="论文标题、方向或会议" autocomplete="off">
+          <span class="control-label">Search<span class="translation" lang="zh-CN">搜索</span></span>
+          <input id="query" type="search" placeholder="Title, track, or venue" autocomplete="off">
         </label>
-        <label><span>年份</span><select id="year"><option value="">全部年份</option></select></label>
-        <label><span>会议</span><select id="venue"><option value="">全部会议</option></select></label>
-        <label><span>收录状态</span><select id="scope">
-          <option value="">正式收录</option><option value="curated">人工精选</option>
-          <option value="auto">自动核验</option><option value="pending">待核验候选</option>
+        <label><span class="control-label">Year<span class="translation" lang="zh-CN">年份</span></span><select id="year"><option value="">All years / 全部</option></select></label>
+        <label><span class="control-label">Venue<span class="translation" lang="zh-CN">会议</span></span><select id="venue"><option value="">All venues / 全部</option></select></label>
+        <label><span class="control-label">Status<span class="translation" lang="zh-CN">收录状态</span></span><select id="scope">
+          <option value="">Verified / 正式收录</option><option value="curated">Curated / 人工精选</option>
+          <option value="auto">Auto / 自动核验</option><option value="pending">Pending / 待核验</option>
         </select></label>
-        <button id="reset" type="button" class="reset">清除筛选</button>
+        <button id="reset" type="button" class="reset">Clear filters<span class="translation" lang="zh-CN">清除筛选</span></button>
       </div>
     </section>
     <section class="results" aria-labelledby="results-title">
       <div class="results-heading">
-        <h2 id="results-title" tabindex="-1">论文</h2>
-        <p id="summary" role="status" aria-live="polite">正在加载论文索引…</p>
+        <h2 id="results-title" tabindex="-1">Papers<span class="translation" lang="zh-CN">论文</span></h2>
+        <p id="summary" role="status" aria-live="polite">Loading papers…<span class="translation" lang="zh-CN">正在加载论文索引…</span></p>
       </div>
       <div id="papers" class="paper-list"></div>
-      <nav id="pagination" class="pagination" aria-label="结果分页" hidden>
-        <button id="previous" type="button">上一页</button>
+      <nav id="pagination" class="pagination" aria-label="Result pages" hidden>
+        <button id="previous" type="button">Previous<span class="translation" lang="zh-CN">上一页</span></button>
         <span id="page-count"></span>
-        <button id="next" type="button">下一页</button>
+        <button id="next" type="button">Next<span class="translation" lang="zh-CN">下一页</span></button>
       </nav>
     </section>
-    <noscript><p>可以在 GitHub 查阅 <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/conference-papers.md">顶会论文</a>和<a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/auto-papers.md">自动收录</a>。</p></noscript>
+    <noscript><p>Browse the <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/paper-index.md">full paper index on GitHub</a>.<span class="translation" lang="zh-CN">可在 GitHub 查阅<a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/paper-index.md">完整论文索引</a>。</span></p></noscript>
   </main>
   <footer class="shell">
-    <a href="https://papernotes.org/">PaperNotes 导读</a>
-    <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/auto-papers.md">自动收录说明</a>
+    <a href="https://papernotes.org/">PaperNotes Reading Notes<span class="translation" lang="zh-CN">PaperNotes 导读</span></a>
+    <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/auto-papers.md">About the Automatic Feed<span class="translation" lang="zh-CN">自动收录说明</span></a>
   </footer>
 </body>
 </html>

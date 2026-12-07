@@ -12,18 +12,20 @@ import shutil
 from urllib.parse import urljoin, urlsplit
 
 from maintain_upstreams import CONFIG, PAPER_NOTES, ROOT, PaperNotesIndex, fetch, repo_id
+from maintain_translations import translate_titles
 
 
 FEED = CONFIG.with_name("paper-feed.json")
 REPORT = ROOT / "auto-papers.md"
+TRANSLATIONS = CONFIG.with_name("title_translations.json")
 
 TOPICS = {
-    "vla": "VLA",
-    "wam": "WAM",
-    "uav": "无人机",
-    "arms": "机械臂",
-    "hands": "灵巧手",
-    "data": "数据与评测",
+    "vla": {"en": "Vision-Language-Action (VLA)", "zh": "视觉–语言–动作模型", "short": "VLA"},
+    "wam": {"en": "World Action Models (WAM)", "zh": "世界动作模型", "short": "WAM"},
+    "uav": {"en": "UAVs", "zh": "无人机"},
+    "arms": {"en": "Robot Arms", "zh": "机械臂"},
+    "hands": {"en": "Dexterous Hands", "zh": "灵巧手"},
+    "data": {"en": "Data and Evaluation", "zh": "数据与评测"},
 }
 TOPIC_PATTERNS = {
     "vla": r"\b(?:[a-z0-9]+[-_])?vla\b|vision[\W_]+language[\W_]+action",
@@ -114,14 +116,15 @@ def curated_papers():
         if "openaccess.thecvf.com" in link and "/papers/" in link and link.endswith("_paper.pdf"):
             main_url = link.replace("/papers/", "/html/").removesuffix(".pdf") + ".html"
         tags = [group if group != "hand" else "hands"]
-        positioning = cells[2]
+        detail, _, positioning = cells[2].partition("<br><sub>")
         tags.extend(tag for tag in topics(title) if tag not in tags)
         for tag, words in (("arms", r"机械臂|双臂|单臂"), ("hands", r"多指|灵巧手"), ("uav", r"无人机|空中导航|空中操作")):
             if tag not in tags and re.search(words, positioning):
                 tags.append(tag)
         rows.append({
             "title": title, "year": year, "venue": cells[1], "topics": tags,
-            "paper": link, "official": main_url, "detail": cells[2], "kind": "curated",
+            "paper": link, "official": main_url, "detail": detail,
+            "detail_zh": positioning.removesuffix("</sub>"), "kind": "curated",
         })
     return rows
 
@@ -283,7 +286,7 @@ def ordering(row):
     return (-row["year"], row["venue"].casefold(), row["title"].casefold())
 
 
-def refresh():
+def refresh(collect_only=False):
     latest = datetime.now(timezone(timedelta(hours=8))).year
     years = range(latest - 2, latest + 1)
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -361,9 +364,9 @@ def refresh():
         key=lambda row: (-(row["year"] or 0), row["title"].casefold()),
     )
     payload = {"papers": sorted(accepted.values(), key=ordering), "pending": pending_rows[:40]}
+    if not collect_only:
+        render_papers(payload)
     write_if_changed(FEED, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
-    write_if_changed(REPORT, report(payload))
-    build_repo_index(payload)
     print(f"{len(payload['papers'])} automatically verified papers, {len(payload['pending'])} displayed review leads.")
 
 
@@ -376,28 +379,78 @@ def field(value):
     return value.replace("&", "&amp;").replace("<", "&lt;").replace("|", "&#124;").replace("[", "&#91;").replace("]", "&#93;")
 
 
-def report(payload):
+def pair(english, chinese):
+    return f"{english}<br><sub>{chinese}</sub>"
+
+
+def track_labels(tags):
+    english = " · ".join(TOPICS[tag]["en"] for tag in tags)
+    chinese = " · ".join(TOPICS[tag]["zh"] for tag in tags)
+    return pair(english, chinese)
+
+
+def translation_cache():
+    return json.loads(TRANSLATIONS.read_text(encoding="utf-8"))
+
+
+def missing_titles(feed, translations):
+    rows = [*merged_papers(feed), *feed["pending"]]
+    return sorted({row["title"] for row in rows if not translations.get(row["title"])})
+
+
+def require_translations(feed):
+    translations = translation_cache()
+    missing = missing_titles(feed, translations)
+    if missing:
+        raise ValueError(f"Missing Chinese paper titles: {', '.join(missing)}")
+    return translations
+
+
+def read_feed():
+    return json.loads(FEED.read_text(encoding="utf-8"))
+
+
+def render_papers(feed):
+    translations = require_translations(feed)
+    write_if_changed(REPORT, report(feed, translations))
+    build_repo_index(feed, translations)
+
+
+def report(payload, translations):
     lines = [
-        "# Automatic Paper Feed / 上游论文自动收录", "",
-        "[返回目录](README.md) · [人工精选论文](conference-papers.md) · [上游更新](upstream-updates.md)", "",
-        "从 PaperNotes 和上游仓库发现候选，用官方论文集或会议记录核对题名和会议，并添加可追溯的原文入口。方向标签由规则生成，同一篇论文可以跨方向。",
+        "# Automatic Paper Feed", "", "*上游论文自动收录*", "",
+        pair("[Repository Guide](README.md) · [Curated Papers](conference-papers.md) · [Upstream Updates](upstream-updates.md)",
+             "[返回目录](README.md) · [人工精选论文](conference-papers.md) · [上游更新](upstream-updates.md)"), "",
+        "The monthly sync finds candidates in PaperNotes and upstream repositories. It checks the title and venue against official proceedings or conference records and links to the paper. A paper can have more than one research tag.", "",
+        "*每月同步从 PaperNotes 和上游仓库发现候选，根据官方论文集或会议页面核对题名和会议，并附上论文原文。每篇论文可以归入多个研究方向。*",
         "",
-        "[正式收录](#verified-papers) · [待核验候选](#review-leads)", "",
-        '<a id="verified-papers"></a>', "", "## 正式收录", "",
-        "| 论文 | 方向 | 会议 | 原文 | 发现来源 |", "| --- | --- | --- | --- | --- |",
+        "The sync uses [Helsinki-NLP OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh) to translate new titles. Corrections to the [Chinese title list](.github/title_translations.json) are used in later runs.", "",
+        "*自动同步使用 [Helsinki-NLP OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh) 翻译新增题名。后续运行会沿用[中文题名清单](.github/title_translations.json)中的人工修订。*", "",
+        pair("[Verified Papers](#verified-papers) · [Pending Review](#review-leads)",
+             "[正式收录](#verified-papers) · [待核验候选](#review-leads)"), "",
+        '<a id="verified-papers"></a>', "", "## Verified Papers", "", "*正式收录*", "",
+        f"| {pair('Paper', '论文')} | {pair('Research Track', '方向')} | {pair('Venue', '会议')} | {pair('Paper Link', '原文')} | {pair('Discovery Source', '发现来源')} |",
+        "| --- | --- | --- | --- | --- |",
     ]
     for row in payload["papers"]:
-        tags = " · ".join(TOPICS[tag] for tag in row["topics"])
-        lines.append(f"| {field(row['title'])} | {tags} | [{row['venue']} {row['year']}]({row['official']}) | [论文原文]({row['paper']}) | [上游]({row['source']}) |")
+        tags = track_labels(row["topics"])
+        title = pair(field(row["title"]), field(translations[row["title"]]))
+        paper = pair(f"[Paper]({row['paper']})", f"[论文原文]({row['paper']})")
+        source = pair(f"[Upstream]({row['source']})", f"[上游]({row['source']})")
+        lines.append(f"| {title} | {tags} | [{row['venue']} {row['year']}]({row['official']}) | {paper} | {source} |")
     lines.extend([
-        "", '<a id="review-leads"></a>', "", "## 待核验候选", "",
-        "最多显示 40 条候选。这里的会议线索来自发现来源，正式收录以完成题名、会议与原文核对为准。", "",
-        "| 候选论文 | 方向 | 会议线索 | 来源 |", "| --- | --- | --- | --- |",
+        "", '<a id="review-leads"></a>', "", "## Pending Review", "", "*待核验候选*", "",
+        "Up to 40 candidates are shown. The venue hints come from upstream sources. Inclusion requires verifying the title, venue, and paper link.", "",
+        "*最多显示 40 条候选。会议线索来自上游来源，正式收录前需要核对题名、会议和论文原文。*", "",
+        f"| {pair('Candidate Paper', '候选论文')} | {pair('Research Track', '方向')} | {pair('Venue Hint', '会议线索')} | {pair('Source', '来源')} |",
+        "| --- | --- | --- | --- |",
     ])
     for row in payload["pending"]:
-        tags = " · ".join(TOPICS[tag] for tag in row["topics"])
-        hint = f"{row['venue']} {row['year']}" if row["venue"] else "上游清单"
-        lines.append(f"| {field(row['title'])} | {tags} | {hint} | [来源]({row['source']}) |")
+        tags = track_labels(row["topics"])
+        title = pair(field(row["title"]), field(translations[row["title"]]))
+        hint = f"{row['venue']} {row['year']}" if row["venue"] else pair("Upstream list", "上游清单")
+        source = pair(f"[Source]({row['source']})", f"[来源]({row['source']})")
+        lines.append(f"| {title} | {tags} | {hint} | {source} |")
     return "\n".join(lines) + "\n"
 
 
@@ -405,18 +458,20 @@ def merged_papers(feed):
     return sorted([*curated_papers(), *feed["papers"]], key=ordering)
 
 
-def index_entry(row):
+def index_entry(row, translated_title):
     title = f"[{field(row['title'])}]({row['paper']})"
     conference = field(f"{row['venue']} {row['year']}")
     if row["paper"] != row["official"]:
         conference = f"[{conference}]({row['official']})"
     sources = [title, conference]
+    chinese = field(translated_title)
     if row.get("source", "").startswith(PAPER_NOTES):
-        sources.append(f"[中文导读]({row['source']})")
-    return "- " + " · ".join(sources)
+        sources.append(f"[PaperNotes reading notes]({row['source']})")
+        chinese += f" · [中文导读]({row['source']})"
+    return "- " + pair(" · ".join(sources), chinese)
 
 
-def build_repo_index(feed):
+def build_repo_index(feed, translations):
     start = "<!-- BEGIN GENERATED PAPER INDEX -->"
     end = "<!-- END GENERATED PAPER INDEX -->"
     readme_path = ROOT / "README.md"
@@ -426,15 +481,18 @@ def build_repo_index(feed):
 
     rows = merged_papers(feed)
     curated_count = sum(row["kind"] == "curated" for row in rows)
-    totals = f"**{len(rows)} 篇论文** · {curated_count} 篇人工精选 · {len(rows) - curated_count} 篇自动核验"
+    auto_count = len(rows) - curated_count
+    totals = pair(f"**{len(rows)} papers** · {curated_count} curated · {auto_count} verified automatically",
+                  f"**{len(rows)} 篇论文** · {curated_count} 篇人工精选 · {auto_count} 篇自动核验")
     preview_order = sorted(rows, key=lambda row: (-row["year"], row["kind"] != "curated", *ordering(row)[1:]))
     groups = {tag: [row for row in preview_order if tag in row["topics"]] for tag in TOPICS}
     overview = [
         '<a id="paper-index"></a>', "",
-        "## 论文索引 / Paper Index", "",
+        "## Paper Index", "", "*论文索引*", "",
         totals, "",
-        "点击方向可跳到折叠列表。点击论文标题可打开原文。", "",
-        "| 研究方向 | 已收录 | 近期论文 |",
+        "Choose a research track to jump to its preview. Select a paper title to open the original.", "",
+        "*选择研究方向可跳至该方向的预览列表，点击论文标题可打开原文。*", "",
+        f"| {pair('Research Track', '研究方向')} | {pair('Indexed', '已收录')} | {pair('Recent Paper', '近期论文')} |",
         "| --- | ---: | --- |",
     ]
     for tag, label in TOPICS.items():
@@ -442,35 +500,42 @@ def build_repo_index(feed):
         example = "—"
         if group:
             sample = next((row for row in group if row["year"] == group[0]["year"] and row["topics"] == [tag]), group[0])
-            label_text = sample["title"].split(": ", 1)[0]
-            example = f"[{field(label_text)}]({sample['paper']})"
-        overview.append(f"| [{label}](#index-{tag}) | {len(group)} | {example} |")
+            example = pair(f"[{field(sample['title'])}]({sample['paper']})", field(translations[sample["title"]]))
+        track = pair(f"[{label['en']}](#index-{tag})", label["zh"])
+        overview.append(f"| {track} | {len(group)} | {example} |")
     overview.extend([
-        "", "**[仓库内完整索引](paper-index.md)** · [按会议年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads)", "",
+        "", pair("**[Full Repository Index](paper-index.md)** · [By Conference and Year](conference-papers.md) · [Pending Review](auto-papers.md#review-leads)",
+                 "[仓库内完整索引](paper-index.md) · [按会议与年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads)"), "",
     ])
+    site = "https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/"
     full = [
-        "# 具身智能论文索引 / Embodied AI Paper Index", "",
-        "[返回仓库首页](README.md#paper-index) · [按会议年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads) · "
-        "[关键词筛选](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/)", "",
+        "# Embodied AI Paper Index", "", "*具身智能论文索引*", "",
+        pair("[Repository Home](README.md#paper-index) · [By Conference and Year](conference-papers.md) · [Pending Review](auto-papers.md#review-leads) · "
+             f"[Search and Filter]({site})",
+             "[仓库首页](README.md#paper-index) · [按会议与年份](conference-papers.md) · [待核验候选](auto-papers.md#review-leads) · "
+             f"[搜索和筛选]({site})"), "",
         totals, "",
-        "点击标题可打开论文原文。跨方向论文可在多个列表中出现。", "",
-        " · ".join(f"[{label}](#papers-{tag})" for tag, label in TOPICS.items()), "",
+        "Select a title to open the original paper. Papers spanning several tracks can appear in multiple sections.", "",
+        "*点击标题可打开论文原文，跨方向论文可以出现在多个列表中。*", "",
+        pair(*(" · ".join(f"[{label[lang]}](#papers-{tag})" for tag, label in TOPICS.items()) for lang in ("en", "zh"))), "",
     ]
     for tag, label in TOPICS.items():
         group = groups[tag]
         preview = group[:6]
+        english, chinese = label["en"], label["zh"]
+        see_all = f"paper-index.md#papers-{tag}"
         overview.extend([
             f'<a id="index-{tag}"></a>', "",
             "<details>",
-            f"<summary><strong>{label}</strong> · 近期 {len(preview)} 篇</summary>", "",
-            *(index_entry(row) for row in preview), "",
-            f"[查看全部 {len(group)} 篇 {label} 论文 →](paper-index.md#papers-{tag})", "",
+            f"<summary>{pair(f'<strong>{english}</strong> · {len(preview)} recent papers', f'{chinese} · 近期 {len(preview)} 篇')}</summary>", "",
+            *(index_entry(row, translations[row["title"]]) for row in preview), "",
+            pair(f"[See all {len(group)} papers →]({see_all})", f"[查看本方向全部 {len(group)} 篇论文]({see_all})"), "",
             "</details>", "",
         ])
         full.extend([
             f'<a id="papers-{tag}"></a>', "",
-            f"## {label} · {len(group)} 篇", "",
-            *(index_entry(row) for row in group), "",
+            f"## {english} · {len(group)} papers", "", f"*{chinese} · {len(group)} 篇*", "",
+            *(index_entry(row, translations[row["title"]]) for row in group), "",
         ])
     beginning, rest = readme.split(start, 1)
     _, ending = rest.split(end, 1)
@@ -479,15 +544,15 @@ def build_repo_index(feed):
     write_if_changed(readme_path, updated_readme)
 
 
-def build_site(destination):
-    feed = json.loads(FEED.read_text(encoding="utf-8"))
+def build_site(destination, feed):
+    translations = require_translations(feed)
     destination.mkdir(parents=True, exist_ok=True)
     for name in ("index.html", "styles.css", "app.js"):
         shutil.copyfile(CONFIG.parent / "site" / name, destination / name)
     data = {
         "topics": TOPICS,
-        "papers": merged_papers(feed),
-        "pending": feed["pending"],
+        "papers": [{**row, "title_zh": translations[row["title"]]} for row in merged_papers(feed)],
+        "pending": [{**row, "title_zh": translations[row["title"]]} for row in feed["pending"]],
     }
     (destination / "papers.json").write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -496,12 +561,25 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("refresh", "build-site", "build-repo-index"))
+    parser.add_argument("command", choices=("refresh", "build-site", "build-repo-index", "render-papers", "missing-title-translations", "translate-titles"))
+    parser.add_argument("--collect-only", action="store_true")
     parser.add_argument("--output", type=Path, default=ROOT / "_site")
     options = parser.parse_args()
     if options.command == "refresh":
-        refresh()
-    elif options.command == "build-repo-index":
-        build_repo_index(json.loads(FEED.read_text(encoding="utf-8")))
+        refresh(collect_only=options.collect_only)
     else:
-        build_site(options.output)
+        feed = read_feed()
+        if options.command == "build-repo-index":
+            build_repo_index(feed, require_translations(feed))
+        elif options.command == "render-papers":
+            render_papers(feed)
+        elif options.command == "build-site":
+            build_site(options.output, feed)
+        else:
+            translations = translation_cache()
+            missing = missing_titles(feed, translations)
+            if options.command == "missing-title-translations":
+                print(len(missing))
+            elif missing:
+                translations.update(translate_titles(missing))
+                write_if_changed(TRANSLATIONS, json.dumps(translations, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
