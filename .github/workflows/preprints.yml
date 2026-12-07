@@ -1,0 +1,51 @@
+name: Refresh weekly preprints
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  refresh-preprints:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    concurrency:
+      group: refresh-upstreams
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Collect and translate the weekly arXiv digest
+        env:
+          HF_HUB_DISABLE_XET: '1'
+        run: |
+          snapshot="$RUNNER_TEMP/weekly-preprints.json"
+          python3 -B .github/maintain_preprints.py collect "$snapshot"
+          missing=$(python3 -B .github/maintain_preprints.py missing-translations "$snapshot")
+          translator=python3
+          if [ "$missing" -gt 0 ]; then
+            python3 -m venv "$RUNNER_TEMP/preprint-translations"
+            translator="$RUNNER_TEMP/preprint-translations/bin/python"
+            "$translator" -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6,<3'
+            "$translator" -m pip install 'transformers==4.57.6' 'sentencepiece>=0.2,<1' sacremoses
+          fi
+          "$translator" -B .github/maintain_preprints.py publish "$snapshot"
+      - name: Validate and publish the digest
+        run: |
+          python3 -B .github/maintain_upstreams.py check-links
+          git add -- preprints.md
+          if git diff --cached --quiet; then
+            echo 'The weekly digest is current.'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh weekly preprint digest'
+          git push

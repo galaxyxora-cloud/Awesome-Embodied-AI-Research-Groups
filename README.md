@@ -41,9 +41,11 @@ Choose a research track to jump to its preview. Select a paper title to open the
 
 *预印本检索*
 
-These links open live arXiv searches. Results are separate from the verified paper index.
+**[Weekly Preprint Digest](preprints.md)** · Updated Mondays at 10:23 Beijing time<br><sub>[每周预印本速览](preprints.md) · 每周一北京时间 10:23 更新</sub>
 
-*以下链接直达 arXiv 实时检索，搜索结果独立于已核验论文索引。*
+Open a live arXiv search below to browse beyond the digest. Preprint discovery is separate from the verified paper index.
+
+*下方链接可浏览速览之外的 arXiv 实时结果。预印本检索与已核验论文索引分开。*
 
 [VLA](https://arxiv.org/search/?query=%22vision-language-action%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [WAM](https://arxiv.org/search/?query=%22world+action+model%22+OR+%22world+action+models%22+OR+%22robot+world+model%22+OR+%22robot+world+models%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [UAVs](https://arxiv.org/search/?query=%22aerial+navigation%22+OR+%22aerial+manipulation%22+OR+%22drone+navigation%22+OR+%22UAV+navigation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [Robot Arms](https://arxiv.org/search/?query=%22robotic+manipulation%22+OR+%22robot+arm%22+OR+%22bimanual+manipulation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [Dexterous Hands](https://arxiv.org/search/?query=%22dexterous+manipulation%22+OR+%22dexterous+hand%22+OR+%22in-hand+manipulation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [Recent Robotics](https://arxiv.org/list/cs.RO/recent) · [Search arXiv](https://arxiv.org/search/)<br><sub>[视觉–语言–动作模型](https://arxiv.org/search/?query=%22vision-language-action%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [世界动作模型](https://arxiv.org/search/?query=%22world+action+model%22+OR+%22world+action+models%22+OR+%22robot+world+model%22+OR+%22robot+world+models%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [无人机](https://arxiv.org/search/?query=%22aerial+navigation%22+OR+%22aerial+manipulation%22+OR+%22drone+navigation%22+OR+%22UAV+navigation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [机械臂](https://arxiv.org/search/?query=%22robotic+manipulation%22+OR+%22robot+arm%22+OR+%22bimanual+manipulation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [灵巧手](https://arxiv.org/search/?query=%22dexterous+manipulation%22+OR+%22dexterous+hand%22+OR+%22in-hand+manipulation%22&searchtype=all&abstracts=hide&order=-announced_date_first) · [机器人学近期论文](https://arxiv.org/list/cs.RO/recent) · [arXiv 关键词检索](https://arxiv.org/search/)</sub>
 

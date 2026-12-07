@@ -30,11 +30,11 @@ TOPICS = {
     "data": {"en": "Data and Evaluation", "zh": "数据与评测"},
 }
 PREPRINT_QUERIES = {
-    "vla": '"vision-language-action"',
-    "wam": '"world action model" OR "world action models" OR "robot world model" OR "robot world models"',
-    "uav": '"aerial navigation" OR "aerial manipulation" OR "drone navigation" OR "UAV navigation"',
-    "arms": '"robotic manipulation" OR "robot arm" OR "bimanual manipulation"',
-    "hands": '"dexterous manipulation" OR "dexterous hand" OR "in-hand manipulation"',
+    "vla": ("vision-language-action",),
+    "wam": ("world action model", "world action models", "robot world model", "robot world models"),
+    "uav": ("aerial navigation", "aerial manipulation", "drone navigation", "UAV navigation"),
+    "arms": ("robotic manipulation", "robot arm", "bimanual manipulation"),
+    "hands": ("dexterous manipulation", "dexterous hand", "in-hand manipulation"),
 }
 TOPIC_PATTERNS = {
     "vla": r"\b(?:[a-z0-9]+[-_])?vla\b|vision[\W_]+language[\W_]+action",
@@ -393,10 +393,10 @@ def pair(english, chinese):
 
 
 def preprint_links():
-    for tag, query in PREPRINT_QUERIES.items():
+    for tag, phrases in PREPRINT_QUERIES.items():
         label = TOPICS[tag]
         params = urlencode({
-            "query": query,
+            "query": " OR ".join(f'"{phrase}"' for phrase in phrases),
             "searchtype": "all",
             "abstracts": "hide",
             "order": "-announced_date_first",
@@ -533,8 +533,10 @@ def build_repo_index(feed, translations):
     searches = list(preprint_links())
     overview.extend([
         "### Preprint Search", "", "*预印本检索*", "",
-        "These links open live arXiv searches. Results are separate from the verified paper index.", "",
-        "*以下链接直达 arXiv 实时检索，搜索结果独立于已核验论文索引。*", "",
+        pair("**[Weekly Preprint Digest](preprints.md)** · Updated Mondays at 10:23 Beijing time",
+             "[每周预印本速览](preprints.md) · 每周一北京时间 10:23 更新"), "",
+        "Open a live arXiv search below to browse beyond the digest. Preprint discovery is separate from the verified paper index.", "",
+        "*下方链接可浏览速览之外的 arXiv 实时结果。预印本检索与已核验论文索引分开。*", "",
         pair(" · ".join(f"[{en}]({url})" for en, _, url in searches),
              " · ".join(f"[{zh}]({url})" for _, zh, url in searches)), "",
     ])
