@@ -140,6 +140,7 @@ Open a live arXiv search below to browse beyond the digest. Preprint discovery i
 - [RoboMIND](https://roboticsproceedings.org/rss21/p152.html) · RSS 2025
 - [Open X-Embodiment](https://is.mpg.de/ei/publications/openx24) · ICRA 2024
 - [DROID](https://roboticsproceedings.org/rss20/p120.html) · RSS 2024
+- [ReMynd](https://remyndai.com) - macOS 桌面应用，为你和你的 AI Agent 提供本地照相记忆。捕获当前窗口并在 Mac 本地进行语音转录，默认保存在你的电脑上。
 
 [See all 7 papers →](paper-index.md#papers-data)<br><sub>[查看本方向全部 7 篇论文](paper-index.md#papers-data)</sub>
 
