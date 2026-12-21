@@ -4,7 +4,7 @@
 
 [Live arXiv Searches](README.md#preprint-search) · [Verified Paper Index](paper-index.md)<br><sub>[arXiv 实时检索](README.md#preprint-search) · [已核验论文索引](paper-index.md)</sub>
 
-**2026-12-08 – 2026-12-14** (Beijing time)<br><sub>**2026-12-08 – 2026-12-14**（北京时间）</sub>
+**2026-12-14 – 2026-12-20** (Beijing time)<br><sub>**2026-12-14 – 2026-12-20**（北京时间）</sub>
 
 Updated Mondays at 10:23 Beijing time. Each track shows up to 8 papers first submitted to arXiv during the date range, newest first.
 
@@ -18,61 +18,56 @@ This digest is for preprint discovery. Conference status is checked separately b
 
 *视觉–语言–动作模型*
 
-- [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034) · 2026-12-12
-- [Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation](https://arxiv.org/abs/2612.19032) · 2026-12-12
-- [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) · 2026-12-11
-- [Residual Velocity Steering: Adapting Frozen Flow VLAs Beyond Demonstrations](https://arxiv.org/abs/2612.18383) · 2026-12-11
-- [Beyond Task Success in Language-Conditioned Robotics](https://arxiv.org/abs/2612.18169) · 2026-12-11
-- [A Generalist via Latent Actions for Real-World Robot Manipulation](https://arxiv.org/abs/2612.18079) · 2026-12-11
-- [Man in the Middle of the Robot: Action-in-Transit Attacks on Chunked Remote Vision-Language-Action Inference](https://arxiv.org/abs/2612.17963) · 2026-12-11
-- [MCL-VLA: Multiple Choice Driving with Vision-Language-Action Models](https://arxiv.org/abs/2612.17896) · 2026-12-11
+- [Flow-GRO: A Conditioned-Source Action Head for Flow-Matching Vision-Language-Action Models](https://arxiv.org/abs/2612.30686) · 2026-12-18
+- [The Teachable Robot: Tactile process memory and structure transfer expertise via a sense of success](https://arxiv.org/abs/2612.30564) · 2026-12-18
+- [ReCo: Reactivating and Consolidating Skill Engrams for Continual Vision-Language-Action Learning](https://arxiv.org/abs/2612.30528) · 2026-12-18
+- [Executable but Not Composable: Diagnosing Compositional Generalization Failures in Vision-Language-Action Models](https://arxiv.org/abs/2612.30380) · 2026-12-18
+- [CrossMemVLA: Anchor-Event Memory Coupling for Vision-Language-Action Models](https://arxiv.org/abs/2612.30283) · 2026-12-18
+- [CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies](https://arxiv.org/abs/2612.30271) · 2026-12-18
+- [R$^2$-VLA: From Post-training to Representation Repair for Driving VLAs](https://arxiv.org/abs/2612.30211) · 2026-12-18
+- [Harnessing Frontier Models for Closed-Loop Driving](https://arxiv.org/abs/2612.30158) · 2026-12-18
 
 ## World Action Models (WAM)
 
 *世界动作模型*
 
-- [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) · 2026-12-11
-- [Fast Inference, Better Generalization: Region-Aware Supervision for World Action Models](https://arxiv.org/abs/2612.18449) · 2026-12-11
-- [WorldMemory: Unifying Recall and Prediction in World Action Models](https://arxiv.org/abs/2612.18403) · 2026-12-11
-- [σ-Shift: Rethinking Flow Initialization for One-Step Action Generation in World-Action Models](https://arxiv.org/abs/2612.18007) · 2026-12-11
-- [Rethinking Exploration in Online RL with Diffusion-Based Robot Policies](https://arxiv.org/abs/2612.17766) · 2026-12-11
-- [LAXE: Learning a Unified Latent Action Space across Embodiments](https://arxiv.org/abs/2612.17745) · 2026-12-11
-- [Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation](https://arxiv.org/abs/2612.17206) · 2026-12-11
-- [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172) · 2026-12-11
+- [Do World-Action Models Need Dense World Context? Progressive Sparse Forcing for Action DiTs](https://arxiv.org/abs/2612.30683) · 2026-12-18
+- [Can Action-Free Vision Mislead World-Action Models?](https://arxiv.org/abs/2612.30659) · 2026-12-18
+- [Learning from Last-Mile Failures in Fine-Grained Robotic Manipulation](https://arxiv.org/abs/2612.30370) · 2026-12-18
+- [CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies](https://arxiv.org/abs/2612.30271) · 2026-12-18
+- [Dexterous In-Hand Reorientation via Proprioceptive World Action Model](https://arxiv.org/abs/2612.30207) · 2026-12-18
+- [GeoFirst: Learning World-Consistent Geometry for Robust Robot Manipulation](https://arxiv.org/abs/2612.29886) · 2026-12-18
+- [Drift-WAM: Tailoring Video and Action Objectives for One-Step World-Action Models](https://arxiv.org/abs/2612.29867) · 2026-12-18
+- [STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models](https://arxiv.org/abs/2612.29539) · 2026-12-18
 
 ## UAVs
 
 *无人机*
 
-- [Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation](https://arxiv.org/abs/2612.17206) · 2026-12-11
-- [SOPAN: Turning Scene Understanding into Aerial Object Navigation](https://arxiv.org/abs/2612.16723) · 2026-12-10
-- [Adaptive Fast-Slow UAV Navigation with Scene Complexity Awareness](https://arxiv.org/abs/2612.16456) · 2026-12-10
-- [CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation](https://arxiv.org/abs/2612.14830) · 2026-12-09
-- [Topology-Aware Hidden-Branch Beliefs and Counterfactual Active Perception for Risk-Constrained UAV Navigation in Dense Forests](https://arxiv.org/abs/2612.14752) · 2026-12-09
-- [AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.12981) · 2026-12-08
+No matching submissions this week.<br><sub>本周没有匹配的投稿。</sub>
 
 ## Robot Arms
 
 *机械臂*
 
-- [Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation](https://arxiv.org/abs/2612.19032) · 2026-12-12
-- [Closed-Loop Symbolic Cost Learning for Bimanual Trajectory Optimization](https://arxiv.org/abs/2612.18632) · 2026-12-11
-- [WorldMemory: Unifying Recall and Prediction in World Action Models](https://arxiv.org/abs/2612.18403) · 2026-12-11
-- [Experimental Validation of a Hybrid Geometric Computed Torque Controller for a Quadrotor with an Attached 2-DOF Robot Manipulator](https://arxiv.org/abs/2612.18377) · 2026-12-11
-- [A Generalist via Latent Actions for Real-World Robot Manipulation](https://arxiv.org/abs/2612.18079) · 2026-12-11
-- [Learning Stable Visual Tokens for Predictive Robot Control](https://arxiv.org/abs/2612.18040) · 2026-12-11
-- [σ-Shift: Rethinking Flow Initialization for One-Step Action Generation in World-Action Models](https://arxiv.org/abs/2612.18007) · 2026-12-11
-- [ReCaP: Resumable Code as Policy with On-Demand LLM Recovery](https://arxiv.org/abs/2612.17848) · 2026-12-11
+- [AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning](https://arxiv.org/abs/2612.31345) · 2026-12-19
+- [GFC: Geometry-First Corruption for Generative Imitation Learning](https://arxiv.org/abs/2612.31145) · 2026-12-19
+- [Latent-Space Action Optimization under Implicit Constraints for Robotic Manipulation](https://arxiv.org/abs/2612.30861) · 2026-12-18
+- [Do World-Action Models Need Dense World Context? Progressive Sparse Forcing for Action DiTs](https://arxiv.org/abs/2612.30683) · 2026-12-18
+- [Executable but Not Composable: Diagnosing Compositional Generalization Failures in Vision-Language-Action Models](https://arxiv.org/abs/2612.30380) · 2026-12-18
+- [Learning from Last-Mile Failures in Fine-Grained Robotic Manipulation](https://arxiv.org/abs/2612.30370) · 2026-12-18
+- [Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation](https://arxiv.org/abs/2612.30279) · 2026-12-18
+- [CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies](https://arxiv.org/abs/2612.30271) · 2026-12-18
 
 ## Dexterous Hands
 
 *灵巧手*
 
-- [Design, Shape Sensing and Control of an AGF-Integrated Hybrid Robotic Cannula for Neurosurgery](https://arxiv.org/abs/2612.18126) · 2026-12-11
-- [Hide, Erase, or Replace? An Empirical Study of Cross-Gripper Policy Transfer](https://arxiv.org/abs/2612.17795) · 2026-12-11
-- [Rethinking Exploration in Online RL with Diffusion-Based Robot Policies](https://arxiv.org/abs/2612.17766) · 2026-12-11
-- [Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations](https://arxiv.org/abs/2612.17334) · 2026-12-11
-- [UpMimic: Unified Physical Grounding of Heterogeneous Motion and Diverse Shapes in Human-Object Interaction](https://arxiv.org/abs/2612.17239) · 2026-12-11
-- [REVEAL: Agentic In-Hand Manipulation for Visual Exploration](https://arxiv.org/abs/2612.16866) · 2026-12-10
-- [REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation](https://arxiv.org/abs/2612.16579) · 2026-12-10
-- [DexCoRe: Hand-Only Dexterous Retargeting from Offline Hand--Object Interactions](https://arxiv.org/abs/2612.14623) · 2026-12-09
+- [TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control](https://arxiv.org/abs/2612.30622) · 2026-12-18
+- [Factored Q-Chunking](https://arxiv.org/abs/2612.30343) · 2026-12-18
+- [UniHand2Rob: Contact-Guided Cross-Morphology Latent Space for Unified Hand-to-Robot Dexterous Manipulation](https://arxiv.org/abs/2612.30212) · 2026-12-18
+- [Dexterous In-Hand Reorientation via Proprioceptive World Action Model](https://arxiv.org/abs/2612.30207) · 2026-12-18
+- [DexSkydive: Real-Time Computer-Use Agents Steer In-Hand Manipulation through a Curve Dynamics Model](https://arxiv.org/abs/2612.30130) · 2026-12-18
+- [InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.29980) · 2026-12-18
+- [DexPrism: Decoupling Demonstration Futures into Latent Anticipation and Flow Correction for Dexterous VLAs](https://arxiv.org/abs/2612.29869) · 2026-12-18
+- [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](https://arxiv.org/abs/2612.29351) · 2026-12-18
