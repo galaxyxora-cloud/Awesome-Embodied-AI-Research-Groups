@@ -4,7 +4,7 @@
 
 [Live arXiv Searches](README.md#preprint-search) · [Verified Paper Index](paper-index.md)<br><sub>[arXiv 实时检索](README.md#preprint-search) · [已核验论文索引](paper-index.md)</sub>
 
-**2026-12-14 – 2026-12-20** (Beijing time)<br><sub>**2026-12-14 – 2026-12-20**（北京时间）</sub>
+**2026-12-21 – 2026-12-27** (Beijing time)<br><sub>**2026-12-21 – 2026-12-27**（北京时间）</sub>
 
 Updated Mondays at 10:23 Beijing time. Each track shows up to 8 papers first submitted to arXiv during the date range, newest first.
 
@@ -18,56 +18,57 @@ This digest is for preprint discovery. Conference status is checked separately b
 
 *视觉–语言–动作模型*
 
-- [Flow-GRO: A Conditioned-Source Action Head for Flow-Matching Vision-Language-Action Models](https://arxiv.org/abs/2612.30686) · 2026-12-18
-- [The Teachable Robot: Tactile process memory and structure transfer expertise via a sense of success](https://arxiv.org/abs/2612.30564) · 2026-12-18
-- [ReCo: Reactivating and Consolidating Skill Engrams for Continual Vision-Language-Action Learning](https://arxiv.org/abs/2612.30528) · 2026-12-18
-- [Executable but Not Composable: Diagnosing Compositional Generalization Failures in Vision-Language-Action Models](https://arxiv.org/abs/2612.30380) · 2026-12-18
-- [CrossMemVLA: Anchor-Event Memory Coupling for Vision-Language-Action Models](https://arxiv.org/abs/2612.30283) · 2026-12-18
-- [CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies](https://arxiv.org/abs/2612.30271) · 2026-12-18
-- [R$^2$-VLA: From Post-training to Representation Repair for Driving VLAs](https://arxiv.org/abs/2612.30211) · 2026-12-18
-- [Harnessing Frontier Models for Closed-Loop Driving](https://arxiv.org/abs/2612.30158) · 2026-12-18
+- [WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454) · 2026-12-25
+- [Self-Evolving Agentic Verification of Driving VLAs via Action-Level Prior Corrections](https://arxiv.org/abs/2612.41273) · 2026-12-25
+- [MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs](https://arxiv.org/abs/2612.41128) · 2026-12-24
+- [WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models](https://arxiv.org/abs/2612.41035) · 2026-12-24
+- [$η_0$: On the Emergence of Robot Use Capabilities in Agentic Models](https://arxiv.org/abs/2612.40976) · 2026-12-24
+- [SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation](https://arxiv.org/abs/2612.40948) · 2026-12-24
+- [ORIGIN-0: Embracing Action-Centric Physical AI Pretraining](https://arxiv.org/abs/2612.40796) · 2026-12-24
+- [R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation](https://arxiv.org/abs/2612.40741) · 2026-12-24
 
 ## World Action Models (WAM)
 
 *世界动作模型*
 
-- [Do World-Action Models Need Dense World Context? Progressive Sparse Forcing for Action DiTs](https://arxiv.org/abs/2612.30683) · 2026-12-18
-- [Can Action-Free Vision Mislead World-Action Models?](https://arxiv.org/abs/2612.30659) · 2026-12-18
-- [Learning from Last-Mile Failures in Fine-Grained Robotic Manipulation](https://arxiv.org/abs/2612.30370) · 2026-12-18
-- [CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies](https://arxiv.org/abs/2612.30271) · 2026-12-18
-- [Dexterous In-Hand Reorientation via Proprioceptive World Action Model](https://arxiv.org/abs/2612.30207) · 2026-12-18
-- [GeoFirst: Learning World-Consistent Geometry for Robust Robot Manipulation](https://arxiv.org/abs/2612.29886) · 2026-12-18
-- [Drift-WAM: Tailoring Video and Action Objectives for One-Step World-Action Models](https://arxiv.org/abs/2612.29867) · 2026-12-18
-- [STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models](https://arxiv.org/abs/2612.29539) · 2026-12-18
+- [WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454) · 2026-12-25
+- [ORIGIN-0: Embracing Action-Centric Physical AI Pretraining](https://arxiv.org/abs/2612.40796) · 2026-12-24
+- [R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation](https://arxiv.org/abs/2612.40741) · 2026-12-24
+- [JASPER: Joint Action-State Prediction with Embedding Regularization](https://arxiv.org/abs/2612.40588) · 2026-12-24
+- [VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB](https://arxiv.org/abs/2612.40194) · 2026-12-24
+- [SwiftRTC: Accelerating Real-Time Chunking in World Action Models Without Retraining](https://arxiv.org/abs/2612.39884) · 2026-12-24
+- [Intuit-WAM: An Intuition-First World Action Model That Predicts Only What Its Memory Lacks](https://arxiv.org/abs/2612.39582) · 2026-12-24
+- [Ego2Dex: Learning Dexterous Manipulation through Shared Human-Robot Hand Latents](https://arxiv.org/abs/2612.39252) · 2026-12-23
 
 ## UAVs
 
 *无人机*
 
-No matching submissions this week.<br><sub>本周没有匹配的投稿。</sub>
+- [Geo-Omni: Global Context-Awareness for Geometrically Consistent Omnidirectional Stereo Matching](https://arxiv.org/abs/2612.36254) · 2026-12-22
+- [A Crane-Suspended Endpoint Robot for Stabilized Bimanual Physical Interaction](https://arxiv.org/abs/2612.33612) · 2026-12-21
 
 ## Robot Arms
 
 *机械臂*
 
-- [AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning](https://arxiv.org/abs/2612.31345) · 2026-12-19
-- [GFC: Geometry-First Corruption for Generative Imitation Learning](https://arxiv.org/abs/2612.31145) · 2026-12-19
-- [Latent-Space Action Optimization under Implicit Constraints for Robotic Manipulation](https://arxiv.org/abs/2612.30861) · 2026-12-18
-- [Do World-Action Models Need Dense World Context? Progressive Sparse Forcing for Action DiTs](https://arxiv.org/abs/2612.30683) · 2026-12-18
-- [Executable but Not Composable: Diagnosing Compositional Generalization Failures in Vision-Language-Action Models](https://arxiv.org/abs/2612.30380) · 2026-12-18
-- [Learning from Last-Mile Failures in Fine-Grained Robotic Manipulation](https://arxiv.org/abs/2612.30370) · 2026-12-18
-- [Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation](https://arxiv.org/abs/2612.30279) · 2026-12-18
-- [CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies](https://arxiv.org/abs/2612.30271) · 2026-12-18
+- [SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation](https://arxiv.org/abs/2612.40948) · 2026-12-24
+- [R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation](https://arxiv.org/abs/2612.40741) · 2026-12-24
+- [Auriga-Atom: Hierarchical Composition of Deliberative Planners and Action Models for Bimanual Manipulation](https://arxiv.org/abs/2612.40608) · 2026-12-24
+- [GRAM: Geometric Relational Action Model for Robotic Manipulation](https://arxiv.org/abs/2612.40603) · 2026-12-24
+- [Semi-Supervised Inverse Dynamics Models: Labeling Human Videos with Robot Actions](https://arxiv.org/abs/2612.40520) · 2026-12-24
+- [Duo-Branch Fuzzy System via DDPG with Shared Rewards for Batch and Neighbor Decisions in Motion Planning](https://arxiv.org/abs/2612.40455) · 2026-12-24
+- [STARS*: Staged Agentic Robotic Disassembly System with a Self-Improving Frontier Model](https://arxiv.org/abs/2612.40330) · 2026-12-24
+- [Everett: Exact and Efficient State Restoration for Autoregressive World Models](https://arxiv.org/abs/2612.40198) · 2026-12-24
 
 ## Dexterous Hands
 
 *灵巧手*
 
-- [TacMimic: Tactile-Aware World Model Is All You Need for Dexterous Hand-Object Tracking Control](https://arxiv.org/abs/2612.30622) · 2026-12-18
-- [Factored Q-Chunking](https://arxiv.org/abs/2612.30343) · 2026-12-18
-- [UniHand2Rob: Contact-Guided Cross-Morphology Latent Space for Unified Hand-to-Robot Dexterous Manipulation](https://arxiv.org/abs/2612.30212) · 2026-12-18
-- [Dexterous In-Hand Reorientation via Proprioceptive World Action Model](https://arxiv.org/abs/2612.30207) · 2026-12-18
-- [DexSkydive: Real-Time Computer-Use Agents Steer In-Hand Manipulation through a Curve Dynamics Model](https://arxiv.org/abs/2612.30130) · 2026-12-18
-- [InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation](https://arxiv.org/abs/2612.29980) · 2026-12-18
-- [DexPrism: Decoupling Demonstration Futures into Latent Anticipation and Flow Correction for Dexterous VLAs](https://arxiv.org/abs/2612.29869) · 2026-12-18
-- [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](https://arxiv.org/abs/2612.29351) · 2026-12-18
+- [ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies](https://arxiv.org/abs/2612.41434) · 2026-12-25
+- [COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback](https://arxiv.org/abs/2612.41132) · 2026-12-24
+- [DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos](https://arxiv.org/abs/2612.40788) · 2026-12-24
+- [A 28nm Tactile-to-Control Processor Enabling 4.6-ms, 1.4-mJ/Loop Agile Reaction for Scalable Dexterous-Hand Sensing](https://arxiv.org/abs/2612.40755) · 2026-12-24
+- [LeanRetarget: Are We Overcomplicating Physics-Based Dexterous Retargeting?](https://arxiv.org/abs/2612.40583) · 2026-12-24
+- [WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?](https://arxiv.org/abs/2612.40532) · 2026-12-24
+- [Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses](https://arxiv.org/abs/2612.39744) · 2026-12-24
+- [TacSpace: Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion for Contact-Rich Dexterous Manipulation](https://arxiv.org/abs/2612.39639) · 2026-12-24
