@@ -8,6 +8,7 @@ on:
       - '.github/paper-feed.json'
       - '.github/site/**'
       - '.github/maintain_*.py'
+      - '.github/test_site.py'
       - '.github/upstreams.json'
       - '.github/workflows/maintain.yml'
   pull_request:
@@ -16,6 +17,7 @@ on:
       - '.github/paper-feed.json'
       - '.github/site/**'
       - '.github/maintain_*.py'
+      - '.github/test_site.py'
       - '.github/upstreams.json'
       - '.github/workflows/maintain.yml'
   workflow_dispatch:
@@ -37,6 +39,7 @@ jobs:
       - name: Validate Markdown and build the site
         run: |
           python3 -B .github/maintain_upstreams.py check-links
+          python3 -B .github/test_site.py
           node --check .github/site/app.js
           python3 -B .github/maintain_papers.py build-site
 

@@ -3,6 +3,7 @@
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 from html import escape, unescape
 from html.parser import HTMLParser
 import json
@@ -11,6 +12,7 @@ import re
 import shutil
 from urllib.parse import urlencode, urljoin, urlsplit
 
+from maintain_groups import REGIONS, read_groups
 from maintain_upstreams import CONFIG, PAPER_NOTES, ROOT, PaperNotesIndex, fetch, repo_id
 
 
@@ -562,13 +564,19 @@ def build_site(destination, feed):
         f'              <a href="{escape(url)}">{escape(en)}<span class="translation" lang="zh-CN">{escape(zh)}</span></a>'
         for en, zh, url in preprint_links()
     )
-    write_if_changed(destination / "index.html", index.replace("              <!-- PREPRINT SEARCH LINKS -->", searches))
     data = {
         "topics": TOPICS,
+        "regions": REGIONS,
+        "groups": read_groups(),
         "papers": merged_papers(feed),
         "pending": feed["pending"],
     }
-    (destination / "papers.json").write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_if_changed(destination / "papers.json", json.dumps(data, ensure_ascii=False) + "\n")
+    # Keep the page, search code and data in sync across cached Pages deployments.
+    for name in ("styles.css", "app.js", "papers.json"):
+        version = sha256((destination / name).read_bytes()).hexdigest()[:12]
+        index = index.replace(f'"./{name}"', f'"./{name}?v={version}"')
+    write_if_changed(destination / "index.html", index.replace("              <!-- PREPRINT SEARCH LINKS -->", searches))
 
 
 if __name__ == "__main__":

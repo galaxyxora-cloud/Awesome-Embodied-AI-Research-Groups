@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A bilingual Embodied AI paper index for VLA, WAM, UAVs, robot arms, and dexterous hands.">
-  <title>Embodied AI Paper Index</title>
+  <meta name="description" content="Search embodied AI research groups and papers in English and Chinese. Find labs by region, research focus, researcher or project, and explore original work and official sources.">
+  <title>Embodied AI Research Index · 具身智能研究索引</title>
   <link rel="stylesheet" href="./styles.css">
+  <link id="index-data" rel="preload" href="./papers.json" as="fetch" crossorigin>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -18,7 +19,6 @@
       </a>
       <nav class="site-nav" aria-label="Repository resources">
         <a id="preprint-shortcut" href="#preprint-search">Preprints<span class="translation" lang="zh-CN">预印本检索</span></a>
-        <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/groups.md#research-tracks">Groups<span class="translation" lang="zh-CN">研究团队</span></a>
         <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/models.md">Models<span class="translation" lang="zh-CN">预训练模型</span></a>
         <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/resources.md">Benchmarks<span class="translation" lang="zh-CN">数据与基准</span></a>
         <a class="repository-link" href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups">GitHub <span aria-hidden="true">↗</span></a>
@@ -29,38 +29,59 @@
     <section class="intro" aria-labelledby="page-title">
       <img class="hero-image" src="./robotics-hero.webp" width="1536" height="1024" alt="" fetchpriority="high">
       <div class="intro-copy">
-        <h1 id="page-title">Embodied AI <span class="title-line">Paper Index</span><span class="translation" lang="zh-CN">具身智能论文索引</span></h1>
-        <p>Original papers and official proceedings across embodied AI.<span class="translation" lang="zh-CN">查找具身智能论文原文与正式会议出处。</span></p>
+        <h1 id="page-title">Embodied AI <span class="title-line">Research Index</span><span class="translation" lang="zh-CN">具身智能研究索引</span></h1>
+        <p>Find research groups, their projects and original papers.<span class="translation" lang="zh-CN">按研究方向查找团队、代表项目与论文原文。</span></p>
       </div>
-      <dl class="overview" aria-label="Index overview">
-        <div><dt>Verified<span class="translation" lang="zh-CN">已收录</span></dt><dd id="verified-count">—</dd></div>
-        <div><dt>Auto-verified<span class="translation" lang="zh-CN">自动核验</span></dt><dd id="auto-count">—</dd></div>
-        <div><dt>Pending<span class="translation" lang="zh-CN">待核验</span></dt><dd id="pending-count">—</dd></div>
-      </dl>
     </section>
+    <nav class="collections" aria-label="Choose an index / 切换索引">
+      <a href="./" id="show-papers" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg>
+        <span>Papers<span class="translation" lang="zh-CN">收录论文</span></span>
+        <span class="total" id="verified-count">—</span>
+      </a>
+      <a href="?view=groups" id="show-groups">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3.4 3.4 0 0 1 0 6.5M17 14a6 6 0 0 1 5 6"/></svg>
+        <span>Research Groups<span class="translation" lang="zh-CN">研究团队</span></span>
+        <span class="total" id="group-count">—</span>
+      </a>
+    </nav>
     <div class="index-layout">
       <div class="browse-tools">
-        <section id="filters" class="filters" aria-label="Filter papers">
+        <section id="filters" class="filters" aria-label="Search and filter / 检索筛选">
           <div class="controls">
             <label class="search">
-              <span class="control-label">Search Papers<span class="translation" lang="zh-CN">搜索论文</span></span>
+              <span id="search-label" class="control-label">Search Papers<span class="translation" lang="zh-CN">搜索论文</span></span>
               <span class="search-field">
                 <span class="search-icon" aria-hidden="true"></span>
-                <input id="query" type="search" placeholder="Title, track, or venue" autocomplete="off">
+                <input id="query" type="search" placeholder="Title, track, venue" autocomplete="off">
               </span>
             </label>
-            <label><span class="control-label">Year<span class="translation" lang="zh-CN">年份</span></span><select id="year"><option value="">All / 全部</option></select></label>
-            <label><span class="control-label">Venue<span class="translation" lang="zh-CN">会议</span></span><select id="venue"><option value="">All / 全部</option></select></label>
-            <label class="scope-field"><span class="control-label">Status<span class="translation" lang="zh-CN">收录状态</span></span><select id="scope">
-              <option value="">Verified / 正式收录</option><option value="curated">Curated / 人工精选</option>
-              <option value="auto">Auto / 自动核验</option><option value="pending">Pending / 待核验</option>
-            </select></label>
+            <button type="button" id="toggle-filters" aria-controls="extra-filters" aria-expanded="false">Filters<span class="translation" lang="zh-CN">筛选</span></button>
           </div>
           <button id="reset" type="button" class="reset">Clear filters<span class="translation" lang="zh-CN">清除筛选</span></button>
-          <div class="track-picker" id="topics" role="group" aria-labelledby="track-label">
-            <p class="track-label" id="track-label">Research Track<span class="translation" lang="zh-CN">研究方向</span></p>
-            <div id="topic-options" class="topic-options"></div>
+          <div id="extra-filters">
+            <div class="controls" id="paper-filters">
+              <label><span class="control-label">Year<span class="translation" lang="zh-CN">年份</span></span><select id="year"><option value="">All / 全部</option></select></label>
+              <label><span class="control-label">Venue<span class="translation" lang="zh-CN">会议</span></span><select id="venue"><option value="">All / 全部</option></select></label>
+              <label class="scope-field"><span class="control-label">Status<span class="translation" lang="zh-CN">收录状态</span></span><select id="scope">
+                <option value="">Verified / 正式收录</option><option value="curated">Curated / 人工精选</option>
+                <option value="auto">Auto / 自动核验</option><option value="pending">Pending / 待核验</option>
+              </select></label>
+            </div>
+            <div class="controls" id="group-filters" hidden>
+              <label><span class="control-label">Region<span class="translation" lang="zh-CN">所在地区</span></span><select id="region"><option value="">All regions / 全部地区</option></select></label>
+              <label><span class="control-label">Organization<span class="translation" lang="zh-CN">机构类型</span></span><select id="type">
+                <option value="">All types / 全部类型</option>
+                <option value="academic">Academic / 高校与科研机构</option>
+                <option value="industry">Industry &amp; open / 企业与开放研究</option>
+              </select></label>
+            </div>
+            <div class="track-picker" id="topics" role="group" aria-labelledby="track-label">
+              <p class="track-label" id="track-label">Research Track<span class="translation" lang="zh-CN">研究方向</span></p>
+              <div id="topic-options" class="topic-options"></div>
+            </div>
           </div>
+          <div id="applied" aria-label="Applied filters / 已选条件"></div>
         </section>
         <details id="preprint-search" class="preprints">
           <summary>
@@ -79,20 +100,35 @@
       </div>
       <section class="results" aria-labelledby="results-title">
         <div class="results-heading">
-          <h2 id="results-title" tabindex="-1">Papers<span class="translation" lang="zh-CN">论文</span></h2>
-          <p id="summary" role="status" aria-live="polite">Loading papers…<span class="translation" lang="zh-CN">正在加载论文索引…</span></p>
+          <div id="results-title" tabindex="-1">
+            <h2 class="sr-only" id="current-view">Papers</h2>
+            <p id="summary" role="status" aria-live="polite">Loading index…<span class="translation" lang="zh-CN">正在加载索引…</span></p>
+          </div>
+          <div class="actions">
+            <button type="button" id="share" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h-2a5 5 0 0 0 0 10h3m4-10h3a5 5 0 0 1 0 10h-2M8 13h8"/></svg>
+              <span id="share-label" role="status">Copy link<span class="translation" lang="zh-CN">复制链接</span></span>
+            </button>
+            <button type="button" id="export" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+              <span>Export .md<span class="translation" lang="zh-CN">导出全部结果</span></span>
+            </button>
+          </div>
         </div>
+        <input id="share-url" type="text" readonly hidden aria-label="Copy this search URL / 复制此检索链接">
         <div id="papers" class="paper-list"></div>
         <nav id="pagination" class="pagination" aria-label="Result pages" hidden>
           <button id="previous" type="button">Previous<span class="translation" lang="zh-CN">上一页</span></button>
           <span id="page-count"></span>
           <button id="next" type="button">Next<span class="translation" lang="zh-CN">下一页</span></button>
         </nav>
+        <p id="group-note" hidden>Topics reflect the listed work and research focus. Check the original papers for full affiliations.<span class="translation" lang="zh-CN">方向标签来自表中列出的研究重点与代表工作。完整作者及机构关系见原论文。</span></p>
       </section>
     </div>
-    <noscript><p>Browse the <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/paper-index.md">full paper index on GitHub</a>.<span class="translation" lang="zh-CN">可在 GitHub 查阅<a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/paper-index.md">完整论文索引</a>。</span></p></noscript>
+    <noscript><p>Browse <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/groups.md">research groups / 研究团队</a> or <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/paper-index.md">papers / 论文</a> on GitHub.</p></noscript>
   </main>
   <footer class="shell">
+    <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/groups.md">Research Group Directory<span class="translation" lang="zh-CN">研究团队原表</span></a>
     <a href="https://papernotes.org/">PaperNotes Reading Notes<span class="translation" lang="zh-CN">PaperNotes 导读</span></a>
     <a href="https://github.com/galaxyxora-cloud/Awesome-Embodied-AI-Research-Groups/blob/main/auto-papers.md">About the Automatic Feed<span class="translation" lang="zh-CN">自动收录说明</span></a>
   </footer>

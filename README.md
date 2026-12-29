@@ -4,9 +4,11 @@ A curated directory of embodied AI research groups, papers, and resources for VL
 
 *具身智能研究团队、代表论文与开放资源索引，聚焦 **Vision–Language–Action（VLA）**、**World–Action Models（WAM）**，以及无人机、机械臂和灵巧手上的研究。*
 
+**[Find Research Groups ↗](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/?view=groups)** · **[Search Papers ↗](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/)** · **[Browse the Repository Index](#paper-index)** · **[Find Preprints](#preprint-search)**<br>
+<sub>[在线查找团队 ↗](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/?view=groups) · [在线搜索论文 ↗](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/) · [在仓库内查阅论文](#paper-index) · [检索预印本](#preprint-search)</sub>
 
-**[Search Papers Online ↗](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/)** · **[Browse the Repository Index](#paper-index)** · **[Find Preprints](#preprint-search)**<br>
-<sub>[在线搜索和筛选 ↗](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/) · [在仓库内查阅论文](#paper-index) · [检索预印本](#preprint-search)</sub>
+Search by institution, researcher, or representative work. Start with [UAV teams in Asia-Pacific](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/?view=groups&region=asia-pacific&direction=uav), [academic labs working on dexterous hands](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/?view=groups&type=academic&direction=hands), or [listed OpenVLA collaborators](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/?view=groups&query=OpenVLA).<br>
+<sub>可按机构、研究者或代表工作搜索。例如查找[亚太地区的无人机团队](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/?view=groups&region=asia-pacific&direction=uav)、[研究灵巧手的高校与科研机构](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/?view=groups&type=academic&direction=hands)，或从 [OpenVLA 反查相关团队](https://galaxyxora-cloud.github.io/Awesome-Embodied-AI-Research-Groups/?view=groups&query=OpenVLA)。</sub>
 
 [Research groups by track](groups.md#research-tracks) · [Pretrained checkpoints](models.md) · [Data and benchmarks](resources.md) · [Upstream updates](upstream-updates.md)
 
@@ -268,3 +270,23 @@ Run the [workflow manually](https://github.com/galaxyxora-cloud/Awesome-Embodied
 Issues and pull requests are welcome. For a paper, include its **official title, year and version, official link, and robot embodiment**, with one sentence about its contribution. For a group, include an official site or project page and representative work with verifiable affiliations. Cross-link collaborations to their existing paper entries.
 
 *欢迎提交 Issue 或 PR。新增论文时请提供**正式标题、年份与来源版本、官方论文链接、实验对象**，用一句话说明其研究内容。新增团队时请提供**官方主页或项目页**，并链接可核对归属的代表工作。多机构合作可在代表论文和团队表交叉引用，同一工作沿用已有条目。*
+
+<details>
+<summary>Update and preview the directory · 更新与预览团队目录</summary>
+
+Edit [groups.md](groups.md) to update both the repository and the website. Follow a neighboring row and give each team a unique, permanent anchor such as `<a id="example-lab"></a>`. Use the same URL for each translated link. Research tracks come from the focus column and the linked resource pages. For new country labels, update `COUNTRIES` in [.github/maintain_groups.py](.github/maintain_groups.py).
+
+*修改 [groups.md](groups.md) 即可同时更新仓库目录和网站。参照同表的已有条目，为团队添加唯一且稳定的锚点，例如 `<a id="example-lab"></a>`。中英文链接使用同一地址。研究方向取自表中列出的研究重点与代表工作所在页面。若引入新的国家名称，请同步更新 [.github/maintain_groups.py](.github/maintain_groups.py) 中的 `COUNTRIES`。*
+
+Run these commands from the repository root, then open [the local preview](http://127.0.0.1:8000/).<br>
+<sub>在仓库根目录运行以下命令，然后打开[本地预览](http://127.0.0.1:8000/)。</sub>
+
+```sh
+python3 -B .github/maintain_upstreams.py check-links
+python3 -B .github/test_site.py
+node --check .github/site/app.js
+python3 -B .github/maintain_papers.py build-site
+python3 -m http.server --bind 127.0.0.1 --directory _site 8000
+```
+
+</details>
