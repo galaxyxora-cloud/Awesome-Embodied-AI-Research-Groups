@@ -204,6 +204,7 @@ Open a live arXiv search below to browse beyond the digest. Preprint discovery i
 | Dexterous hands<br><sub>灵巧手</sub> | [Dexhands Association](https://dexhands.org/) | Multi-finger hardware, datasets, and projects<br><sub>多指手硬件、数据集和项目目录</sub> |
 | Data<br><sub>数据</sub> | [Awesome VLA Data Collection, Synthesis & Curation](https://github.com/AIDASLab/Awesome-VLA-Data-Collection-Synthesis-Curation) | Real-robot collection, synthetic data, and evaluation<br><sub>真机采集、数据合成与评测</sub> |
 | Tools<br><sub>工具</sub> | [LeRobot](https://github.com/huggingface/lerobot) | Robot data, training, and evaluation tools<br><sub>机器人数据、训练与评测工具</sub> |
+| Browser Simulation<br><sub>浏览器端仿真实验台</sub> | [BotsTest AI Lab](https://ai.botstest.com/) | 74 official MuJoCo Menagerie robots, 35 3D scenes, 41 3-tier tasks, and 18 VLA/embodied policy specs running in browser WASM. |
 
 <a id="papers-by-method"></a>
 
