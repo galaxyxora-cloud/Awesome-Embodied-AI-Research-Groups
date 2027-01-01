@@ -14,16 +14,16 @@ GitHub Actions syncs these sources at 09:23 Beijing time on the first day of eac
 
 | Source<br><sub>上游</sub> | Revision<br><sub>修订</sub> | Upstream Updated (UTC)<br><sub>上游更新时间（UTC）</sub> | Status<br><sub>状态</sub> |
 | --- | --- | --- | --- |
-| [sou350121/VLA-Handbook](https://github.com/sou350121/VLA-Handbook) | [a5e66d59](https://github.com/sou350121/VLA-Handbook/commit/a5e66d59b5393fc23a987b2431c1e9d5a83e2f23) | 2026-12-07 | Available<br><sub>可浏览</sub> |
+| [sou350121/VLA-Handbook](https://github.com/sou350121/VLA-Handbook) | [ec9efff5](https://github.com/sou350121/VLA-Handbook/commit/ec9efff590bf5f8ff00e60d3d4ba595e139820ff) | 2027-01-01 | Available<br><sub>可浏览</sub> |
 | [OpenMOSS/Awesome-WAM](https://github.com/OpenMOSS/Awesome-WAM) | [aa6cd050](https://github.com/OpenMOSS/Awesome-WAM/commit/aa6cd0508a089e7556dd2fa0347e847c91ca986b) | 2026-09-06 | Available<br><sub>可浏览</sub> |
 | [Physical-Intelligence/openpi](https://github.com/Physical-Intelligence/openpi) | [215abfb2](https://github.com/Physical-Intelligence/openpi/commit/215abfb217dbac7d5f1273282331b9b1866c0479) | 2026-08-24 | Available<br><sub>可浏览</sub> |
 | [openvla/openvla](https://github.com/openvla/openvla) | [c8f03f48](https://github.com/openvla/openvla/commit/c8f03f48af692657d3060c19588038c7220e9af9) | 2025-03-23 | Available<br><sub>可浏览</sub> |
-| [huggingface/lerobot](https://github.com/huggingface/lerobot) | [56d1c5b1](https://github.com/huggingface/lerobot/commit/56d1c5b1829bb3f06e719f1bd80441bb117de77d) | 2026-12-03 | Available<br><sub>可浏览</sub> |
-| [OpenMOSS/EasyWAM](https://github.com/OpenMOSS/EasyWAM) | [cbf33131](https://github.com/OpenMOSS/EasyWAM/commit/cbf331316a689e2b03193349ecd1b9f3300b4785) | 2026-11-16 | Available<br><sub>可浏览</sub> |
+| [huggingface/lerobot](https://github.com/huggingface/lerobot) | [bba596a4](https://github.com/huggingface/lerobot/commit/bba596a450a12705ae1641bd7e42354af137d54f) | 2026-12-29 | Available<br><sub>可浏览</sub> |
+| [OpenMOSS/EasyWAM](https://github.com/OpenMOSS/EasyWAM) | [1c402186](https://github.com/OpenMOSS/EasyWAM/commit/1c402186016d0a4217b54d4f43aafc4f486ad9b3) | 2026-12-09 | Available<br><sub>可浏览</sub> |
 | [OpenWAM/OpenWAM](https://github.com/OpenWAM/OpenWAM) | [526fe379](https://github.com/OpenWAM/OpenWAM/commit/526fe379fa4696acf815ab0e4bad4ce7d93ceea7) | 2026-11-13 | Available<br><sub>可浏览</sub> |
 | [Lifelong-Robot-Learning/LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) | [8f1084e3](https://github.com/Lifelong-Robot-Learning/LIBERO/commit/8f1084e3132a39270c3a13ebe37270a43ece2a01) | 2025-03-15 | Available<br><sub>可浏览</sub> |
 | [RoboTwin-Platform/RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin) | [11702113](https://github.com/RoboTwin-Platform/RoboTwin/commit/11702113eb0ef07d57222e2de88770d020b925c5) | 2026-12-01 | Available<br><sub>可浏览</sub> |
-| [ZJU-FAST-Lab/zju-fast-lab.github.io](https://github.com/ZJU-FAST-Lab/zju-fast-lab.github.io) | [2be9e107](https://github.com/ZJU-FAST-Lab/zju-fast-lab.github.io/commit/2be9e107e50e136fd619b85b65791e4ce542630d) | 2025-11-14 | Available<br><sub>可浏览</sub> |
+| [ZJU-FAST-Lab/zju-fast-lab.github.io](https://github.com/ZJU-FAST-Lab/zju-fast-lab.github.io) | [dc794485](https://github.com/ZJU-FAST-Lab/zju-fast-lab.github.io/commit/dc794485cfd20cee1f1c4d569c1685e0b8cd32a6) | 2026-12-20 | Available<br><sub>可浏览</sub> |
 | [ZJU-FAST-Lab/ego-planner-swarm](https://github.com/ZJU-FAST-Lab/ego-planner-swarm) | [92fe9f72](https://github.com/ZJU-FAST-Lab/ego-planner-swarm/commit/92fe9f7227b2da819133eb8e0e8c7fc000f6ae20) | 2025-03-08 | Available<br><sub>可浏览</sub> |
 | [HKUST-Aerial-Robotics/FUEL](https://github.com/HKUST-Aerial-Robotics/FUEL) | [662dd23c](https://github.com/HKUST-Aerial-Robotics/FUEL/commit/662dd23c7b52b258d3c4a0155ff6632118e8984f) | 2024-11-19 | Available<br><sub>可浏览</sub> |
 | [hku-mars/SUPER](https://github.com/hku-mars/SUPER) | [2ad3419c](https://github.com/hku-mars/SUPER/commit/2ad3419c127a617c6d7df6925e81a14175a9c096) | 2025-06-04 | Available<br><sub>可浏览</sub> |
@@ -62,6 +62,8 @@ GitHub Actions syncs these sources at 09:23 Beijing time on the first day of eac
 
 | Year<br><sub>年份</sub> | Venue Index<br><sub>会议目录</sub> |
 | --- | --- |
+| 2027 | [AAAI 2027](https://papernotes.org/AAAI2027/) |
+| 2027 | [ICLR 2027](https://papernotes.org/ICLR2027/) |
 | 2026 | [AAAI 2026](https://papernotes.org/AAAI2026/) |
 | 2026 | [CVPR 2026](https://papernotes.org/CVPR2026/) |
 | 2026 | [ECCV 2026](https://papernotes.org/ECCV2026/) |
@@ -72,7 +74,6 @@ GitHub Actions syncs these sources at 09:23 Beijing time on the first day of eac
 | 2025 | [ICCV 2025](https://papernotes.org/ICCV2025/) |
 | 2025 | [ICML 2025](https://papernotes.org/ICML2025/) |
 | 2025 | [NeurIPS 2025](https://papernotes.org/NeurIPS2025/) |
-| 2024 | [ECCV 2024](https://papernotes.org/ECCV2024/) |
 
 See the [source list](.github/upstreams.json) for tracked resources.
 

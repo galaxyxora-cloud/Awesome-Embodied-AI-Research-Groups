@@ -2143,367 +2143,367 @@
   ],
   "pending": [
     {
-      "title": "3DWay: Generalizing Robot Manipulation via 3D Consistent Waypoints",
-      "topics": [
-        "arms"
-      ],
-      "source": "https://papernotes.org/ECCV2026/robotics/3dway_generalizing_robot_manipulation_via_3d_consistent_waypoints/",
-      "year": 2026,
-      "venue": "ECCV"
-    },
-    {
-      "title": "ActionUNet: Improving Robustness of VLA Models with Efficient Multi-scale Fine-tuning",
+      "title": "Act with Intent: Distilling Behavior Intent for Vision-Language-Action Models",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/actionunet_improving_robustness_of_vla_models_with_efficient_multi-scale_fine-tu/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/act_with_intent_distilling_behavior_intent_for_vision-language-action_models/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "AdaDexGrasp: Adaptive Dexterous Grasping via 3D Visuo-Tactile Representation Fusion",
+      "title": "AdaJEPA: An Adaptive Latent World Model",
+      "topics": [
+        "wam"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/adajepa_an_adaptive_latent_world_model/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "Adapting Vision-Language-Action Models to Unknown Visual Disruptions During Execution",
+      "topics": [
+        "vla"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/adapting_vision-language-action_models_to_unknown_visual_disruptions_during_exec/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "Adjoint Guidance Flow: Amortized Critic Guidance for VLA Policies",
+      "topics": [
+        "vla"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/adjoint_guidance_flow_amortized_critic_guidance_for_vla_policies/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "AsyncVLA: Asynchronous Flow Matching for Vision-Language-Action Models",
+      "topics": [
+        "vla"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/asyncvla_asynchronous_flow_matching_for_vision-language-action_models/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "BadWAM: When World-Action Models Dream Right but Act Wrong",
+      "topics": [
+        "wam"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/badwam_when_world_action_models_dream_right_but_act_wrong/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "BeJEPA: A Goal-Conditioned Humanoid Behavior World Model via Unsupervised RL",
+      "topics": [
+        "wam"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/bejepa_a_goal-conditioned_humanoid_behavior_world_model_via_unsupervised_rl/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "CogWAM: Aligning Semantic Cognition with World Action Modeling via Event-Driven Interfaces",
+      "topics": [
+        "wam"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/cogwam_aligning_semantic_cognition_with_world_action_modeling_via_event-driven_i/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "CoRe-VLA: Preserving Cross-View Coordination in VLAs under Camera Shifts",
+      "topics": [
+        "vla"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/core-vla_preserving_cross-view_coordination_in_vlas_under_camera_shifts/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "Dex-One2Many: Learning Dexterous Manipulation from a Single Human Demonstration",
       "topics": [
         "hands"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/adadexgrasp_adaptive_dexterous_grasping_via_3d_visuo-tactile_representation_fusi/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/dex-one2many_learning_dexterous_manipulation_from_a_single_human_demonstration/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "AeroVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control",
-      "topics": [
-        "vla",
-        "uav"
-      ],
-      "source": "https://papernotes.org/ECCV2026/robotics/aerovla_a_vision-language-action_model_for_uav_navigation_via_minimalist_end-to-/",
-      "year": 2026,
-      "venue": "ECCV"
-    },
-    {
-      "title": "ATI-VLA: Action-Centric Predictive Vision–Language–Action Models via Actionable Alignment Then Adaptive Injection",
-      "topics": [
-        "vla"
-      ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/ati-vla_action-centric_predictive_visionlanguageaction_models_via_actionable_ali/",
-      "year": 2026,
-      "venue": "NeurIPS"
-    },
-    {
-      "title": "AutoSpeed: Annotation-Free Stage-Adaptive Motion Speed Learning for Robot Manipulation",
-      "topics": [
-        "arms"
-      ],
-      "source": "https://papernotes.org/ECCV2026/robotics/autospeed_annotation-free_stage-adaptive_motion_speed_learning_for_robot_manipul/",
-      "year": 2026,
-      "venue": "ECCV"
-    },
-    {
-      "title": "BeTTER: Diagnose the Illusion of Embodied Reasoning in Vision-Language-Action Models",
-      "topics": [
-        "vla"
-      ],
-      "source": "https://papernotes.org/ECCV2026/robotics/better_diagnose_the_illusion_of_embodied_reasoning_in_vision-language-action_mod/",
-      "year": 2026,
-      "venue": "ECCV"
-    },
-    {
-      "title": "Beyond Appearance Shifts: Task-Semantic Action Calibration for VLA Models",
-      "topics": [
-        "vla"
-      ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/beyond_appearance_shifts_task_semantic_action_calibration_for_vla_models/",
-      "year": 2026,
-      "venue": "NeurIPS"
-    },
-    {
-      "title": "Beyond Dense Futures: World Models as Structured Planners for Robotic Manipulation",
-      "topics": [
-        "arms",
-        "wam"
-      ],
-      "source": "https://papernotes.org/ECCV2026/robotics/beyond_dense_futures_world_models_as_structured_planners_for_robotic_manipulatio/",
-      "year": 2026,
-      "venue": "ECCV"
-    },
-    {
-      "title": "Chain of World: World Model Thinking in Latent Motion (CoWVLA)",
+      "title": "Do Robotic World Models Really Follow Actions? Diagnosing and Aligning Action-Conditioned Generation for Policy Learning",
       "topics": [
         "wam"
       ],
-      "source": "https://papernotes.org/CVPR2026/robotics/chain_of_world_world_model_thinking_in_latent_motion/",
-      "year": 2026,
-      "venue": "CVPR"
+      "source": "https://papernotes.org/ICLR2027/robotics/do_robotic_world_models_really_follow_actions_diagnosing_and_aligning_action-con/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "ChronoFlow Policy: Unifying Past-Future Interaction Flow in Visuomotor Policy Learning",
+      "title": "DRAM: Delta-rule Recurrent Associative Memory for Robot Manipulation Policies",
       "topics": [
         "arms"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/chronoflow_policy_unifying_past-future_interaction_flow_in_visuomotor_policy_lea/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/dram_delta-rule_recurrent_associative_memory_for_robot_manipulation_policies/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "CofactVLA: Deconfounding Vision-Language-Action Models via Counterfactual Intervention",
+      "title": "Dream to Remember: Continual Steering of Generalist Robot Policies with World Models",
+      "topics": [
+        "wam"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/dream_to_remember_continual_steering_of_generalist_robot_policies_with_world_mod/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "Drop-Then-Recovery: How Redundant Are Vision-Language-Action Models?",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/cofactvla_deconfounding_vision-language-action_models_via_counterfactual_interve/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/drop-then-recovery_how_redundant_are_vision-language-action_models/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "CofactVLA: Deconfounding Vision-Language-Action Models via Counterfactual Interventions",
+      "title": "dVLA-RL: Reinforcement Learning over Denoising Trajectories for Discrete Diffusion Vision-Language-Action Models",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/cofactvla_deconfounding_vision_language_action_models_via_counterfactual_interve/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/dvla-rl_reinforcement_learning_over_denoising_trajectories_for_discrete_diffusio/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "CoMaTrack: Competitive Multi-Agent Game-Theoretic Tracking with Vision-Language-Action Models",
+      "title": "DyQ-VLA: Dynamic Quantization and Compensation for VLA models with Runtime Error Awareness",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/comatrack_competitive_multi-agent_game-theoretic_tracking_with_vision-language-a/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/dyq-vla_dynamic_quantization_and_compensation_for_vla_models_with_runtime_error_/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "Continually Evolving Skill Knowledge in Vision Language Action Model",
-      "topics": [
-        "vla"
-      ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/continually_evolving_skill_knowledge_in_vision_language_action_model/",
-      "year": 2026,
-      "venue": "NeurIPS"
-    },
-    {
-      "title": "CoToGrasp: Contact-Topology-Conditioned Dexterous Grasp Synthesis via Canonical Workspace Learning",
+      "title": "EgoSteer: An Open-Source Full-Stack System Towards Steerable Dexterous Manipulation from Egocentric Videos",
       "topics": [
         "hands"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/cotograsp_contact-topology-conditioned_dexterous_grasp_synthesis_via_canonical_w/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/egosteer_an_open-source_full-stack_system_towards_steerable_dexterous_manipulati/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "CulinaryCut: A Physics-aware Vision-Language-Action Benchmark for Food Cutting via Material Point Method",
+      "title": "Elastic Queries Reinforcement Learning: Self-Aware Policy Execution for VLA Models",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/culinarycut_a_physics-aware_vision-language-action_benchmark_for_food_cutting_vi/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/elastic_queries_reinforcement_learning_self-aware_policy_execution_for_vla_model/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "Deform360: A Massive Multi-view Visuotactile Dataset for Deformable World Models",
+      "title": "Event-Aligned Visual Action Reasoning for World Action Models",
       "topics": [
         "wam"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/deform360_a_massive_multi-view_visuotactile_dataset_for_deformable_world_models/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/event-aligned_visual_action_reasoning_for_world_action_models/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "DeformMaster: An Interactive Physics-Neural World Model for Deformable Objects from Videos",
+      "title": "EvoScene-VLA: Evolving Scene Beliefs Inside the Action Decoder for Chunked Robot Control",
+      "topics": [
+        "vla"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/evoscene-vla_evolving_scene_beliefs_inside_the_action_decoder_for_chunked_robot_/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "Faster-WAM: Do World Action Models Need Deep Action Modules?",
       "topics": [
         "wam"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/deformmaster_an_interactive_physics_neural_world_model_for_deformable_objects_fr/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/faster-wam_do_world_action_models_need_deep_action_modules/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "DiNBV-Grasp: Real-Time Distance-Aware Two-Stage Next-Best-View for Robotic Grasping",
+      "title": "FastOPD: On-Policy Distillation for Lightweight VLA Deployment",
       "topics": [
-        "arms"
+        "vla"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/dinbv-grasp_real-time_distance-aware_two-stage_next-best-view_for_robotic_graspi/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/fastopd_on-policy_distillation_for_lightweight_vla_deployment/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "DVG-WM: Disentangled Video Generation Enables Efficient Embodied World Model for Robotic Manipulation",
+      "title": "FlowWAM: Optical Flow as a Unified Action Representation for World Action Models",
+      "topics": [
+        "wam"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/flowwam_optical_flow_as_a_unified_action_representation_for_world_action_models/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "From World Models to World Action Models: Rethinking Next-State Prediction",
+      "topics": [
+        "wam"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/from_world_models_to_world_action_models_rethinking_next-state_prediction/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "GE-Act 2.0: Pretraining and Scaling a World-Action Model for Robotic Manipulation",
       "topics": [
         "wam",
         "arms"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/dvg-wm_disentangled_video_generation_enables_efficient_embodied_world_model_for_/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/ge-act_20_pretraining_and_scaling_a_world-action_model_for_robotic_manipulation/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "DynamicVLA: A Vision-Language-Action Model for Dynamic Object Manipulation",
+      "title": "LATENT BRIDGE: FEATURE DELTA PREDICTION FOR EFFICIENT DUAL-SYSTEM VISION-LANGUAGE-ACTION MODEL INFERENCE",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/dynamicvla_a_vision_language_action_model_for_dynamic_object_manipulation/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/latent_bridge_feature_delta_prediction_for_efficient_dual-system_vision-language/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "E-VLA: Event-Augmented Vision-Language-Action Model for Dark and Blurred Scenes",
+      "title": "Learning to Accelerate Vision-Language-Action Models through Adaptive Visual Token Caching",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/e-vla_event-augmented_vision-language-action_model_for_dark_and_blurred_scenes/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/learning_to_accelerate_vision-language-action_models_through_adaptive_visual_tok/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "EA-WM: Event-Aware Generative World Model with Structured Kinematic-to-Visual Action Fields",
+      "title": "Learning to Act under Visual Interruptions with Vision-Language-Action Models",
+      "topics": [
+        "vla"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/learning_to_act_under_visual_interruptions_with_vision-language-action_models/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "Long-WAM: Scaling the Context of World-Action Models",
       "topics": [
         "wam"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/ea_wm_event_aware_generative_world_model_with_structured_kinematic_to_visual_act/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/long-wam_scaling_the_context_of_world-action_models/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "EchoVLA: Robotic Vision-Language-Action Model with Synergistic Declarative Memory for Mobile Manipulation",
+      "title": "Mem4Act: Learning Effective Latent Memory for Long-Horizon Robotic Manipulation",
       "topics": [
-        "vla"
+        "arms"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/echovla_robotic_vision-language-action_model_with_synergistic_declarative_memory/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/mem4act_learning_effective_latent_memory_for_long-horizon_robotic_manipulation/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "EmbodiedWorld-200K: Toward Embodied World Agents via Embodied-Planning Dataset and Interactive World Models",
+      "title": "Motus2: A Self-Evolving General World Model for Dexterous Manipulation",
+      "topics": [
+        "hands",
+        "wam"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/motus2_a_self-evolving_general_world_model_for_dexterous_manipulation/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "OpenWAM: An Open, Modular Exploration Towards Systematic World–Action Model Pretraining",
       "topics": [
         "wam"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/embodiedworld_200k_toward_embodied_world_agents_via_embodied_planning_datas/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/openwam_an_open_modular_exploration_towards_systematic_worldaction_model_pretrai/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "Event-Grounded Sparse Autoencoders for Vision-Language-Action Policies",
+      "title": "Overcoming Dynamics-Blindness: Training-Free Pace-and-Path Correction for VLA Models",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/event_grounded_sparse_autoencoders_for_vision_language_action_policies/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/overcoming_dynamics-blindness_training-free_pace-and-path_correction_for_vla_mod/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "Evo-Depth: A Lightweight Depth-Enhanced Vision-Language-Action Model",
-      "topics": [
-        "vla"
-      ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/evo_depth_a_lightweight_depth_enhanced_vision_language_action_model/",
-      "year": 2026,
-      "venue": "NeurIPS"
-    },
-    {
-      "title": "EvoVLA: Self-Evolving Vision-Language-Action Model",
-      "topics": [
-        "vla"
-      ],
-      "source": "https://papernotes.org/ECCV2026/robotics/evovla_self-evolving_vision-language-action_model/",
-      "year": 2026,
-      "venue": "ECCV"
-    },
-    {
-      "title": "Failing Forward: Adaptive Failure-Informed Learning for Vision-Language-Action Models",
-      "topics": [
-        "vla"
-      ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/failing_forward_adaptive_failure_informed_learning_for_vision_language_action_mo/",
-      "year": 2026,
-      "venue": "NeurIPS"
-    },
-    {
-      "title": "Fast-WAM: Do World Action Models Need Test-Time Future Imagination?",
+      "title": "Pelican-Sim 1.0: A General World Model Simulator for Embodied Intelligence",
       "topics": [
         "wam"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/fast_wam_do_world_action_models_need_test_time_future_imagination/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/pelican-sim_10_a_general_world_model_simulator_for_embodied_intelligence/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "Feedback World Model Enables Precise Guidance of Diffusion Policy",
+      "title": "Perceive, Predict, and Plan: A Unified World Action Model for Egocentric Dexterous Manipulation",
+      "topics": [
+        "wam",
+        "hands"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/perceive_predict_and_plan_a_unified_world_action_model_for_egocentric_dexterous_/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "Plausible Future, Wrong Choice: Steering World-Action Models toward Intended Future",
       "topics": [
         "wam"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/feedback_world_model_enables_precise_guidance_of_diffusion_policy/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/plausible_future_wrong_choice_steering_world-action_models_toward_intended_futur/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "FineVLA: Fine-Grained Instruction Alignment for Steerable Vision-Language-Action Policies",
+      "title": "PolicyIK: High-Precision Inverse Kinematics for Robot Arms with Reinforcement Learning",
+      "topics": [
+        "arms"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/policyik_high-precision_inverse_kinematics_for_robot_arms/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "Quantile Head for Vision-Language-Action Models",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/finevla_fine_grained_instruction_alignment_for_steerable_vision_language_action/",
-      "year": 2026,
-      "venue": "NeurIPS"
+      "source": "https://papernotes.org/ICLR2027/robotics/quantile_head_for_vision-language-action_models/",
+      "year": 2027,
+      "venue": "ICLR"
     },
     {
-      "title": "FLASH: Efficient Visuomotor Policy via Sparse Sampling",
-      "topics": [
-        "arms"
-      ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/flash_efficient_visuomotor_policy_via_sparse_sampling/",
-      "year": 2026,
-      "venue": "NeurIPS"
-    },
-    {
-      "title": "FlowHOI: Flow-based Semantics-Grounded Generation of Hand-Object Interactions for Dexterous Robot Manipulation",
-      "topics": [
-        "arms"
-      ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/flowhoi_flow_based_semantics_grounded_generation_of_hand_object_interactions_for/",
-      "year": 2026,
-      "venue": "NeurIPS"
-    },
-    {
-      "title": "From Passive Observer to Active Critic: Reinforcement Learning Elicits Process Reasoning for Robotic Manipulation",
-      "topics": [
-        "arms"
-      ],
-      "source": "https://papernotes.org/ECCV2026/robotics/from_passive_observer_to_active_critic_reinforcement_learning_elicits_process_re/",
-      "year": 2026,
-      "venue": "ECCV"
-    },
-    {
-      "title": "GAP: Action-Geometry Prediction with 3D Geometric Prior for Bimanual Manipulation",
-      "topics": [
-        "arms"
-      ],
-      "source": "https://papernotes.org/CVPR2026/robotics/action-geometry_prediction_with_3d_geometric_prior_for_bimanual_manipulation/",
-      "year": 2026,
-      "venue": "CVPR"
-    },
-    {
-      "title": "GeoWind2Plan: Mission-Time 3D Urban Wind Prediction for Energy-Efficient UAV Planning",
-      "topics": [
-        "uav"
-      ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/geowind2plan_mission-time_3d_urban_wind_prediction_for_energy-efficient_uav_plan.md",
-      "year": 2026,
-      "venue": "NeurIPS"
-    },
-    {
-      "title": "Grasp-Then-Plan with Failure Attribution: A Closed Two-Stage Framework for Precise and Generalizable Robotic Manipulation",
-      "topics": [
-        "arms"
-      ],
-      "source": "https://papernotes.org/NeurIPS2026/robotics/grasp_then_plan_with_failure_attribution_a_closed_two_stage_framework_for_precis/",
-      "year": 2026,
-      "venue": "NeurIPS"
-    },
-    {
-      "title": "Gripper-aware Vision Language Action Models",
+      "title": "RoboDrop: Curating VLA Post-Training Data via Local Gradient Compatibility",
       "topics": [
         "vla"
       ],
-      "source": "https://papernotes.org/ECCV2026/robotics/gripper-aware_vision_language_action_models/",
-      "year": 2026,
-      "venue": "ECCV"
+      "source": "https://papernotes.org/ICLR2027/robotics/robodrop_curating_vla_post-training_data_via_local_gradient_compatibility/",
+      "year": 2027,
+      "venue": "ICLR"
+    },
+    {
+      "title": "RoboFL: Federated Expert Assembly for World Action Models",
+      "topics": [
+        "wam"
+      ],
+      "source": "https://papernotes.org/ICLR2027/robotics/robofl_federated_expert_assembly_for_world-action_models/",
+      "year": 2027,
+      "venue": "ICLR"
     }
   ]
 }
